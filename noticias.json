@@ -1,11 +1,31 @@
 {
  "actualizado": "2026-12-12T09:11-06:00",
- "resumen": "Solo noticias de candidatos a diputado que harán campaña en el departamento de Guatemala.",
+ "resumen": "Solo candidatos a diputado que harán campaña en el departamento de Guatemala. Todos ya tiene planilla en el distrito y su casilla uno en el distrito metropolitano.",
  "recomendaciones": [
-  "Hay noticias de violencia en el distrito: recorridos de día y en grupos de tres.",
-  "El agua es el tema que une al distrito: llévalo a cada reunión.",
-  "En Mixco y Villa Nueva están 215 mil de los que no votaron: ahí rinde la visita.",
-  "Suma un fiscal nuevo hoy: la meta es uno por mesa en Villa Canales."
+  "Pide a tus líderes que anoten qué candidato a diputado visitó su colonia esta semana.",
+  "Compara lo que ofrecen los otros candidatos con tus cinco leyes: agua, obras paralizadas, inversión por colonia, canchas y extorsión.",
+  "Antes del 29 de marzo habla de problemas y leyes; no pidas el voto ni regales nada."
  ],
- "noticias": []
+ "noticias": [
+  {
+   "f": "2026-12-07",
+   "t": "Todos proclamó a Edgar Chin, exdirector del Conjuve, en la casilla uno del distrito metropolitano.",
+   "fuente": "Publinews",
+   "url": "https://www.publinews.gt/noticias/2026/12/07/edgar-chin-proclamado-como-candidato-a-diputado-por-todos/",
+   "mun": [],
+   "tipo": "competencia",
+   "imp": "Competidor con perfil joven: reforzar el mensaje a votantes de 18 a 35 años."
+  },
+  {
+   "f": "2026-12-06",
+   "t": "Todos presentó su planilla de candidatos a diputado por los municipios del departamento de Guatemala y dice estar creciendo en San Juan Sacatepéquez.",
+   "fuente": "Partido Todos",
+   "url": "https://todos.gt/category/noticia/",
+   "mun": [
+    "San Juan Sacatepéquez"
+   ],
+   "tipo": "competencia",
+   "imp": "Todos ya tiene planilla en tu distrito: revisar sus nombres y dónde hacen actividades."
+  }
+ ]
 }

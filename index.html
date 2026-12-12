@@ -86,7 +86,7 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
   </div>
   <div class="grid" id="kpis" style="margin-bottom:16px"></div>
   <div class="two">
-    <div class="card"><h2>Noticias de hoy</h2><p id="resumen" class="muted"></p><div id="newsTop"></div><button class="btn sec" data-go="noticias">Ver todas las noticias</button></div>
+    <div class="card"><h2>Candidatos a diputado: qué hace la competencia</h2><p id="resumen" class="muted"></p><div id="newsTop"></div><button class="btn sec" data-go="noticias">Ver todas las noticias</button></div>
     <div>
       <div class="card reco"><h2>Recomendaciones del día</h2><ul id="recos"></ul><p class="muted" id="fase"></p></div>
       <div class="card"><h2>Avance del equipo hacia la meta</h2><div id="avance"></div><p class="muted">Contactos registrados por el equipo, contra la meta de primera casilla.</p></div>
@@ -179,7 +179,7 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
 
 <!-- NOTICIAS -->
 <section class="view" id="v-noticias">
-  <div class="card"><h2>Competencia y noticias</h2><p class="muted" id="nUpd"></p>
+  <div class="card"><h2>Candidatos a diputado en el departamento de Guatemala</h2><p class="muted" id="nUpd"></p>
     <div class="chips" id="nFil" style="margin:10px 0"></div><div id="nList"></div></div>
 </section>
 
@@ -360,7 +360,7 @@ function renderEstr(){const G=D.DG;
 
 // ---------- NOTICIAS ----------
 let nf='todas';
-function renderNews(){const tipos=[['todas','Todas'],['competencia','Competencia'],['seguridad','Seguridad'],['tse','TSE'],['Villa Canales','Villa Canales'],['Mixco','Mixco'],['Villa Nueva','Villa Nueva']];
+function renderNews(){const tipos=[['todas','Todas'],['Villa Canales','Villa Canales'],['Mixco','Mixco'],['Villa Nueva','Villa Nueva'],['San Juan Sacatepéquez','San Juan Sacatepéquez']];
   $('nFil').innerHTML=tipos.map(([k,t])=>`<button class="chip${k===nf?' on':''}" data-nf="${k}">${t}</button>`).join('');
   const l=NEWS.noticias.filter(n=>nf==='todas'||n.tipo===nf||(n.mun||[]).includes(nf));
   $('nList').innerHTML=l.length?l.map(nItem).join(''):'<p class="muted">Sin noticias en este filtro.</p>';
