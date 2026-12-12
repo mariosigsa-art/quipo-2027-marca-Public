@@ -9,7 +9,7 @@
 <script>window.claude=window.claude||{use:async()=>null}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef3fa,#08142b);--card:light-dark(#ffffff,#0f2142);--ink:light-dark(#0c1f3f,#e8eefb);--mut:light-dark(#5a6b88,#9fb0cf);--line:light-dark(#dde6f2,#1d3360);--nav:#0a2a66;--blue:#1858a8;--sky:#3fa9f5;--red:#e31b23;--ok:#14a06a;--soft:light-dark(#e6eefb,#132a52)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -122,6 +122,17 @@ table>tr td{background:light-dark(#f8fbff,#10213f)}
       <p id="heroP">Distrito de Guatemala: 16 municipios, 19 diputados y 1.4 millones de votantes. Meta: 24,000 votos de Vamos para la primera casilla.</p></div>
     <div class="count"><div><b id="cC">–</b><span>días para la campaña (29 de marzo)</span></div><div><b id="cE">–</b><span>días para la elección (27 de junio)</span></div></div>
   </div>
+<style>
+.carta{background:light-dark(#fffdf7,#1b1a14);border:1px solid light-dark(#e8dfc6,#3a3524);border-radius:18px;padding:28px clamp(18px,4vw,44px);margin-bottom:16px;box-shadow:0 12px 30px #0a2a661a;font-family:"Libre Baskerville",Georgia,serif;color:light-dark(#2b2a26,#efe9d8);position:relative}
+.carta::before{content:"";position:absolute;inset:10px;border:1px solid light-dark(#efe6cc,#34301f);border-radius:12px;pointer-events:none}
+.carta .two{gap:28px}.carta h2{font-family:"Libre Baskerville",Georgia,serif;font-size:24px;color:light-dark(#0a2a66,#bcd2ff);margin-bottom:10px}.carta h2::before{display:none}
+.carta p{font-size:16.5px;line-height:1.8;margin:0}.carta .two p::first-letter{font-size:2.6em;float:left;line-height:.9;margin:4px 8px 0 0;color:light-dark(#e31b23,#ff8a8f);font-weight:700}
+.carta .dist{text-align:center;font-style:italic;font-size:13px;margin-top:18px;color:light-dark(#7a6f55,#b9ae92)}
+</style>
+<div class="carta"><div class="two">
+ <div><h2>Visión</h2><p>Ser el equipo que el Distrito de Guatemala reconozca por escuchar a cada colonia y aldea, y por llevar sus necesidades al Congreso convertidas en leyes que se cumplen: agua segura, obras que no se quedan paralizadas, inversión transparente por colonia y comunidades libres de extorsión.</p></div>
+ <div><h2>Misión</h2><p>Organizar en cada municipio una red de líderes que escuche, registre y dé seguimiento a lo que la gente necesita; proponer y fiscalizar iniciativas de ley con datos abiertos; y hacer una campaña limpia, cercana y legal, rindiendo cuentas de cada paso y de cada quetzal.</p></div>
+</div><p class="dist">Distrito de Guatemala · Elecciones 2027</p></div>
   <div class="grid" id="kpis" style="margin-bottom:16px"></div>
   <div class="two">
     <div class="card"><h2>Candidatos a diputado: qué hace la competencia</h2><p id="resumen" class="muted"></p><div id="newsTop"></div><button class="btn sec" data-go="noticias">Ver todas las noticias</button></div>
@@ -212,7 +223,7 @@ table>tr td{background:light-dark(#f8fbff,#10213f)}
 <section class="view" id="v-estrategia">
   <div class="card"><h2>Dónde buscar los 24,000 votos</h2><div class="scroll"><table class="stack" id="tTerr"></table></div></div>
   <div class="two">
-    <div class="card"><h2>Competencia 2023 en el distrito</h2><div id="compBars"></div><p class="muted">Última curul de 2023: 21,420 votos. Votos preliminares de diputados (La Hora); curules del reparto final.</p></div>
+    <div class="card"><h2>Antecedentes: diputados 2023</h2><div class="chips" id="antChips" style="margin-bottom:10px"><button class="chip on" data-a="DG">Distrito Guatemala</button><button class="chip" data-a="DC">Distrito Central</button></div><div id="compBars"></div><div class="scroll" style="margin-top:12px"><table id="tAnt"></table></div><p class="muted" id="antNota"></p></div>
     <div class="card"><h2>Perfil del votante</h2><div id="perfil"></div></div>
   </div>
   <div class="two">
@@ -401,13 +412,18 @@ $('agForm').onsubmit=async e=>{e.preventDefault();const a={f:$('aF').value,h:$('
 // ---------- ESTRATEGIA ----------
 function renderEstr(){const G=D.DG;
   $('tTerr').innerHTML='<thead><tr><th>Territorio</th><th class="n">Padrón</th><th class="n">% del distrito</th><th>Esfuerzo</th><th class="n">Meta 1.ª</th><th class="n">Meta 3.ª</th><th>Mensaje</th></tr></thead><tbody>'+G.territorios.map(t=>`<tr><td><b>${esc(t[0])}</b></td><td class="n">${fmt(t[1])}</td><td class="n">${t[2]}%</td><td><div class="bar" style="grid-template-columns:minmax(0,1fr) auto;margin:0"><i class="${t[0]==='Villa Canales'?'r':''}" style="width:${t[3]*4}%"></i><span>${t[3]}%</span></div></td><td class="n">${fmt(t[4])}</td><td class="n">${fmt(t[5])}</td><td>${esc(t[6])}</td></tr>`).join('')+'</tbody>';
-  const mx=G.comp[0][1];$('compBars').innerHTML=G.comp.map(c=>`<div class="bar"><span>${esc(c[0])}</span><i class="${c[0]==='Vamos'?'r':''}" style="width:${c[1]/mx*100}%"></i><span class="muted">${fmt(c[1])} · ${c[2]}</span></div>`).join('');
+  renderAnt('DG');
   const em=d3.max(G.edades,e=>e[1]);
   $('perfil').innerHTML=`<div style="display:flex;height:16px;border-radius:8px;overflow:hidden;margin:6px 0"><div style="width:54.9%;background:#e0569b"></div><div style="width:45.1%;background:var(--sky)"></div></div><p><b>${fmt(G.muj)}</b> mujeres (54.9%) · <b>${fmt(G.hom)}</b> hombres (45.1%)</p><h3>Votantes por edad (estimado)</h3>`+G.edades.map(e=>`<div class="bar"><span>${e[0]}</span><i style="width:${e[1]/em*100}%"></i><span class="muted">${fmt(e[1])} · ${e[2]}%</span></div>`).join('')+'<p class="muted">62% tiene menos de 46 años.</p>';
   $('tLeyes').innerHTML='<thead><tr><th>Tema</th><th>Iniciativa</th><th>Qué hacemos</th></tr></thead><tbody>'+D.leyes.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td><td><span class="tag ${l[2]==='Ley nueva'?'r':''}">${esc(l[2])}</span></td></tr>`).join('')+'</tbody>';
   $('tHor').innerHTML='<thead><tr><th>Público</th><th>Cuándo</th></tr></thead><tbody>'+D.hor.map(h=>`<tr><td><b>${esc(h[0])}</b></td><td>${esc(h[1])}</td></tr>`).join('')+'</tbody>';
   $('tLegal').innerHTML='<thead><tr><th>Fecha</th><th>Regla</th><th>Riesgo</th></tr></thead><tbody>'+D.legal.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td><td><span class="tag r">${esc(l[2])}</span></td></tr>`).join('')+'</tbody>'}
 
+function renderAnt(k){const X=k==='DG'?D.DG:D.DC,c=X.comp,mx=c[0][1],tot=c.reduce((a,x)=>a+x[2],0);
+  $('compBars').innerHTML=c.map(x=>`<div class="bar"><span>${esc(x[0])}</span><i class="${x[0]==='Vamos'?'r':''}" style="width:${x[1]/mx*100}%"></i><span class="muted">${fmt(x[1])}</span></div>`).join('');
+  $('tAnt').innerHTML='<thead><tr><th>Lugar</th><th>Partido</th><th class="n">Votos</th><th class="n">Diputados</th></tr></thead><tbody>'+c.map((x,i)=>`<tr><td><b>${i+1}.º</b></td><td>${x[0]==='Vamos'?'<b>Vamos</b>':esc(x[0])}</td><td class="n">${fmt(x[1])}</td><td class="n"><b>${x[2]}</b></td></tr>`).join('')+'</tbody>';
+  $('antNota').textContent=k==='DG'?`19 diputados en juego. Vamos quedó en 5.º lugar con 2 curules; la última curul costó ${fmt(X.ultima)} votos. Semilla hoy se llama Raíces.`:`11 diputados en juego. Vamos no obtuvo curul; la última costó ${fmt(X.ultima)} votos. Semilla hoy se llama Raíces.`}
+$('antChips').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;[...$('antChips').children].forEach(c=>c.classList.toggle('on',c===b));renderAnt(b.dataset.a)};
 // ---------- NOTICIAS ----------
 let nf='todas';
 function renderNews(){const tipos=[['todas','Todas'],['Villa Canales','Villa Canales'],['Mixco','Mixco'],['Villa Nueva','Villa Nueva'],['San Juan Sacatepéquez','San Juan Sacatepéquez']];
