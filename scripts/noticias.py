@@ -13,7 +13,7 @@ PARTIDOS = ["Raíces","Semilla","Cabal","Valor","Unionista","UNE","VOS","Viva","
 def tipo(t):
     l = t.lower()
     if "tse" in l or "tribunal supremo" in l or "empadron" in l: return "tse"
-    if any(w in l for w in ["homicid","violencia","extors","ataque","pandill","muert"]): return "seguridad"
+    if any(w in l for w in ["homicid","violencia","extors","ataque","pandill","muert","asesin","balazo","armad","sicari"]): return "seguridad"
     if "agua" in l: return "agua"
     if any(w in l for w in ["diputad","candidat","proclam","partido","alcald","asamblea"]): return "competencia"
     return "otro"
@@ -45,10 +45,16 @@ for q in QUERIES:
         seen.add(k)
         mun = [m for m in MUN if m.lower() in title.lower()]
         tp = tipo(title)
+        if tp == "otro": continue
+        if tp in ("seguridad", "agua"):
+            k2 = (tp, d, tuple(mun))
+            if k2 in seen: continue
+            seen.add(k2)
         items.append({"f": d, "t": title, "fuente": src, "url": link, "mun": mun, "tipo": tp, "imp": imp(title, mun, tp)})
 hoy = datetime.datetime.now(GT)
 limite = (hoy - datetime.timedelta(days=30)).date().isoformat()
-todas = sorted(items + [n for n in old.get("noticias", []) if n["f"] >= limite], key=lambda n: n["f"], reverse=True)[:40]
+orden = {"competencia": 0, "tse": 1, "agua": 2, "seguridad": 3}
+todas = sorted(items + [n for n in old.get("noticias", []) if n["f"] >= limite and n.get("tipo") != "otro"], key=lambda n: (n["f"], -orden.get(n["tipo"], 9)), reverse=True)[:30]
 nuevas = [n for n in items]
 comp = [n for n in nuevas if n["tipo"] == "competencia"]
 resumen = (f"Hoy hay {len(nuevas)} noticias nuevas; {len(comp)} son de la competencia. " +
