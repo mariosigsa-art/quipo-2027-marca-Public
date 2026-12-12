@@ -1,20 +1,398 @@
 {
- "actualizado": "2026-12-12T07:00:00-06:00",
- "resumen": "Los partidos aceleran sus proclamaciones antes de la convocatoria del 22 de enero. Todos ya presentó su planilla para los municipios de Guatemala y Cabal mueve gente en Villa Nueva y San José Pinula. La violencia subió en Villa Canales, Palencia y Amatitlán.",
+ "actualizado": "2026-12-12T09:11-06:00",
+ "resumen": "Hoy hay 92 noticias nuevas; 6 son de la competencia. La principal: Definen posiciones de los partidos en las papeletas para las elecciones de 2027.",
  "recomendaciones": [
-  "Pide a los líderes de Villa Canales que anoten qué partidos ya visitaron su colonia esta semana.",
-  "La violencia subió en Villa Canales y Amatitlán: haz recorridos de día y en grupos de tres.",
-  "Todos ya tiene planilla en el distrito: prepara una comparación de propuestas sobre agua, sin atacar a nadie.",
-  "Faltan 41 días para la convocatoria: confirma con el partido tu casilla y la papelería de inscripción."
+  "Hay noticias de violencia en el distrito: recorridos de día y en grupos de tres.",
+  "El agua es el tema que une al distrito: llévalo a cada reunión.",
+  "En Mixco y Villa Nueva están 215 mil de los que no votaron: ahí rinde la visita.",
+  "Suma un fiscal nuevo hoy: la meta es uno por mesa en Villa Canales."
  ],
  "noticias": [
-  {"f":"2026-12-12","t":"El ministro de Gobernación dijo que los hechos violentos aumentaron en Palencia, Villa Canales y Amatitlán.","fuente":"Prensa Libre","url":"https://www.prensalibre.com/ahora/?top=70","mun":["Villa Canales","Palencia","Amatitlán"],"tipo":"seguridad","imp":"Afecta a tu municipio prioridad 1: recorridos de día y en grupo."},
-  {"f":"2026-12-11","t":"El TSE recibió 3,074 solicitudes para integrar las Juntas Electorales Departamentales; expertos cuestionan el nuevo método.","fuente":"Prensa Libre","url":"https://www.prensalibre.com/guatemala/politica/decision-libre-2027-tse-suma-3-mil-74-postulantes-a-jed-en-un-proceso-cuestionado-por-expertos/","mun":[],"tipo":"tse","imp":"Vigilar quién queda en la junta del departamento de Guatemala."},
-  {"f":"2026-12-07","t":"Todos proclamó a Edgar Chin, exdirector del Conjuve, en la casilla uno del distrito metropolitano.","fuente":"Publinews","url":"https://www.publinews.gt/noticias/2026/12/07/edgar-chin-proclamado-como-candidato-a-diputado-por-todos/","mun":[],"tipo":"competencia","imp":"Competidor directo con perfil joven: reforzar el mensaje a votantes de 18 a 35 años."},
-  {"f":"2026-12-06","t":"Todos presentó su planilla de diputados por los municipios del departamento de Guatemala y proclamó a Sergio Madrazo como presidenciable.","fuente":"Partido Todos / Infobae","url":"https://www.infobae.com/guatemala/2026/12/07/guatemala-todos-proclamo-presidenciales-y-presento-una-nomina-para-diputados-con-figuras-senaladas-por-corrupcion-y-vinculos-cuestionables/","mun":["San Juan Sacatepéquez"],"tipo":"competencia","imp":"Todos ya tiene planilla en tu distrito; dice estar creciendo en San Juan Sacatepéquez."},
-  {"f":"2026-12-06","t":"Servir proclamó a Carlos Pineda y André Pozuelos, y juramentó a sus aspirantes a diputados por lista nacional.","fuente":"Infobae","url":"https://www.infobae.com/guatemala/2026/12/06/guatemala-suma-su-cuarto-binomio-presidencial-entre-28-partidos-legalmente-inscritos-rumbo-a-2027/","mun":[],"tipo":"competencia","imp":"Pineda arrastra voto rural y de redes; vigilar su lista en el distrito."},
-  {"f":"2026-11-29","t":"Cabal proclamó su lista nacional: Herman Echeverría, que dejó Vamos, va en tercera casilla, y Johnny Josué Ayala en sexta.","fuente":"Prensa Libre / CR Prensa","url":"https://crprensa.com/2026/11/29/partido-cabal-de-guatemala-proclama-binomio-presidencial-y-lista-de-diputados-para-elecciones-de-2027/","mun":["San José Pinula"],"tipo":"competencia","imp":"Cabal gobierna San José Pinula y San Pedro Ayampuc: ahí tendrá estructura."},
-  {"f":"2026-11-08","t":"Creo proclamó a Neto Bran, alcalde de Mixco, como su candidato presidencial.","fuente":"Política Electoral","url":"https://www.politicaelectoral.com/es/guatemala/generales-2027/nacional","mun":["Mixco"],"tipo":"competencia","imp":"En Mixco, hablar de agua y tránsito, no del alcalde."},
-  {"f":"2026-09-04","t":"El exalcalde Javier Gramajo busca volver a Villa Nueva con Elefante; Cabal hace afiliación en Villa Nueva con el diputado Manuel Archila.","fuente":"La Hora","url":"https://lahora.gt/nacionales/kgutierrez/2026/09/04/las-munis-como-reducto-los-exalcaldes-que-buscan-recuperar-el-poder-y-se-alistan-para-el-2027/","mun":["Villa Nueva"],"tipo":"competencia","imp":"Villa Nueva tendrá varias estructuras activas: llegar primero a Bárcenas y Peronia."}
+  {
+   "f": "2026-12-12",
+   "t": "Diputado cuestiona falta de alertas preventivas de la PNC ante recientes ataques armados",
+   "fuente": "Tv Azteca Guatemala",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOSk80QkhQQmVIZ3VYZ0NIWjI3OWRkYmF1WmdxQURJVl96MW8yWDNSRTd6MTJhU0w4SFRRQXdLVElJZlQyN1lMNGhhVzNtV3VTWm5wSFEzUjkxSDhyQUgwY0tZczh5QnNEaWo1eDFyOWpBVlZpYy1nUnFEd1ozZTBla3hOanZYNFdTSXhKVUFoNkNsTDRZUjh5TXdLZHNmTklKWkkxZHpyY2tCQkloLWJZOFRINkYxWGlkaHhVd20xaWFVXzUtaGpuMXlKeTRLUzJRd1BJ?oc=5",
+   "mun": [],
+   "tipo": "seguridad",
+   "imp": "Recorridos de día y en grupos de tres."
+  },
+  {
+   "f": "2026-12-12",
+   "t": "Hombre Es Asesinado A Balazos En Villa Canales",
+   "fuente": "La Red 106.1 FM",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQejJvWVN2S21Jd1dINWlsaFVYSzdBZE1GUDlFTHY3N1kwYXVzRTVrNXVnUjdyZzlIaG5fMGZta184QmVOWWtUTkZ4SV9TTHVkVUtZLTh4cWhubDZiX3Q0SWFGVXJQSXZ2eTBuMW45azJVakl1djkyMHNUYW5SMFV1eko4REI?oc=5",
+   "mun": [
+    "Villa Canales"
+   ],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-12",
+   "t": "Ataque armado deja un hombre fallecido en Villa Canales",
+   "fuente": "Publinews",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQQWhQX2R3SmFzRlNTVjFidkphR0M1c3lPc3lTeEpYalZ0dTNsNDJvR2pyWkVpTFhnM2ZtTEgxYWpUTlVxdDRzMGNzYXRaNGlVd1AzTk10Ry1Fc0d4NGd2V0t4NXRrdjUtcmd3N2JodGg3RVVSbHlGRWJBYkJjc1BkbEhZSktTenRVdkxOYURrNUVTak1BajBqbU1qUmJCeU5DTmxZ?oc=5",
+   "mun": [
+    "Villa Canales"
+   ],
+   "tipo": "seguridad",
+   "imp": "Recorridos de día y en grupos de tres en Villa Canales."
+  },
+  {
+   "f": "2026-12-12",
+   "t": "Ataque armado deja una persona fallecida en Villa Canales",
+   "fuente": "Soy502",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOV2hVUVhBSWRRWkdLN2hqQzhvZl9KMndMQU44X1A1bUpCSGpTZHlVMU8zTDFmTFF2bW9VTFV4Tk5zOXVzQU1ONFlyZEl6bVAtM2ZSMmxtTGlHdmNGaGRnUlE2UFdUeUpaT1A5QjBUNTNnNTZuTjFrcDFjNUk5U0E3STkwbzBTSkdiRTFtWXRCbWV1OHM?oc=5",
+   "mun": [
+    "Villa Canales"
+   ],
+   "tipo": "seguridad",
+   "imp": "Recorridos de día y en grupos de tres en Villa Canales."
+  },
+  {
+   "f": "2026-12-12",
+   "t": "Persona resulta herida tras accidente de tránsito en Sacatepéquez",
+   "fuente": "Tv Azteca Guatemala",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQLWVrMEtHYVZteGxwVFNIOEtGd2NmR2psejVFb2R6YXJSeHpGdTE3dnd5SUxjNHFwYzNMeUh2b0NoaERKdjZhUHhmOGN3SzBnY3UyRERmdzdDYnNoQjRaNEYwNzZKSUc2aVd4U0pYc3VfcFo5clgtMHB3anFocGlPYnByTC1QdmNFWlkzUFg5QUNsNVRYaDN4WHhyZFVPak1LdUl2d1FUTlFzTlRVNjJBUkVjZXlNNXNJMlNv?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-12",
+   "t": "Aaron Mancilla, de los campos de Chinautla a cumplir su sueño con Comunicaciones",
+   "fuente": "Emisoras Unidas",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPbUJ2WVhTdWdDVjV0eG1DRmtXSC1hck91WXVxRlpJUjR6T1l0cFNYck42cllsd3M2V21JWVFxU3BpcG9rSkVJUDdBWnRaRmprVzczZjRlSTFrc09NU2lLUG5tOVRWUUpJdUl1WWNKZlhLMV9nRUY5U0ZYV256ZXBiMEEyMUl1N1lFMGczSy1xRWgwSXRkUUVjOUFLNkwwR0hiU0ZGT3RiUTFqSEUwY1ExMW84ckNvOVdjZE02MjZXTFZJdldWMHfSAc4BQVVfeXFMUDJpWDJweVZVU0RHNkkzdzBsY0RaWTF0c0hmZEt5LW9vLTVLVE45TUdFdzhjMkQ1LUdlSk80RTBTcnVWWHRSeVNnb29ZUnlrWjRBcEZabjFHLTZtVFRSLUpEQ184TFd4cWhwOWtPbFdJME5Qb2pfQV9XOVB0cTcwaWtKUGtnQVhuZEFEdGVQREpLeHE0YkwwaDJldk5pVVdOeG5saXpMQ0tVN3JmeXdkSVRVR2FZaExOUlU0VU1xaFFXb0xiQmtwMDE3djdFV0E?oc=5",
+   "mun": [
+    "Chinautla"
+   ],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-12",
+   "t": "El ministro de Gobernación dijo que los hechos violentos aumentaron en Palencia, Villa Canales y Amatitlán.",
+   "fuente": "Prensa Libre",
+   "url": "https://www.prensalibre.com/ahora/?top=70",
+   "mun": [
+    "Villa Canales",
+    "Palencia",
+    "Amatitlán"
+   ],
+   "tipo": "seguridad",
+   "imp": "Afecta a tu municipio prioridad 1: recorridos de día y en grupo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "TSE cierra hoy la postulación para las Juntas Electorales Departamentales y lleva más de 5 mil inscritos",
+   "fuente": "Prensa Libre",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOYkR0czZMMk5NY2tETmNRM0NzWVF6aEc2OWh0ZW5GU0hpNkRRd3cwX1pWVEZFSTc3dzZLNDY5Vkh6TjlxUVY5SzBBWEtGbWZibldXUWxnWklmRUJvQVlPQTNmbERUSFZDU0FhRXJJQ1paRWExMnFzQ01yb2tvSnd2LWlOS21qZ3BvNVN3dGs3N1dVVEUza3V0OG5mUWtYbUZHeC0xdXdNRUJ2MC1Pd0o2dzZvQlB0UV9ONGRPc0k3Zk5rMG5ZSjRJY0RqemZsMTVCS1QzNFBDbW42NG4ybnZscktTYk83UHM?oc=5",
+   "mun": [],
+   "tipo": "tse",
+   "imp": "Revisar si cambia alguna fecha o regla para el equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Observadores piden al TSE escuchar a las comunidades antes de nombrar a los integrantes de las juntas electorales",
+   "fuente": "Prensa Libre",
+   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQSjhIZDZZSUFyM29ETmFvbHFMLW01X3BpcUx4cGN3RTJtaWtjVkVHNENRQ1RkckthTzdtLWpiT2lZbUltRTJHQjhvMVhXb3pLb0hnZkYwMEE3QU1PYUlrVEpVdEtGMGRVNFlwSE1EWTNlMkJiU1ZKbm1yYkR3dmt4RVJGTEdMTzNrLTdybHUzV0N2bjN1dFBpVzBSWnpfV3RIbXI0MFZndW81b3A5dmp3eVlIM01UWnN5THh0OTEwdDR5d2otZDBaSGlNbWNZWjJzSGFPYTJWR0RaaHhBekJ6Um54RlBPWTJnUGZ2V0c4U2txZlE?oc=5",
+   "mun": [],
+   "tipo": "tse",
+   "imp": "Revisar si cambia alguna fecha o regla para el equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Finanzas prevé trasladar Q1,066 millones al TSE para elecciones de 2027",
+   "fuente": "Canal Antigua",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPT2txNzU2N1BRZjhpNHl0d0VZbzNYUVNZTnZVQXpNakEzZEdyTjlYb3JWblFrRThGVTdDdFFDYU5lU1otSzhURGlNRHdMVm5CeFpuRTQ3Z21ZeHIxMzB6NHV2UnQyOXI2SkpScFZ3d1dzNUVkckdqV0RETFVhVERXdGthMF9HUGhhTEtwVUdiekZXZUYzYnZNRUFlaGVSbUw3SG4yQUs3NUVPZw?oc=5",
+   "mun": [],
+   "tipo": "tse",
+   "imp": "Revisar si cambia alguna fecha o regla para el equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "TSE cierra esta noche las postulaciones para integrar juntas electorales de 2027",
+   "fuente": "CRN Noticias",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQT1FHMHp2ZU54MHJaUGoxcU13MkNnd3JZMm0zSFhaV3h0TkYySXNoLTNHbWJLeEdzc2dhd1VIOW45aV9FRTVwRFZZRWxWZkpxaXBNcXZsYWFQUTF4Wmw2bS1FTmdPeUd2ZFpTN2IyeVFybkZTX2RwWU04bkFEZmlBTklUanRNSUVuYlRVWWh0bw?oc=5",
+   "mun": [],
+   "tipo": "tse",
+   "imp": "Revisar si cambia alguna fecha o regla para el equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Diputado César Revilla sobre inundaciones en Piura: \"Todas las autoridades tenemos parte de responsabilidad\"",
+   "fuente": "https://geniostv.pe/",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQd3FVWDV5RUhDWVhoSXA3UnQtb0tYdXVYdnhHeng0WGJ4bDBxbjJYaVNhNXFmdV9NREJVQ1dKMUFwbEJzOVFxSXotX0JrOC1kc05ZQkpnS2lFcXpobXgzZHBlX24yS3RSQ1I2X0Y0bnppdjEwdHZOYm0wcmQ2NEVoTW9YMEVzalY1bFNQV0E2dzRfUVdlUmQtZUJkQzVnOUViRDBUSVFUZ1ZNdjF4RjNGRTRoWXlJcUJpWU9qUGFGbHM2SGVxSDIwZGUzRzZ0MnM1aHNEWnRjWEVVSmpIdnc?oc=5",
+   "mun": [],
+   "tipo": "competencia",
+   "imp": "Movimiento de la competencia: revisar si toca nuestros sectores."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Ausencias de diputados de Juntos por el Perú y Obras jugaron a favor de Carlos Espá",
+   "fuente": "Infobae",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNbU5hR0hJR0Y4VWo5S2lDdTV1aThtcnNSWm5CeEVpTjhKdU9Pemc1eEQ5bWNjUGFnUkU2SkxNU2IzQmhhbnRwVjJHdFZsbW9Ybm85UUxES0FFQlFCb3hiQ1N1TVFmUnB0R1BReGMyZnlwb0VpVG9BZHJEazhkZjJ6NnI4VE5VOHU0TmYtREpoUzhYeFRUYmZsVzh3bWhFT1kwQjhnMGZsc3FacGFnTHRjOGlpNjZoSlh0eHVGS1VtWDZSUdIB3AFBVV95cUxOY0FEM3VjeUxqanBWbkdjenYzOHNFQjRHb2drdWRoSUg3TDlXU1dYZHZJUVN3ZXUyT2MwelFvc29lZ2pmOTg2d2R0OHQtMkpkakh0cFVpXzBYY2tFc0R0RzMyb2hRQ2kwb2NBSlM4WUE2YWhic3dERXRSTHAyVUZ3eG4zS0tCMlJqVnU3ck5LcnRxZTZuRUpWRWE4UU8xVThLb25zbmhBb0R6ZG91RlN1VlE2c1JsVjVCVGJnY2xBRldlWV9QWnhyMUZpOFA5UzNhb2FsVlAzNVhUYU04?oc=5",
+   "mun": [],
+   "tipo": "competencia",
+   "imp": "Movimiento de la competencia: revisar si toca nuestros sectores."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Córdoba: Villa Dolores anticipa su elección y pone a prueba el armado de intendentes aliados a Martín Llaryora",
+   "fuente": "Letra P",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPR0RPS1c0UHlmWmdMWnZHMTVVX0NRUUVVTUZsa3dsajN1elpqTVFSdmlBaURlV1VZV3B1SkFwVDd5cE1fVDNYNW1BakJ2OVlMZklXaWZuV2JlcF9HYkVVTmN2aUxXem1YVWowdnQwdjdUN01uWXZCNjNjQ0RjOFdzeUZtcnNnZ3E4NkxyYTFIWHAySGpHQlVNMEdERzVoY0hZNmJKd0ctdDlqLURCZDZUcmRDQWg0UTZraUlTbTBxTUI5QzBPczZpamNiYVpvWHlFODFCWVZOaG94Qkd0eGNJ0gHkAUFVX3lxTFBUUl9JQ2tDcS1HRG51OHpmYnE5YlMwRzNxZmkyRTY0dzItOHZESlJMMnhCYlRFamRfRkNTdUdMaWROc0NjNG5uUGg3WWNabE1kR3hDalIyV25pLXVsaGI3WWRpVWRJM1RaZUtaM0IxTkdUNnNvUGowSFBRUkp1MThOaERnandZUlF3MS1nRzNaMkFaMXVJQksxMk0xM2VPVHU1dHVwUG5ncU1UQU1NYlBYY0dDUExXejNLZ0VSd1NHQmd0TmdiWER4bS1PSzhlNVdiU0wwV1RWYkhNdFFqaXhLdTRlUg?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "2027. NUEVOS CONTRIBUYENTES TENDRÁN 120 DÍAS SIN INGRESOS BRUTOS",
+   "fuente": "Rioja Virtual",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNYlJOVXoxcEU5Ry1VWVM2QVJQd2NlOFJ2cDlqSmVfMU94M01GN2xwbUo4N3VNV1p1YVNHSXA3S0diWVpUZjlyN1lORTdCTzV4eE9VUjB0RlJ3em1qYWNCdnJMS3JQYXFhbzRuWkNJOWJMYlFuc09OLVNQYVV1SXJ2WW5kczhROUIyN0FtUktzVEJwLVRTQm84?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Retiro de AFP de S/22.000 se aleja de aprobarse este 2026: Los siguientes pasos",
+   "fuente": "Infobae",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNaTAzSEdNQnpxaGhFUnd4UV9ZekwtcHJ1X1RoWWFxSzJuY0pkRFNxWXJYVmpXVTktVzJkeV90dTcwLWhfdUpGS1E2YWl4bGJ6dkx0c3hEZERhbjd1aDhpUzhkMlVzNlk1TlN5TUh0M1ZXcFEtUzZXRTBBblo5S2JRM253Z2NDNTJ0anNOWkpqTmpuQlRuX3UzQ1U1anV3TjhKLVhNRFJMLWh0WlUtdVlqRWxqNGFqWjBW0gHTAUFVX3lxTE1UeXdwbXhZcjM5ZFZsb1J2eVJoT2Jtbi1tcmhldGttNnNpRVN1STFwb3RsOXZEenNlNVMzXzR3VU16N2NxRE9MVUd4NVdCdzV5TFBxbE5ENjN6QzJWclUwT0pVTDBiLS1kcFk3Z2JVbG05VURncmtRUmlrUWlQVEx0VVJwdTBXano2RjRQaWV5RjRLMEZ5b0MzN0pjVnJSWU16aW5NMGowRDJqbGt4cFB2QzdmYWFpWjRZUzJmX1IxY0hVTU41UzhXcFpxM09qR2c4UkU?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Aplicarán descuentos a 14 diputados que se ausentaron de la sesión del Congreso",
+   "fuente": "La Crónica de Hoy",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPZDkzTnJ6OFJvVnJKNnd5UklQMzJsWEhMYndtaUNJS0FZXzZJYXRMSEdXb1kwOW8zVlR0aXNwcFBycHpDc2l1aGZDYnpfT2w1N1Q0ZXp4VmViU3Ffc0tBSkRIdHJWcmJfR0xZcHR2VDZ2bEhRdXE0N1gtSDU1cnJOVnpwTl9mZ3F5dTFpRUN3c1ZzNWZaRDNzSmxIVmFMUFQxOTZfMXJmU2FyZjBJN3VxM1VpbFhkR1Q4d05DWE1Uc3BidHpNbXJHTE5GQjdid3dLc3pyZw?oc=5",
+   "mun": [],
+   "tipo": "competencia",
+   "imp": "Movimiento de la competencia: revisar si toca nuestros sectores."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Fue 2026 buen el para sector inmobiliario de Cajeme",
+   "fuente": "Diario del Yaqui",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTng0S3NBOU9rMzRtVVdGaGZib2JTWS02QWhWLVdaaHFhVXE3ZGVGNXltaHpfRWczTkpfZFZIcUlkcG9FWFR3MXdnRS0zS0FzbE1adzlIU0c2UVdmemd2a3Vabi1NVjJlYUs5TkF4U29GODFEaUcySl9TdDdnZFlhSUMwM1o0emFoTGRHZ0VScjhmSW5rLWhGOGFxelZRMlHSAaQBQVVfeXFMTUJRZ0hkb0otT09PbmJPZTdRX0FIUlRqT1VnRHA1Z0hHcWJPbW5uREMzNTJ3Ml9qaFo3ZGZaWm5aMHJrS0JhNXotUUhBMXZ4TVFkN2toTHlsNmFMWTBVVkdCR2x4Rl8yMFM3MGY1RTAxQUdXRmJJZUlMTXQyRVdFdk9MYlpENGFQWjlnbkJPM0RMdW5wdVZjTzltc1hZeVlQLUpESjg?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Alianza Lima vs. Universitario de Deportes por la final de vuelta de la Liga 1 2026",
+   "fuente": "Futbolperuano.com",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPNWNkeFR6RHVXUjlQQ3JhcGFuN1N6VDRpUXhOSlp1T0JIZUNRdGNMaEZhOXR3aFZBM2xrMUtRakcwanp4MlRkdnR6YzN5ako4S1BDVVpQVi1Qa2ZPdmwtSk1HR21tSUQ4dDNkR2x4OFoyVkh1MHM0MkR0WEtvQkdKQW9DQmJzSmxQbGZ5LURTMEV5UGFUUWF2OTdRRTVEcDUwM283dHJVeEYtZVkyRzFzeGpyZzRROHhMcUU2b0FGTTY4dFg4eXNWQlRydndjTlBiNE1lYTNTbjhKZDg?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Accidentes en Villa Nueva dejan personas heridas y daños materiales",
+   "fuente": "Emisoras Unidas",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPcy1yYUtzcUpJWHNrV0xwTWZ1MWRXUEdoSXduSVgzb0ZzeTFHM0xoeGZLZHpCUWFQV3ZGRUNxbFdiZ2NIeXV4NW1HdHhCNkt6blVxcFNNWGtnYUlSeGtpd2F1OWdkTzdaekw3VGo3TVV2bFNiTWYtOWs2S0R3TGdFVUpWcEt1N3lYRE9na3lhQQ?oc=5",
+   "mun": [
+    "Villa Nueva"
+   ],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Choque de tráiler complica el tránsito en la ruta al Pacífico",
+   "fuente": "Publinews",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRUM5emxGVGZBRGpxdzJFN2s5VlhPelRkd2VudHZJRVlDRlRuVkc5Y3Mtcm4wNDBVLWhIU3ZvRm5UalVfMXBidGdhRUgzczBHWTNDZXRpbkZ1WGtpNXZhRmJ6LTd6Z21ieW5CSzZPNnJEWjFIaGQ4cVU2OFZtczBSbnhuS3NjSHBFMERycVJUcVRVQjN3a3FmbF9SeF9RbjNHVVlCUzR6Vk4yMjg?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Prevén complicaciones en el tránsito de la capital por tres procesiones en Boca del Monte",
+   "fuente": "La Hora",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPRGVyNjBBZUVKdDdpRlRyaXRwZXZkbEFaMkpFY21iRDhJY0pFUnpUUndjX2tSRVUxUWl3em1HMF9TaDhFUmZIR3VONWVjTUQyMWJWbGw0TFNLXzJfcEVCeldzc1pDaUxQdk0zODdQTm4tLUgxQkI0b1Z0dUhiUERwRTFWSW1wVEZlZVlNcXg4SmRhanJpb3ZEUHJyZDdTT0dmZWotakl6dlNDamM4YWJyVnI4U2t5bktYazR4T3V0WFpsWnZ2VloyM3lTWW9lbUR2M1JLN3hfYw?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Corporativo Zeta Gas dona un camión cisterna como respuesta ante emergencias",
+   "fuente": "Soy502",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQkdMbGlPTmhreDR2NjQ2N0xOaHVOQzNGTENESWljWXNWVXpXSmZ3NjljM2hjMVJwWWQzZFRNSTdZZXdacEJUQURRbnlCSGpZT1pTT1Q1Zk10cGNSRHpEVzlDS293WGJBM2ZPMnFwdm1PVHNvQll4UWdaX09KV29sQ1A3YTFiUzQ?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "PMT anuncia que habrá tránsito complicado en la avenida Hincapié",
+   "fuente": "Prensa Libre",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOTUhQem5IM1ZzeHE3aUZmYUZwTGZtOTY2cDAtenZGQnV6WTZoZXlac2YxVEVYMkZleUMzRHF5MW5tbXJIb2ZOTVNuSV9JYlpmdTRUTmpsTWNHeEwzNkE2MW1kWVQ2cWRaZlhTMUtTVXY1WkpkZEpoc2xJTnREUzRvTUFrX2xLM21nZ0Nib0FQNlVBY1MySkQ0NUI1SV9FWnlqQm1jQVFSdGZKVGpIMUJfUHNra0tkMDhQdGtXeXF3?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Villa Nueva: congestionamiento afecta ruta al Pacífico este 11 de diciembre",
+   "fuente": "Publinews",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQkx6ZTBRZWpkWkRJOTJOUXE0OUxqUzVvUmJCdjZyZHA1Y3RoVzFnRi0tQnpsNjNRMEItUUE5VnRXVERidDJxTzJkaUJzbXJydDZDQkNuQlIyS1VaUC1VM3RtekpRSGNfWVF6MWdROWpvVnZIdTl2TXQxZm1xWDQ1cmtOblZzQmhQSi1ESzhyYm5zNWlDb0I2X1NReldfM0Jtejl6ZmNfT3NtSUJpR2ZuOTQ5dlZjX3pxTUE4dA?oc=5",
+   "mun": [
+    "Villa Nueva"
+   ],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Este será el recorrido del desfile navideño en Villa Nueva",
+   "fuente": "Soy502",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPZnlmSDJZdHIyVUxHajZxU0U3TXM3SktfUkwwTlU2bDZMX2NOcDJnWEZtNkxLSTZ5Tzc4VXpRR0VMSy1EdGNmM3Y0MzBUVlp2aTNYd0pWSGpaOUFQX21USkwxTlZ2dTBUdzZEbEFVcUM0eHdwRWFWRXRScHNQY05YWnFUOTktelRpajV5SGpuZWw?oc=5",
+   "mun": [
+    "Villa Nueva"
+   ],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Esaú Orizabal, el motorista que murió en la ruta al Pacífico este jueves",
+   "fuente": "Tv Azteca Guatemala",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQSzA3eEF3LWJVV1FxYXZqQWU4czVlaS1kRVFDWUV6VG43SHhSVXNMdVRZUFdNcDVicWlBQlR0ZzI5eXNzeWRBY3BmNVkzVXdlWXFRcmxrWnFvVkQ2ZXZkdlBQWDE0RjNHVFItVjlVMFF2X3B5QjE0Z3JFNnpYN0h4LVg3MFZTeVFubG5ZN2tFVUJTTUVYbzZnamZfZWp4M3ZhcWJhZXZyekl2ajFObEM1YVlhMUF4ckl2eVY0ag?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Anuncian Complicaciones Viales Por Procesiones En Boca Del Monte",
+   "fuente": "La Red 106.1 FM",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPY1BWUkw1M0hsaHlrOFJHeWpoX3R6ZHY1eWJ6YkVndUcxcVVwZmRBOU1fRUNuRklsdktwaGZ4bjFfRFM5WFZCcjdnR3FvWVZMVzRGb0F0OVJMcmE5OC01VXFUVWxaZW5yVzdRSVEybHd3WU1OSjVSTWtSbEJBWVdqdFBueHFEd3N0Z1hIeE8xWFFwWWtLR2xRYXFVekc?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Zeta Gas dona camión cisterna a Bomberos Municipales de Villa Nueva para atender emergencias",
+   "fuente": "Publinews",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxORHlrbmZsUUVpQ3Q5OWlZQkVhbTlpeHBvNDRraERqczhhNVJGUmxOY0hpU1d4WlZabFpvb2hXVFk5aXZqOGEtQ2RXWWpSUGlUTW9BVHpsYlpOTXdJUjAyNV9LRFVJc205T2lLTDZRU1dmY2tjM0dKVEVlMlplTHNrcjlzb3p5QjN2S3BuMDZOeDdJQ1BMVVZ6cWdSaHlEckZrelJNeG9XTTdRNngtTHpKSGhKMmdSOGJXU0ZEMlAtRTBwd2Y2Y2pKUXI3OUh6UUloUkhvTg?oc=5",
+   "mun": [
+    "Villa Nueva"
+   ],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Reportan colisión múltiple en la cuesta del Zope, Villa Nueva",
+   "fuente": "Tv Azteca Guatemala",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSnpSSkYtcHVJanNiYkxrOFo3VzBCcEt2T0Nhd0l3Um5IbzdtZE96dkRYWmFtanlLZkxDNHFIWldqWVdrdHdYZnQxR3ZvNFFpRjVxZFJmdjRVcGlBMHVwbnpfM3UtMlE4aWZPZTBpdmZLanpUR0xvVnFZZV9JM19WTFN6cjhBc3RwVHlzUjNkYy1JRkpQcW9qaEFvdlJCdE5ocnRaVjhpTkxOZzJnZEE?oc=5",
+   "mun": [
+    "Villa Nueva"
+   ],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Incendio Forestal En Carretera A El Salvador Alcanza Un 70% De Control",
+   "fuente": "La Red 106.1 FM",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTWtWdkh4cUxuSFJSRUFLNTdVZkU3VmRGOTJycWZWVndZejhRSElKMFVWWERBV3RkUHdlUlJRMEY1VXMwcTdEYXRzLUlPemZCbWo4OUdrNmQtU3o2WDkwcnRSR2sydDFGRG1XZkRDMzl0R2RyYzNCUUctV09kc1E2UmMtZDRCb1ZkUnVQWHFCS2dyTlJiSzRISTdTSWtVRDVXWEUw?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Un operativo interfuerzas en Villa María y Villa Nueva dejó 42 vehículos secuestrados",
+   "fuente": "puntalvillamaria.com.ar",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOdHl0OGR2S2pNVHNhZTVVSDlPdnFzM3doSW12MXd2SndQNXlPUFB3TFloLW96Vmp4MVpaR3dWaXl5YVlzYmdrelhRZ2txSFdOUmZwb3dnRkdqZXZoTGQyZkJCOVNJLUhkNnFubThPLTNKNWd6Z3RQMzI3RXZWcW9WSDlhS2dGOTRtUllVZV8tUmJ0VUkwR2lPOWxYT2VoaTJWdTZrdE9uU2k3VGVubmF4S3B3RVBjV1lhRl82RllQWm1sSUNHalhCMVlXVl9qUzRLQXc?oc=5",
+   "mun": [
+    "Villa Nueva"
+   ],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Cumbre para acceder a “mejores herramientas”",
+   "fuente": "El Diario del centro del país",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPZndSUnlMNjh1RFlKbTRUY21YVjI3SG43QW0wT2IxVDY4QWlTaXQ2MVlfbXZrVjhvX1M0NTlYMExvczBKU3FMeUxlcjFFU2NUUnRieGk4MlMzcWpZQlV1dVhOTE1lOUJoMHlsZGM0X1piSTVmLTFDUVpPTW5ZNFpyS016VHhLQWpVRUdYSlFPUVprd2ZTSFh0WGVJWno5NFJxUzdKRUhjbXZjVjdT?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "De víctima de una golpiza a ser juzgado por violencia familiar",
+   "fuente": "Villa María VIVO",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPQ1F1YWRVRDhJaGtxSXE2S1NrdUxINGs2YWFBTVRUTlRRMWwyX19TSUNhYy1OeW5mNURzdmJ4S1ZkVmJUMEJLOWcwbVdNYlNwOElOVVRfcG92cTl2RUZhTUpsanloMURVRUM3NnVQR0dEOFRpdExxTTJjSVJqcnJ0MDdKYm1FNGZ6RnNYaEhUVnZfcFZP?oc=5",
+   "mun": [],
+   "tipo": "seguridad",
+   "imp": "Recorridos de día y en grupos de tres."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "🔴🔵Corte de AGUA el 12 de diciembre:🚿descubre qué distritos de Lima se verán afectados, según Sedapal👇",
+   "fuente": "Facebook",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOMmROUmtQbkVoemxNZE9wNDhqcjFWa0pwWWQ1N045Qm9ENW9vQ0xKTmtqQXB0c0NaRWFyZ0FIWWlITTd0RWxDUW85cHV0Mi1DUnZ4a1JwMkdodjlWdGhEVXVEZFJBVWFoM1h6MFd1c0tfRlZyX041RlJZVmZUckV1VkZtaHVScW1tV0NKVTZwLU1vM3c5YWhhcm1McGktVWl6ZlIydFFGRXRKci1KMEl0NzZOUlRBMmJqT044ajZoVTE2a0dOV0QyQ1FqQUxLX2FqVjF2cjJTeFZLRC1ZWThINTFUaUJBb1NINVg0?oc=5",
+   "mun": [],
+   "tipo": "agua",
+   "imp": "El agua es nuestro tema principal: usar este caso en reuniones con vecinos."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Secuestraron 40 motos, un auto y un camión en un operativo interfuerzas",
+   "fuente": "Villa Maria Ya",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNlFOdXNHd25rV29KcU5DZVozU3BHTkppOURtVWo0UHo2T1lBU2M4UU9lZFM4TDV4MEMyZFA2Y0d1aERrazNEVE1YX0lFLWFTdmd2OUkyMVlvX284TnhzY0laR1RWRGo4dDhEMlg4R29sZmNfem9NSjh5WUdHblpNTDJ2OHJqVFktYzhLbVFtNmlnUF8wdmlNTXNRdUJYVmhIeUNkYVF6eUlvWDdFak1IeDZRZkctRE9P?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Córdoba Viva: una app con canales navegables, tránsito en vivo y agenda cultural | 10 de diciembre de 2026",
+   "fuente": "Hoy Día Córdoba",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE96MU9pOFpUQ2J1R3dJeW5vREVKZWx5YVZ2LVozeG9LaDFXQktfMmo1U2U3TW9JM1Y5ZGotdTBYRmRNeVYxX21mWl9IT0tUdFdORmprX0tPdXF4bnBtMnIw0gFkQVVfeXFMTzNVSzdfNFFiVjdQMF9tNzVtbFhxSThSVGM3eVJ1Vkh4a2RjV1Nxam5aVnQ1b09QQkExcmkzN0Q3WDVDZzZ3RlBMOEt4ZzAyM1lOZjAtcUZxVTRWeVg1NXUxcFhhUA?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Dolor en Pilar: murió una joven que cursaba el último año del secundario",
+   "fuente": "Villa María VIVO",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMXBMZlJ0eHJMMjJ0ekJYSUNaT1lxaVpvOHNRMy1PNTE4VWV5NHhZNGV4VVQzams0LW94TVZoUTh5dnN2V3RaLXRlSEUxY2I2UzRCVmhRN0FfSnMyVU9qWkUyMVV4Nkd0NV9Ka3pIRGNmajA3c25fdllabGJkcE9ULU1qSkowTFYxd3Z5SThrS2VsTEFVckJzR1VvWWFNNDYx?oc=5",
+   "mun": [],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "Municipalidad de Puerto Iguazú realiza desmonte de vivienda afectada por incendio en Villa Nueva",
+   "fuente": "Radio Cataratas",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNVDJLVzhCQlBqM2E2TVh4TWxmZWdQSnFiTUFoNWZNaTZ2ZHJad1JZVXVreG9wd0RUc2FJWEdYRVIzbXI3MmRiQU5RNWszemFiMDRuQWVEQVZFc0RRU3E5YzVuUks3RUhWZUdNZkJaTVpZaHB6UTdXRzZUemlIenRfSm1nSE9KbGFhNXRVaUt4cDFhbEhlR0NXUHowLXN1bjB2QmdYSTcyVGo0MGIwV3VBbXhudTJRSUMxbDZScFAwU0p2THZybVRiSTBRYTQwWXhF?oc=5",
+   "mun": [
+    "Villa Nueva"
+   ],
+   "tipo": "otro",
+   "imp": "Para conocimiento del equipo."
+  },
+  {
+   "f": "2026-12-11",
+   "t": "SIMARC suspende suministro de agua en Villa de Palau por reparación",
+   "fuente": "eltiempomx.com",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNcFNRWUtQMjZKTVdxS29QRTlJN2hCS3dHLURVN28tMUY4MUxNbk5hNXhzS0NoYjFoVFo5NmEyQ0I2WUo3TnN4NnhiUzR4ZzBJaFhmMUVCS21tdTJGZmVvbkx2QklkU1VfRUJfV29ieGhGX0hxSm5ZNDNqclZVYkx0UXpwT2NYSUtpU0FwdHJUOVl0SEhKS1Z5dFA4QnhlbTYx0gGgAUFVX3lxTE1wU1FZS1AyNkpNV3FLb1BFOUk3aEJLd0ctRFU3by0xRjgxTE1uTmE1eHNLQ2hiMWhUWjk2YTJDQjZZSjdOc3g2eGJTNHhnMEloWGYxRUJLbW11MkZmZW9uTHZCSWRTVV9FQl9Xb2J4aEZfSHFKblk0M2pyVlViTHRRenBPY1hJS2lTQXB0clQ5WXRISEpLVnl0UDhCeGVtNjE?oc=5",
+   "mun": [],
+   "tipo": "agua",
+   "imp": "El agua es nuestro tema principal: usar este caso en reuniones con vecinos."
+  }
  ]
 }
