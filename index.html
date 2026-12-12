@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Equipo Distrito Guatemala 2027</title>
 <meta name="claude:search" content="Tablero de campaña para un equipo territorial rumbo a las elecciones de 2027 en el departamento de Guatemala. Muestra mapas interactivos por municipio y sector, ranking de votantes, agenda compartida, estrategia, noticias de la competencia y un asistente por voz. Parecido a un centro de mando o dashboard electoral.">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a2a66"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a2a66"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <script>window.claude=window.claude||{use:async()=>null}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,8 +56,8 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
 .tag.r{background:#e31b2322;color:light-dark(#b3141a,#ff8a8f)}.tag.g{background:#14a06a22;color:light-dark(#0c7a50,#5fe0a8)}
 .nav-m{display:none}
 .side button[hidden]{display:none}
-.logo-fix{position:fixed;top:12px;right:14px;height:38px;width:auto;z-index:900;background:#fff;border-radius:10px;padding:4px;box-shadow:0 4px 14px #0003}
-.logo-s{height:34px;width:auto;display:block;margin-bottom:10px;background:#fff;border-radius:8px;padding:3px}
+.logo-fix{position:fixed;top:10px;right:12px;height:48px;width:auto;z-index:900;background:#fff;border-radius:14px;padding:5px 7px;box-shadow:0 6px 18px #0a2a6633,0 0 0 1px #0a2a6612}
+.logo-s{height:64px;width:auto;display:block;margin:0 0 14px;background:#fff;border-radius:16px;padding:7px 10px;box-shadow:0 8px 22px #0006}
 @media(min-width:861px){.logo-fix{display:none}}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}
 .nav-m{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--nav);z-index:50;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
@@ -75,6 +75,7 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
 <style>
 .hero{background:linear-gradient(135deg,var(--nav),var(--blue));color:#fff;border-radius:22px;padding:24px;margin-bottom:16px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}}
+.logo-h{height:44px;background:#fff;border-radius:12px;padding:4px 7px;margin-bottom:12px;display:block}@media(max-width:860px){.logo-h{display:none}}
 .hero h1{font-size:clamp(28px,4vw,44px)}.hero p{opacity:.85;margin:8px 0 0}
 .count{display:grid;grid-template-columns:1fr 1fr;gap:12px}.count div{background:#ffffff1c;border-radius:16px;padding:14px}
 .count b{font:800 clamp(34px,5vw,52px)/1 Outfit;display:block}.count span{font-size:13px;opacity:.85}
@@ -86,7 +87,7 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
 </style>
 <section class="view" id="v-inicio">
   <div class="hero">
-    <div><h1 id="heroT">Faltan días clave: hoy se organiza, el 29 de marzo se pide el voto</h1>
+    <div><img src="logo.png" alt="" class="logo-h" onerror="this.remove()"><h1 id="heroT">Faltan días clave: hoy se organiza, el 29 de marzo se pide el voto</h1>
       <p id="heroP">Distrito de Guatemala: 16 municipios, 19 diputados y 1.4 millones de votantes. Meta: 24,000 votos de Vamos para la primera casilla.</p></div>
     <div class="count"><div><b id="cC">–</b><span>días para la campaña (29 de marzo)</span></div><div><b id="cE">–</b><span>días para la elección (27 de junio)</span></div></div>
   </div>
