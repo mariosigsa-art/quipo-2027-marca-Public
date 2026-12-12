@@ -153,6 +153,8 @@ table>tr td{background:light-dark(#f8fbff,#10213f)}
 .mapwrap.full .legend{bottom:44px!important}
 .zbtn{display:flex;flex-direction:column;gap:8px}.zbtn button{width:48px;height:48px;font-size:22px;box-shadow:0 4px 14px #0004}
 .legend{z-index:500;bottom:34px!important}.zbtn{z-index:500;top:auto!important;bottom:28px;right:12px!important}
+.mlbl span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;font:800 12px Outfit,Inter,sans-serif;color:#fff;letter-spacing:.01em;text-shadow:0 0 3px #000,0 0 6px #000c,0 1px 2px #000}
+@media(max-width:600px){.mlbl span{font-size:10.5px}}
 .leaflet-tooltip.lbl{background:#0a2a66d9;color:#fff;border:0;border-radius:8px;font:600 11px Inter;padding:3px 7px;box-shadow:none}.leaflet-tooltip.lbl::before{display:none}
 .leaflet-popup-content{font:14px/1.45 Inter}.leaflet-container{font-family:Inter,sans-serif;background:#0b1a36}
 #map path.m{stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke;cursor:pointer;transition:opacity .2s}
@@ -322,7 +324,7 @@ const nItem=n=>`<div class="news-i"><span class="muted">${esc(fTxt(n.f))} · ${e
 
 // ---------- MAPA (satelital, gratis) ----------
 const METS=[['esf','Esfuerzo asignado','%'],['pad','Empadronados',''],['novot','No votaron 2023',''],['part','Participación 2023','%'],['agua','Sin agua entubada','%'],['dren','Sin drenaje','%']];
-let met='esf',dist='DG',selM=null,LM=null,capMun=null,capSec=null,legendC=null;
+let met='esf',dist='DG',selM=null,LM=null,capMun=null,capSec=null,capLbl=null,legendC=null;
 const byN={};
 $('metChips').innerHTML=METS.map(([k,t])=>`<button class="chip${k===met?' on':''}" data-m="${k}">${t}</button>`).join('');
 $('metChips').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;met=b.dataset.m;[...$('metChips').children].forEach(c=>c.classList.toggle('on',c===b));paint()};
@@ -348,6 +350,9 @@ function drawMap(){
     if(m)l.bindTooltip(`<b>${esc(m.n)}</b> · prioridad ${m.prio}<br>Empadronados: ${fmt(m.pad)}<br>No votaron: ${fmt(m.novot)}<br>Meta 1.ª casilla: ${fmt(m.meta1)}`,{sticky:true});
     l.on('click',()=>{if(dist==='DG')pickMun(f.properties.n)});
     if(dist==='DG')l.on('mouseover',()=>l.setStyle({weight:3})).on('mouseout',()=>capMun.resetStyle(l));}}).addTo(LM);
+  if(capLbl)capLbl.remove();capLbl=L.layerGroup().addTo(LM);
+  if(dist==='DG')feats.forEach(f=>{const c=d3.geoCentroid(f);L.marker([c[1],c[0]],{interactive:false,icon:L.divIcon({className:'mlbl',html:`<span>${esc(f.properties.n)}</span>`,iconSize:null})}).addTo(capLbl)});
+  if(!LM._lblHook){LM._lblHook=1;LM.on('zoomend',()=>{if(capLbl)(LM.getZoom()>=13.5?LM.removeLayer(capLbl):(dist==='DG'&&LM.addLayer(capLbl)))})}
   LM.fitBounds(capMun.getBounds(),{padding:[20,20]});
   if(dist==='DG'){paint();if(selM)pickMun(selM);else resetPanel()}else drawDC();
   setTimeout(()=>LM.invalidateSize(),50);
