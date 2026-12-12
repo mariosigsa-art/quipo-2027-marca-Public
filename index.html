@@ -294,7 +294,7 @@ table>tr td{background:light-dark(#f8fbff,#10213f)}
     <p class="muted" id="aState"></p></div>
 </section>
 
-<p class="muted" style="text-align:center;font-size:11px;margin-top:30px">Elaborado por MP</p>
+<p class="muted" style="text-align:center;font-size:11px;margin-top:30px">Realizado por MSc. Mario Pacheco</p>
 </main>
 </div>
 <nav class="nav-m" id="navm"></nav>
@@ -315,7 +315,7 @@ const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)|
 const ICON={inicio:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',mapa:'M9 4l6 2 6-2v16l-6 2-6-2-6 2V6zM9 4v16M15 6v16',municipios:'M4 20V9h4v11M10 20V4h4v16M16 20v-7h4v7',agenda:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',estrategia:'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 11a1 1 0 1 0 1 1',noticias:'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7',historia:'M12 7v5l3 3M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5',empadronate:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2',asistente:'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3'};
 const VIEWS=[['inicio','Inicio'],['mapa','Mapa'],['municipios','Municipios'],['agenda','Agenda'],['estrategia','Estrategia'],['noticias','Noticias'],['empadronate','Empadrónate'],['historia','Historia'],['asistente','Asistente']];
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[k]}"/></svg>`;
-$('side').insertAdjacentHTML('beforeend',VIEWS.map(([k,t])=>`<button data-go="${k}">${ico(k)}${t}</button>`).join('')+'<button id="inst" hidden>'+ico('inicio')+'Instalar en la computadora</button><div class="foot">Elaborado por MP</div>');
+$('side').insertAdjacentHTML('beforeend',VIEWS.map(([k,t])=>`<button data-go="${k}">${ico(k)}${t}</button>`).join('')+'<button id="inst" hidden>'+ico('inicio')+'Instalar en la computadora</button><div class="foot">Realizado por MSc. Mario Pacheco</div>');
 $('navm').innerHTML=VIEWS.map(([k,t])=>`<button data-go="${k}">${ico(k)}${{municipios:'Lugares',estrategia:'Plan',empadronate:'Padrón',asistente:'Ayuda'}[k]||t}</button>`).join('');
 let D,GEO,PTS={},NEWS={noticias:[],recomendaciones:[]},mapReady=false;
 function go(v){if(!VIEWS.some(x=>x[0]===v))v='inicio';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v&&!b.classList.contains('btn')));if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);window.scrollTo(0,0);if(v==='mapa'&&D&&GEO&&!mapReady){mapReady=true;requestAnimationFrame(drawMap)}if(v==='historia'&&D&&GEO)requestAnimationFrame(drawHist)}

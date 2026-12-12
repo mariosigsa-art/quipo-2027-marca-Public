@@ -8,4 +8,4 @@ App web instalable (en teléfono y computadora) del equipo de campaña.
 - **Noticias:** se actualizan solas todos los días a las 6:45 con Google Noticias (`.github/workflows/noticias.yml`).
 - **Datos:** `datos.json` (municipios, sectores, metas), `geo.json` (límites de OpenStreetMap), `sectores.json` (ubicación aproximada de colonias).
 
-Elaborado por MP
+Realizado por MSc. Mario Pacheco
