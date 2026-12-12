@@ -20,7 +20,7 @@ h2{font-size:22px;margin-bottom:12px}h3{font-size:17px;margin-bottom:6px}
 a{color:var(--sky)}button,select,input,textarea{font:inherit;font-size:16px}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10px;border:1px solid light-dark(#c9d6ea,#2a4478);border-radius:12px;margin:8px}.stack td{border:0!important;background:none!important}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -48,7 +48,7 @@ main{padding:22px clamp(14px,3vw,34px) 100px;max-width:1300px;width:100%}
 .btn.sec{background:var(--soft);color:var(--ink)}
 .btn:focus-visible,.chip:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:4px 0 10px}
-table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:start;color:var(--mut);font-weight:600;padding:8px;border-bottom:2px solid var(--line);white-space:nowrap}td{padding:9px 8px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border:1px solid light-dark(#c9d6ea,#2a4478);border-radius:12px;overflow:hidden}th{text-align:start;font-weight:700;padding:10px;white-space:nowrap;background:var(--nav);color:#fff;border-right:1px solid #ffffff26}td{padding:10px;border-right:1px solid light-dark(#c9d6ea,#2a4478);border-top:1px solid light-dark(#c9d6ea,#2a4478)}th:last-child,td:last-child{border-right:0}tbody tr:nth-child(even) td,table>tr:nth-child(odd) td{background:light-dark(#f4f8fd,#12264c)}td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
 tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
 .bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:7px 0;font-size:14px}
 .bar i{display:block;height:14px;border-radius:7px;background:var(--blue)}.bar i.r{background:var(--red)}
@@ -106,7 +106,10 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
 <style>
 .maphead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .mapwrap{position:relative;background:light-dark(#dfe9f6,#0b1a36);border-radius:18px;overflow:hidden;height:min(68vh,620px);touch-action:none}
-#map{width:100%;height:100%}
+#map,#gmap{width:100%;height:100%;border:0;display:block}#gmap[hidden]{display:none}
+.mapwrap.full{position:fixed;inset:0;z-index:3000;height:100dvh;border-radius:0}
+.mapwrap.full .legend{bottom:44px!important}
+.zbtn{display:flex;flex-direction:column;gap:8px}.zbtn button{width:48px;height:48px;font-size:22px;box-shadow:0 4px 14px #0004}
 .legend{z-index:500;bottom:34px!important}.zbtn{z-index:500;top:auto!important;bottom:28px;right:12px!important}
 .leaflet-tooltip.lbl{background:#0a2a66d9;color:#fff;border:0;border-radius:8px;font:600 11px Inter;padding:3px 7px;box-shadow:none}.leaflet-tooltip.lbl::before{display:none}
 .leaflet-popup-content{font:14px/1.45 Inter}.leaflet-container{font-family:Inter,sans-serif;background:#0b1a36}
@@ -127,13 +130,14 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
     <h2 style="margin:0">Mapa interactivo</h2>
     <div class="chips" id="distChips"><button class="chip on" data-d="DG">Distrito Guatemala</button><button class="chip" data-d="DC">Distrito Central</button></div>
   </div>
+  <div class="chips" id="vistaChips" style="margin-bottom:10px"><button class="chip on" data-v2="datos">Mapa con datos</button><button class="chip" data-v2="google">Google satélite</button></div>
   <div class="chips" id="metChips" style="margin-bottom:12px"></div>
   <div class="two">
-    <div class="mapwrap" id="mapwrap"><div id="map"></div><div class="legend" id="legend"></div>
-      <div class="zbtn"><button id="zre" aria-label="Ver todo el distrito" title="Ver todo">⤢</button></div></div>
+    <div class="mapwrap" id="mapwrap"><div id="map"></div><iframe id="gmap" title="Google Maps satélite" hidden loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="legend" id="legend"></div>
+      <div class="zbtn"><button id="zfull" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><button id="zre" aria-label="Ver todo el distrito" title="Ver todo">⌂</button></div></div>
     <div class="card panel" id="mpanel"><h3>Toca un municipio</h3><p class="muted">Arrastra para moverte y usa los botones o dos dedos para acercar. Al tocar un municipio verás sus colonias y aldeas en el mapa.</p></div>
   </div>
-  <p class="muted">Imágenes satelitales: Esri y Maxar. Límites: OpenStreetMap. Ubicación de colonias aproximada. Padrón: TSE 8 de diciembre de 2026; habitantes y servicios: Censo 2018.</p>
+  <p class="muted">Imágenes satelitales: Esri, Maxar y Google. En el celular, toca ⛶ para pantalla completa y amplía con dos dedos. Límites: OpenStreetMap. Ubicación de colonias aproximada. Padrón: TSE 8 de diciembre de 2026; habitantes y servicios: Censo 2018.</p>
 </section>
 
 <!-- MUNICIPIOS -->
@@ -289,10 +293,10 @@ function styleM(f){if(dist==='DC')return{color:'#fff',weight:2,fillColor:'#e31b2
 function paint(){if(!capMun)return;capMun.setStyle(styleM);if(dist!=='DG')return;const M=METS.find(x=>x[0]===met),s=scale();const st=[0,.25,.5,.75,1].map(t=>s.it(t)).join(',');$('legend').innerHTML=`<b>${M[1]}</b><div class="g" style="background:linear-gradient(90deg,${st})"></div><div style="display:flex;justify-content:space-between"><span>${fmt(s.lo)}${M[2]}</span><span>${fmt(s.hi)}${M[2]}</span></div>`}
 function drawMap(){
   if(!window.L){$('map').innerHTML='<p style="padding:20px">El mapa necesita internet.</p>';return}
-  if(!LM){LM=L.map('map',{zoomControl:true,attributionControl:true,preferCanvas:false}).setView([14.6,-90.52],10);
-    const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imágenes: Esri, Maxar, Earthstar Geographics'});
-    const lab=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19});
-    const cal=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+  if(!LM){LM=L.map('map',{zoomControl:true,attributionControl:true,touchZoom:true,bounceAtZoomLimits:false,zoomSnap:0.25,wheelPxPerZoomLevel:90,maxZoom:20}).setView([14.6,-90.52],10);
+    const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:18,attribution:'Imágenes: Esri, Maxar, Earthstar Geographics'});
+    const lab=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:18});
+    const cal=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:19,attribution:'© OpenStreetMap'});
     const hib=L.layerGroup([sat,lab]).addTo(LM);
     L.control.layers({'Satélite':hib,'Satélite sin nombres':sat,'Calles':cal},null,{position:'topright'}).addTo(LM);
     L.control.scale({imperial:false}).addTo(LM);}
@@ -323,7 +327,11 @@ function drawDC(){const C=D.DC;const mx=d3.max(C.zonas,z=>z.pad);
   $('mpanel').innerHTML=`<h3>Distrito Central</h3><p class="muted">11 diputados · ${fmt(C.pad)} empadronados</p><div class="grid"><div class="kpi"><b>${fmt(C.meta1)}</b><span>votos para la 1.ª casilla</span></div><div class="kpi"><b>${fmt(C.novot)}</b><span>no votaron en 2023</span></div></div><p>${esc(C.brecha)}</p><p class="muted">Toca una zona para ver sus colonias.</p>`+C.zonas.map(z=>`<button class="chip" data-z="${esc(z.n)}">${esc(z.n)}</button>`).join(' ');
   $('mpanel').onclick=e=>{const b=e.target.closest('[data-z]');if(b)dcPanel(C.zonas.find(z=>z.n===b.dataset.z))}}
 function dcPanel(z){LM.flyTo([z.lat,z.lng],14,{duration:.8});$('mpanel').innerHTML=`<h3>${esc(z.n)}</h3>${earthBtn(z.lat,z.lng,5000)}<div class="grid"><div class="kpi"><b>${fmt(z.pad)}</b><span>empadronados (estim.)</span></div><div class="kpi"><b>${fmt(z.novot)}</b><span>no votaron 2023</span></div><div class="kpi"><b>${fmt(z.muj)}</b><span>mujeres</span></div><div class="kpi"><b>${fmt(z.hom)}</b><span>hombres</span></div></div><p>${esc(z.det)}</p><p><b>Necesidad:</b> ${esc(z.nec)} · <b>Esfuerzo:</b> ${z.esf}% · <b>Meta 1.ª:</b> ${fmt(z.meta1)}</p><h3>Sectores prioritarios</h3>`+z.sec.map(s=>`<div class="bar"><span>${esc(s[0])}</span><i style="width:${s[1]*2.5}%"></i><span class="muted">${s[1]}%</span></div>`).join('')}
-$('zre').onclick=()=>{selM=null;drawMap()};
+$('zre').onclick=()=>{selM=null;if(!$('gmap').hidden)showGoogle();else drawMap()};
+$('zfull').onclick=()=>{const w=$('mapwrap');w.classList.toggle('full');$('zfull').textContent=w.classList.contains('full')?'✕':'⛶';setTimeout(()=>{if(!LM)return;LM.invalidateSize();if(!selM&&capMun)LM.fitBounds(capMun.getBounds(),{padding:[16,16]})},80)};
+function showGoogle(){const c=LM?LM.getCenter():{lat:14.6,lng:-90.52},z=LM?Math.round(LM.getZoom()):11;$('gmap').src=`https://maps.google.com/maps?ll=${c.lat.toFixed(5)},${c.lng.toFixed(5)}&z=${z}&t=k&output=embed&hl=es`;$('gmap').hidden=false;$('map').style.display='none';$('legend').style.display='none';$('metChips').style.display='none'}
+function showDatos(){$('gmap').hidden=true;$('map').style.display='';$('legend').style.display='';$('metChips').style.display=dist==='DG'?'':'none';setTimeout(()=>LM&&LM.invalidateSize(),60)}
+$('vistaChips').onclick=e=>{const b=e.target.closest('[data-v2]');if(!b)return;[...$('vistaChips').children].forEach(c=>c.classList.toggle('on',c===b));b.dataset.v2==='google'?showGoogle():showDatos()};
 addEventListener('resize',()=>{if(LM)LM.invalidateSize()});
 
 // ---------- MUNICIPIOS ----------
