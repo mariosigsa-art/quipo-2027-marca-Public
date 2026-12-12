@@ -61,7 +61,7 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
 @media(min-width:861px){.logo-fix{display:none}}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}
 .nav-m{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--nav);z-index:50;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-.nav-m button{all:unset;color:#c9d6f0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;min-width:44px;cursor:pointer}
+.nav-m button{all:unset;flex:1 1 0;min-width:0;padding:6px 0!important;text-align:center;color:#c9d6f0;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;min-width:44px;cursor:pointer}
 .nav-m button.on{color:#fff;font-weight:700}.nav-m svg{width:22px;height:22px}}
 
 /* Paleta viva para cuadros y tablas */
@@ -241,6 +241,37 @@ table>tr td{background:light-dark(#f8fbff,#10213f)}
     <div class="chips" id="nFil" style="margin:10px 0"></div><div id="nList"></div></div>
 </section>
 
+<!-- EMPADRONATE -->
+<style>
+.qrbox{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:900px){.qrbox{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
+.qrcard{background:linear-gradient(135deg,#0ea5a4,#0284c7 55%,#6d28d9);border-radius:24px;padding:22px;text-align:center;color:#fff;box-shadow:0 14px 34px #0a2a6633}
+.qrcard img{width:min(100%,300px);border-radius:16px;background:#fff;padding:10px;display:block;margin:12px auto}
+.qrcard b{font:800 22px Outfit}
+.pasos li{margin:10px 0}.pasos{padding-left:22px}
+.fecha{display:inline-block;background:light-dark(#ffe4e6,#881337);color:light-dark(#9f1239,#fff);border-radius:12px;padding:8px 14px;font-weight:700;margin:6px 0 12px}
+</style>
+<section class="view" id="v-empadronate">
+  <div class="card"><h2>Empadrónate o actualiza tus datos</h2>
+  <div class="qrbox">
+    <div class="qrcard"><b>Escanea con la cámara</b><img src="qr-empadronamiento.png" alt="Código QR para empadronarse o actualizar la residencia electoral en el portal del TSE"><span>Guía oficial del TSE · gratis</span></div>
+    <div>
+      <span class="fecha">Último día para empadronarse: 20 de marzo de 2027</span>
+      <p>Con tu DPI puedes empadronarte o cambiar tu residencia electoral desde el celular, en el Portal Web del Tribunal Supremo Electoral. Es gratis.</p>
+      <ol class="pasos">
+        <li>Escanea el código o toca <b>Abrir la guía del TSE</b>.</li>
+        <li>Si no tienes cuenta en el Portal Web del TSE, créala con tu DPI.</li>
+        <li>Entra al portal y elige <b>Empadronamiento y Actualización</b> en el menú.</li>
+        <li>Pon la dirección donde <b>vives de verdad</b>: ahí te toca votar.</li>
+        <li>Si el sistema no te deja, ve a la delegación del TSE de tu municipio o a una jornada móvil.</li>
+      </ol>
+      <a class="btn" style="display:inline-block;text-decoration:none" href="https://ayudaportalweb.tse.org.gt/es/portal_web/empadronamientoOActualizacion" target="_blank" rel="noopener">Abrir la guía del TSE</a>
+      <button class="btn sec" id="shareQR" type="button">Compartir por WhatsApp</button>
+      <p class="muted" style="margin-top:14px">Para el equipo: solo el TSE empadrona. Ayuda a la gente a hacerlo, pero no guardes números de DPI, no pidas el voto y no des nada a cambio.</p>
+    </div>
+  </div></div>
+</section>
+
 <!-- ASISTENTE -->
 <style>
 .chat{display:flex;flex-direction:column;gap:10px;max-height:56vh;overflow:auto;padding:4px}
@@ -277,11 +308,11 @@ const fTxt=f=>new Date(f+'T12:00:00').toLocaleDateString('es-GT',{weekday:'short
 const pct=s=>{const m=String(s||'').match(/([\d.]+)%/);return m?+m[1]:null};
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 
-const ICON={inicio:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',mapa:'M9 4l6 2 6-2v16l-6 2-6-2-6 2V6zM9 4v16M15 6v16',municipios:'M4 20V9h4v11M10 20V4h4v16M16 20v-7h4v7',agenda:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',estrategia:'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 11a1 1 0 1 0 1 1',noticias:'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7',asistente:'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3'};
-const VIEWS=[['inicio','Inicio'],['mapa','Mapa'],['municipios','Municipios'],['agenda','Agenda'],['estrategia','Estrategia'],['noticias','Noticias'],['asistente','Asistente']];
+const ICON={inicio:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',mapa:'M9 4l6 2 6-2v16l-6 2-6-2-6 2V6zM9 4v16M15 6v16',municipios:'M4 20V9h4v11M10 20V4h4v16M16 20v-7h4v7',agenda:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',estrategia:'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 11a1 1 0 1 0 1 1',noticias:'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7',empadronate:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2',asistente:'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3'};
+const VIEWS=[['inicio','Inicio'],['mapa','Mapa'],['municipios','Municipios'],['agenda','Agenda'],['estrategia','Estrategia'],['noticias','Noticias'],['empadronate','Empadrónate'],['asistente','Asistente']];
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[k]}"/></svg>`;
 $('side').insertAdjacentHTML('beforeend',VIEWS.map(([k,t])=>`<button data-go="${k}">${ico(k)}${t}</button>`).join('')+'<button id="inst" hidden>'+ico('inicio')+'Instalar en la computadora</button><div class="foot">Elaborado por MP</div>');
-$('navm').innerHTML=VIEWS.map(([k,t])=>`<button data-go="${k}">${ico(k)}${t}</button>`).join('');
+$('navm').innerHTML=VIEWS.map(([k,t])=>`<button data-go="${k}">${ico(k)}${{municipios:'Lugares',estrategia:'Plan',empadronate:'Padrón'}[k]||t}</button>`).join('');
 let D,GEO,PTS={},NEWS={noticias:[],recomendaciones:[]},mapReady=false;
 function go(v){if(!VIEWS.some(x=>x[0]===v))v='inicio';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v&&!b.classList.contains('btn')));if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);window.scrollTo(0,0);if(v==='mapa'&&D&&GEO&&!mapReady){mapReady=true;requestAnimationFrame(drawMap)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
@@ -438,6 +469,7 @@ function renderNews(){const tipos=[['todas','Todas'],['Villa Canales','Villa Can
   $('nUpd').textContent=NEWS.actualizado?'Actualizado: '+new Date(NEWS.actualizado).toLocaleString('es-GT',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'. Se actualiza sola todos los días a las 7:00 con Google Noticias.':''}
 $('nFil').onclick=e=>{const b=e.target.closest('[data-nf]');if(b){nf=b.dataset.nf;renderNews()}};
 
+$('shareQR').onclick=()=>{const t='Empadrónate o actualiza tu residencia electoral, gratis, antes del 20 de marzo de 2027. Guía oficial del TSE: https://ayudaportalweb.tse.org.gt/es/portal_web/empadronamientoOActualizacion';if(navigator.share){navigator.share({text:t}).catch(()=>{})}else{location.href='https://wa.me/?text='+encodeURIComponent(t)}};
 // ---------- ASISTENTE ----------
 const SUG=['¿Qué hago hoy?','¿Cómo está Villa Canales?','¿Qué hace la competencia?','¿Dónde hay más gente que no votó?','¿Qué no puedo hacer antes del 29 de marzo?'];
 $('sug').innerHTML=SUG.map(s=>`<button class="chip" data-q="${esc(s)}">${esc(s)}</button>`).join('');
