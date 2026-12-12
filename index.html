@@ -63,6 +63,37 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
 .nav-m{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--nav);z-index:50;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .nav-m button{all:unset;color:#c9d6f0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;min-width:44px;cursor:pointer}
 .nav-m button.on{color:#fff;font-weight:700}.nav-m svg{width:22px;height:22px}}
+
+/* Paleta viva para cuadros y tablas */
+.panel .grid,#detalle .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.panel .kpi b,#detalle .kpi b{font-size:24px}
+:root{--c1:#0ea5a4;--c2:#f97316;--c3:#8b5cf6;--c4:#0284c7;--c5:#e11d48;--c6:#16a34a}
+#kpis .kpi{border:0;color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 24px #0a2a6626}
+#kpis .kpi span,#kpis .kpi em{color:#ffffffe6}#kpis .kpi em{font-weight:700}
+#kpis .kpi::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:#ffffff1f}
+#kpis .kpi:nth-child(6n+1){background:linear-gradient(135deg,#0ea5a4,#0f766e)}
+#kpis .kpi:nth-child(6n+2){background:linear-gradient(135deg,#f97316,#c2410c)}
+#kpis .kpi:nth-child(6n+3){background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+#kpis .kpi:nth-child(6n+4){background:linear-gradient(135deg,#0284c7,#1e40af)}
+#kpis .kpi:nth-child(6n+5){background:linear-gradient(135deg,#e11d48,#9f1239)}
+#kpis .kpi:nth-child(6n+6){background:linear-gradient(135deg,#16a34a,#15803d)}
+.panel .kpi,#detalle .kpi{border-radius:14px;padding:12px;border:0}
+.panel .grid .kpi:nth-child(6n+1),#detalle .grid .kpi:nth-child(6n+1){background:light-dark(#ccfbf1,#134e4a)}
+.panel .grid .kpi:nth-child(6n+2),#detalle .grid .kpi:nth-child(6n+2){background:light-dark(#ffedd5,#7c2d12)}
+.panel .grid .kpi:nth-child(6n+3),#detalle .grid .kpi:nth-child(6n+3){background:light-dark(#ede9fe,#4c1d95)}
+.panel .grid .kpi:nth-child(6n+4),#detalle .grid .kpi:nth-child(6n+4){background:light-dark(#e0f2fe,#0c4a6e)}
+.panel .grid .kpi:nth-child(6n+5),#detalle .grid .kpi:nth-child(6n+5){background:light-dark(#ffe4e6,#881337)}
+.panel .grid .kpi:nth-child(6n+6),#detalle .grid .kpi:nth-child(6n+6){background:light-dark(#dcfce7,#14532d)}
+th{background:linear-gradient(90deg,#0f766e,#0284c7 55%,#6d28d9)!important}
+tbody tr:nth-child(4n+1) td{background:light-dark(#f0fdfa,#0f2a33)!important}
+tbody tr:nth-child(4n+2) td{background:light-dark(#fff7ed,#2a1d14)!important}
+tbody tr:nth-child(4n+3) td{background:light-dark(#f5f3ff,#1f1a3a)!important}
+tbody tr:nth-child(4n+4) td{background:light-dark(#f0f9ff,#0f2238)!important}
+tbody tr.click:hover td{background:light-dark(#fef9c3,#3a3410)!important}
+table>tr td{background:light-dark(#f8fbff,#10213f)}
+.bar i{background:linear-gradient(90deg,#0ea5a4,#0284c7)}.bar i.r{background:linear-gradient(90deg,#f97316,#e11d48)}
+.reco{background:linear-gradient(135deg,light-dark(#fef3c7,#3a2a07),light-dark(#ffffff,#0f2142) 70%);border-left:6px solid #f59e0b}
+.card h2{display:flex;align-items:center;gap:10px}.card h2::before{content:"";width:8px;height:22px;border-radius:4px;background:linear-gradient(#0ea5a4,#8b5cf6);flex:none}
+.tag{background:light-dark(#e0f2fe,#0c4a6e)}
 </style>
 <div class="app">
 <aside class="side" id="side">
@@ -340,7 +371,7 @@ function munCard(m,short){
   const sec=`<div class="scroll"><table class="stack"><thead><tr><th>Sector</th><th class="n">Habitantes</th><th class="n">Padrón</th><th class="n">Sin agua</th><th class="n">Sin drenaje</th><th class="n">Esfuerzo</th><th class="n">Meta</th></tr></thead><tbody>${m.sec.map(s=>`<tr><td>${esc(s.n)}</td><td class="n">${fmt(s.pob)}</td><td class="n">${fmt(s.pad)}</td><td class="n">${s.agua==null?'':s.agua+'%'}</td><td class="n">${s.dren==null?'':s.dren+'%'}</td><td class="n"><b>${s.esf}%</b></td><td class="n">${fmt(s.meta)}</td></tr>`).join('')}</tbody></table></div>`;
   return `<h3>${esc(m.n)} <span class="tag ${m.prio===1?'r':''}">Prioridad ${m.prio}</span></h3>
   <div class="grid" style="margin:10px 0"><div class="kpi"><b>${fmt(m.pad)}</b><span>empadronados</span></div><div class="kpi"><b>${fmt(m.novot)}</b><span>no votaron 2023</span></div><div class="kpi"><b>${fmt(m.muj)}</b><span>mujeres</span></div><div class="kpi"><b>${fmt(m.hom)}</b><span>hombres</span></div><div class="kpi"><b>${m.part?m.part+'%':'—'}</b><span>participación</span></div><div class="kpi"><b>${fmt(m.meta1)}</b><span>meta 1.ª casilla</span></div></div>
-  <table class="stack"><tr><th>Tema</th><th>Situación</th></tr>${[['Política',m.alcalde],['Agua',m.agua],['Drenaje',m.dren],['Seguridad',m.seg],['Tema local',m.tema],['Oportunidad',m.opo]].filter(r=>r[1]).map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}</td></tr>`).join('')}</table>
+  <table class="stack"><thead><tr><th>Tema</th><th>Situación</th></tr></thead><tbody>${[['Política',m.alcalde],['Agua',m.agua],['Drenaje',m.dren],['Seguridad',m.seg],['Tema local',m.tema],['Oportunidad',m.opo]].filter(r=>r[1]).map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
   <h3 style="margin-top:16px">Colonias, aldeas y sectores</h3>${sec}
   ${short?`<button class="btn sec" style="margin-top:10px" data-open="${esc(m.n)}">Abrir ficha completa</button>`:`
   <h3 style="margin-top:16px">Grupos organizados</h3><p class="muted">Marca con el equipo el estado de cada grupo en ${esc(m.n)}.</p>
