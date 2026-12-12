@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipo Distrito Guatemala 2027</title>
+<meta name="claude:search" content="Tablero de campaña para un equipo territorial rumbo a las elecciones de 2027 en el departamento de Guatemala. Muestra mapas interactivos por municipio y sector, ranking de votantes, agenda compartida, estrategia, noticias de la competencia y un asistente por voz. Parecido a un centro de mando o dashboard electoral.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a2a66"><link rel="apple-touch-icon" href="icon-192.png">
+<script>window.claude=window.claude||{use:async()=>null}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3fa,#08142b);--card:light-dark(#ffffff,#0f2142);--ink:light-dark(#0c1f3f,#e8eefb);--mut:light-dark(#5a6b88,#9fb0cf);--line:light-dark(#dde6f2,#1d3360);--nav:#0a2a66;--blue:#1858a8;--sky:#3fa9f5;--red:#e31b23;--ok:#14a06a;--soft:light-dark(#e6eefb,#132a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:22px;margin-bottom:12px}h3{font-size:17px;margin-bottom:6px}
+a{color:var(--sky)}button,select,input,textarea{font:inherit;font-size:16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{background:var(--nav);color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{font:800 20px Outfit;padding:0 10px 18px;letter-spacing:.01em}.brand small{display:block;font:500 12px Inter;opacity:.7;margin-top:4px}
+.side button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;color:#c9d6f0;font-weight:500;min-height:44px}
+.side button:hover{background:#ffffff14}.side button.on{background:#fff;color:var(--nav);font-weight:700}
+.side button:focus-visible{outline:2px solid var(--sky)}
+.side svg{width:20px;height:20px;flex:none}
+.side .foot{margin-top:auto;font-size:11px;opacity:.55;padding:10px}
+main{padding:22px clamp(14px,3vw,34px) 100px;max-width:1300px;width:100%}
+.view{display:none}.view.on{display:block;animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}@media(min-width:980px){.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.muted{color:var(--mut);font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;font-size:14px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:12px;padding:11px 18px;cursor:pointer;font-weight:600;min-height:44px}
+.btn.sec{background:var(--soft);color:var(--ink)}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:4px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:start;color:var(--mut);font-weight:600;padding:8px;border-bottom:2px solid var(--line);white-space:nowrap}td{padding:9px 8px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--blue)}.bar i.r{background:var(--red)}
+.tag{display:inline-block;font-size:12px;border-radius:8px;padding:3px 8px;background:var(--soft);color:var(--ink);margin:2px 4px 2px 0}
+.tag.r{background:#e31b2322;color:light-dark(#b3141a,#ff8a8f)}.tag.g{background:#14a06a22;color:light-dark(#0c7a50,#5fe0a8)}
+.nav-m{display:none}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}
+.nav-m{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--nav);z-index:50;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.nav-m button{all:unset;color:#c9d6f0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;min-width:44px;cursor:pointer}
+.nav-m button.on{color:#fff;font-weight:700}.nav-m svg{width:22px;height:22px}}
+</style>
+<div class="app">
+<aside class="side" id="side">
+  <div class="brand">Equipo Distrito Guatemala<small>Vamos · Elecciones 2027</small></div>
+</aside>
+<main>
+
+<!-- INICIO -->
+<style>
+.hero{background:linear-gradient(135deg,var(--nav),var(--blue));color:#fff;border-radius:22px;padding:24px;margin-bottom:16px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}}
+.hero h1{font-size:clamp(28px,4vw,44px)}.hero p{opacity:.85;margin:8px 0 0}
+.count{display:grid;grid-template-columns:1fr 1fr;gap:12px}.count div{background:#ffffff1c;border-radius:16px;padding:14px}
+.count b{font:800 clamp(34px,5vw,52px)/1 Outfit;display:block}.count span{font-size:13px;opacity:.85}
+.kpi b{font:700 28px/1.1 Outfit;display:block}.kpi span{font-size:13px;color:var(--mut)}.kpi em{font-style:normal;color:var(--red);font-weight:600;font-size:13px}
+.reco li{margin:8px 0}
+.news-i{padding:12px 0;border-bottom:1px solid var(--line)}.news-i:last-child{border:0}
+.news-i b{display:block;margin:3px 0}.news-i .imp{color:var(--blue);font-size:14px}
+:root[data-theme=dark] .news-i .imp{color:var(--sky)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .news-i .imp{color:var(--sky)}}
+</style>
+<section class="view" id="v-inicio">
+  <div class="hero">
+    <div><h1 id="heroT">Faltan días clave: hoy se organiza, el 29 de marzo se pide el voto</h1>
+      <p id="heroP">Distrito de Guatemala: 16 municipios, 19 diputados y 1.4 millones de votantes. Meta: 24,000 votos de Vamos para la primera casilla.</p></div>
+    <div class="count"><div><b id="cC">–</b><span>días para la campaña (29 de marzo)</span></div><div><b id="cE">–</b><span>días para la elección (27 de junio)</span></div></div>
+  </div>
+  <div class="grid" id="kpis" style="margin-bottom:16px"></div>
+  <div class="two">
+    <div class="card"><h2>Noticias de hoy</h2><p id="resumen" class="muted"></p><div id="newsTop"></div><button class="btn sec" data-go="noticias">Ver todas las noticias</button></div>
+    <div>
+      <div class="card reco"><h2>Recomendaciones del día</h2><ul id="recos"></ul><p class="muted" id="fase"></p></div>
+      <div class="card"><h2>Avance del equipo hacia la meta</h2><div id="avance"></div><p class="muted">Contactos registrados por el equipo, contra la meta de primera casilla.</p></div>
+    </div>
+  </div>
+  <div class="card"><h2>Dónde están los que no votaron en 2023</h2><div id="noVotBars"></div></div>
+</section>
+
+<!-- MAPA -->
+<style>
+.maphead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mapwrap{position:relative;background:light-dark(#dfe9f6,#0b1a36);border-radius:18px;overflow:hidden;height:min(68vh,620px);touch-action:none}
+#map{width:100%;height:100%;display:block;cursor:grab}
+#map path.m{stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke;cursor:pointer;transition:opacity .2s}
+#map path.m:hover{stroke:var(--red);stroke-width:2.5}
+#map path.sel{stroke:var(--red);stroke-width:3}
+#map text{font:600 11px Inter;fill:#0c1f3f;paint-order:stroke;stroke:#ffffffd0;stroke-width:3px;pointer-events:none}
+#map circle.s{stroke:#fff;vector-effect:non-scaling-stroke;stroke-width:1.5;cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;box-shadow:0 8px 24px #0003;max-width:260px;display:none;z-index:5}
+.legend{position:absolute;left:12px;bottom:12px;background:var(--card);border-radius:12px;padding:10px 12px;font-size:12px;border:1px solid var(--line)}
+.legend .g{height:10px;width:170px;border-radius:5px;margin:6px 0 3px}
+.zbtn{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.zbtn button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.panel h3{font-size:22px}
+</style>
+<section class="view" id="v-mapa">
+  <div class="maphead">
+    <h2 style="margin:0">Mapa interactivo</h2>
+    <div class="chips" id="distChips"><button class="chip on" data-d="DG">Distrito Guatemala</button><button class="chip" data-d="DC">Distrito Central</button></div>
+  </div>
+  <div class="chips" id="metChips" style="margin-bottom:12px"></div>
+  <div class="two">
+    <div class="mapwrap" id="mapwrap"><svg id="map"></svg><div class="tip" id="tip"></div><div class="legend" id="legend"></div>
+      <div class="zbtn"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button><button id="zre" aria-label="Ver todo">⤢</button></div></div>
+    <div class="card panel" id="mpanel"><h3>Toca un municipio</h3><p class="muted">Arrastra para moverte y usa los botones o dos dedos para acercar. Al tocar un municipio verás sus colonias y aldeas en el mapa.</p></div>
+  </div>
+  <p class="muted">Límites: OpenStreetMap. Ubicación de colonias aproximada. Padrón: TSE 8 de diciembre de 2026; habitantes y servicios: Censo 2018.</p>
+</section>
+
+<!-- MUNICIPIOS -->
+<section class="view" id="v-municipios">
+  <div class="card"><h2>Ranking de municipios</h2>
+    <div class="chips" style="margin-bottom:10px" id="sortChips"></div>
+    <div class="scroll"><table id="tRank"></table></div>
+    <p class="muted">Padrón exacto del TSE en Mixco, Villa Nueva y San Juan Sacatepéquez; los demás, estimados desde 2023. Votaron: primera vuelta 2023.</p></div>
+  <div id="detalle"></div>
+</section>
+
+<!-- AGENDA -->
+<style>
+.steps{display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding-bottom:14px;position:relative}
+.step::before{content:"";position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.step i{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 12px Outfit;font-style:normal}
+.step.camp i{background:var(--red)}.step.past{opacity:.5}
+.ev{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.ev .d{font:700 15px Outfit;text-align:center;background:var(--soft);border-radius:12px;padding:8px 4px}
+.ev .d small{display:block;font:500 11px Inter;color:var(--mut)}
+.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:20px;min-width:44px;min-height:44px}
+</style>
+<section class="view" id="v-agenda">
+  <div class="two">
+    <div class="card"><h2>Agenda del equipo</h2><p class="muted" id="dbState">Cargando la agenda compartida…</p><div id="agList"></div></div>
+    <div>
+      <div class="card"><h2>Nueva actividad</h2>
+        <form id="agForm"><label class="muted">Fecha</label><input id="aF" type="date" required><label class="muted">Hora</label><input id="aH" type="time">
+        <label class="muted">Actividad</label><input id="aT" required placeholder="Reunión con líderes de Boca del Monte">
+        <label class="muted">Lugar o municipio</label><input id="aL" placeholder="Villa Canales">
+        <label class="muted">Responsable</label><input id="aR" placeholder="Coordinador del sector">
+        <button class="btn" type="submit">Guardar para todo el equipo</button></form></div>
+      <div class="card"><h2>Ruta hasta el 27 de junio</h2><div class="steps" id="steps"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTRATEGIA -->
+<section class="view" id="v-estrategia">
+  <div class="card"><h2>Dónde buscar los 24,000 votos</h2><div class="scroll"><table class="stack" id="tTerr"></table></div></div>
+  <div class="two">
+    <div class="card"><h2>Competencia 2023 en el distrito</h2><div id="compBars"></div><p class="muted">Última curul de 2023: 21,420 votos. Votos preliminares de diputados (La Hora); curules del reparto final.</p></div>
+    <div class="card"><h2>Perfil del votante</h2><div id="perfil"></div></div>
+  </div>
+  <div class="two">
+    <div class="card"><h2>Agenda legislativa</h2><div class="scroll"><table class="stack" id="tLeyes"></table></div></div>
+    <div class="card"><h2>Horarios recomendados</h2><table class="stack" id="tHor"></table></div>
+  </div>
+  <div class="card"><h2>Lo que no se puede hacer, y cuándo</h2><table class="stack" id="tLegal"></table><p class="muted">Validar cada material con el abogado del partido antes de imprimirlo.</p></div>
+</section>
+
+<!-- NOTICIAS -->
+<section class="view" id="v-noticias">
+  <div class="card"><h2>Competencia y noticias</h2><p class="muted" id="nUpd"></p>
+    <div class="chips" id="nFil" style="margin:10px 0"></div><div id="nList"></div></div>
+</section>
+
+<!-- ASISTENTE -->
+<style>
+.chat{display:flex;flex-direction:column;gap:10px;max-height:56vh;overflow:auto;padding:4px}
+.msg{padding:12px 14px;border-radius:16px;max-width:85%;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:var(--blue);color:#fff}.msg.a{align-self:flex-start;background:var(--soft)}
+.ask{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-top:12px}
+.ask input{margin:0}
+.mic{width:48px;height:48px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);cursor:pointer;font-size:20px}
+.mic.on{background:var(--red);color:#fff}
+</style>
+<section class="view" id="v-asistente">
+  <div class="card"><h2>Asistente de campaña</h2><p class="muted">Pregúntale por escrito o con el micrófono. Responde con los datos de esta app y las noticias del día.</p>
+    <div class="chips" id="sug" style="margin:10px 0"></div>
+    <div class="chat" id="chat"></div>
+    <form class="ask" id="askF"><button type="button" class="mic" id="mic" aria-label="Hablar" hidden>🎙</button><input id="q" placeholder="¿Qué hago hoy en Villa Canales?"><button class="btn">Enviar</button></form>
+    <p class="muted" id="aState"></p></div>
+</section>
+
+<p class="muted" style="text-align:center;font-size:11px;margin-top:30px">Elaborado por MP</p>
+</main>
+</div>
+<nav class="nav-m" id="navm"></nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null?'Sin dato':Math.round(n).toLocaleString('es-GT');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dias=f=>Math.ceil((new Date(f+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5);
+const fTxt=f=>new Date(f+'T12:00:00').toLocaleDateString('es-GT',{weekday:'short',day:'numeric',month:'long'});
+const pct=s=>{const m=String(s||'').match(/([\d.]+)%/);return m?+m[1]:null};
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+
+const ICON={inicio:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',mapa:'M9 4l6 2 6-2v16l-6 2-6-2-6 2V6zM9 4v16M15 6v16',municipios:'M4 20V9h4v11M10 20V4h4v16M16 20v-7h4v7',agenda:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',estrategia:'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 11a1 1 0 1 0 1 1',noticias:'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7',asistente:'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3'};
+const VIEWS=[['inicio','Inicio'],['mapa','Mapa'],['municipios','Municipios'],['agenda','Agenda'],['estrategia','Estrategia'],['noticias','Noticias'],['asistente','Asistente']];
+const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[k]}"/></svg>`;
+$('side').insertAdjacentHTML('beforeend',VIEWS.map(([k,t])=>`<button data-go="${k}">${ico(k)}${t}</button>`).join('')+'<button id="inst" hidden>'+ico('inicio')+'Instalar en la computadora</button><div class="foot">Elaborado por MP</div>');
+$('navm').innerHTML=VIEWS.map(([k,t])=>`<button data-go="${k}">${ico(k)}${t}</button>`).join('');
+let D,GEO,PTS={},NEWS={noticias:[],recomendaciones:[]},mapReady=false;
+function go(v){if(!VIEWS.some(x=>x[0]===v))v='inicio';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v&&!b.classList.contains('btn')));if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);window.scrollTo(0,0);if(v==='mapa'&&D&&GEO&&!mapReady){mapReady=true;requestAnimationFrame(drawMap)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+const fase=()=>{const t=today();return t<'2027-01-22'?'Fase de organización: antes de la convocatoria. Solo proselitismo del partido; no se pide el voto.':t<'2027-03-29'?'Fase de inscripción: todavía no se pide el voto ni se hace propaganda personal.':t<'2027-06-26'?'CAMPAÑA: ya se puede pedir el voto. Nada de regalos, víveres ni dinero.':'Elección y defensa del voto.'};
+
+// ---------- shared state (db) ----------
+let db=null,AG=[],AV={},NOTAS={},GR={};
+const local=()=>{AG=ls('ag')||[];AV=ls('av')||{};NOTAS=ls('notas')||{};GR=ls('gr')||{}};
+local();
+async function initDb(){
+  try{db=await claude.use('db')}catch(e){db=null}
+  if(!db){$('dbState').textContent='Modo sin conexión al equipo: lo que guardes queda solo en este teléfono.';renderAgenda();return}
+  $('dbState').textContent='Agenda compartida: todo el equipo ve lo mismo.';
+  const t=setTimeout(()=>{$('dbState').textContent='La agenda compartida tarda en cargar; revisa tu conexión.'},10000);
+  db.collection('agenda').onSnapshot(s=>{clearTimeout(t);AG=s.docs.map(d=>({id:d.id,...d.data()}));renderAgenda();renderHoy()},()=>{});
+  db.collection('avance').onSnapshot(s=>{AV={};s.docs.forEach(d=>AV[d.id]=d.data().n||0);renderHoy()},()=>{});
+  db.collection('notas').onSnapshot(s=>{NOTAS={};s.docs.forEach(d=>NOTAS[d.id]=d.data().t||'');},()=>{});
+  db.collection('grupos').onSnapshot(s=>{GR={};s.docs.forEach(d=>GR[d.id]=d.data());},()=>{});
+}
+async function save(col,id,data){if(db){try{await db.doc(col+'/'+id).set(data);return}catch(e){}}const map={agenda:'ag',avance:'av',notas:'notas',grupos:'gr'};if(col==='agenda'){AG=AG.filter(a=>a.id!==id);AG.push({id,...data});ls('ag',AG)}else{const o={avance:AV,notas:NOTAS,grupos:GR}[col];o[id]=col==='avance'?data.n:col==='notas'?data.t:data;ls(map[col],o)}}
+async function del(col,id){if(db){try{await db.doc(col+'/'+id).delete();return}catch(e){}}AG=AG.filter(a=>a.id!==id);ls('ag',AG);renderAgenda()}
+const key=n=>n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+
+// ---------- INICIO ----------
+function renderHoy(){if(!D)return;
+  const G=D.DG;$('cC').textContent=Math.max(0,dias('2027-03-29'));$('cE').textContent=Math.max(0,dias('2027-06-27'));
+  $('kpis').innerHTML=[[fmt(G.pad),'empadronados en el distrito','+11% desde 2023'],[fmt(G.novot),'no votaron en 2023','36% del padrón'],[fmt(G.meta1),'votos para la 1.ª casilla','Vamos sacó 42,840 en 2023'],[fmt(G.meta3),'votos para la 3.ª casilla','faltan unos 28,600'],[G.curules,'diputados en juego','última curul: 21,420 votos'],[fmt(G.muj),'mujeres empadronadas','54.9% del padrón']].map(k=>`<div class="card kpi" style="margin:0"><b>${k[0]}</b><span>${k[1]}</span><br><em>${k[2]}</em></div>`).join('');
+  $('fase').textContent=fase();
+  const r=NEWS.recomendaciones.length?NEWS.recomendaciones:['Llama hoy a tres líderes de Villa Canales y anota qué necesita su sector.'];
+  $('recos').innerHTML=r.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('resumen').textContent=NEWS.resumen||'';
+  $('newsTop').innerHTML=NEWS.noticias.slice(0,3).map(nItem).join('');
+  $('avance').innerHTML=D.mun.filter(m=>m.esf>=6).map(m=>{const a=AV[key(m.n)]||0;return `<div class="bar"><span>${esc(m.n)}</span><div style="background:var(--soft);border-radius:7px"><i style="width:${Math.min(100,a/m.meta1*100)}%"></i></div><span class="muted">${fmt(a)} / ${fmt(m.meta1)}</span></div>`}).join('');
+  const top=[...D.mun].sort((a,b)=>b.novot-a.novot).slice(0,10),mx=top[0].novot;
+  $('noVotBars').innerHTML=top.map(m=>`<div class="bar"><span>${esc(m.n)}</span><i class="${m.n==='Villa Canales'?'r':''}" style="width:${m.novot/mx*100}%"></i><span class="muted">${fmt(m.novot)}${m.part?` · ${Math.round(100-m.part)}%`:''}</span></div>`).join('');
+}
+const nItem=n=>`<div class="news-i"><span class="muted">${esc(fTxt(n.f))} · ${esc(n.fuente)}</span><b>${esc(n.t)}</b>${n.imp?`<span class="imp">Para nosotros: ${esc(n.imp)}</span><br>`:''}${(n.mun||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}${/^https:\/\//.test(n.url||'')?` <a href="${esc(n.url)}" target="_blank" rel="noopener" style="font-size:13px">Leer nota</a>`:''}</div>`;
+
+// ---------- MAPA ----------
+const METS=[['esf','Esfuerzo asignado','%',false],['pad','Empadronados','',false],['novot','No votaron 2023','',false],['part','Participación 2023','%',true],['agua','Sin agua entubada','%',false],['dren','Sin drenaje','%',false]];
+let met='esf',dist='DG',zoom,svgSel,gSel,selM=null,proj,path;
+$('metChips').innerHTML=METS.map(([k,t])=>`<button class="chip${k===met?' on':''}" data-m="${k}">${t}</button>`).join('');
+$('metChips').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;met=b.dataset.m;[...$('metChips').children].forEach(c=>c.classList.toggle('on',c===b));paint()};
+$('distChips').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;dist=b.dataset.d;[...$('distChips').children].forEach(c=>c.classList.toggle('on',c===b));$('metChips').style.display=dist==='DG'?'':'none';selM=null;drawMap()};
+const mv=(m,k)=>k==='agua'?pct(m.agua):k==='dren'?pct(m.dren):m[k];
+function scale(){const vals=D.mun.map(m=>mv(m,met)).filter(v=>v!=null);const lo=d3.min(vals),hi=d3.max(vals);
+  const it=met==='part'?d3.interpolateRdYlBu:(met==='agua'||met==='dren')?d3.interpolateOrRd:d3.interpolateBlues;
+  return {f:d3.scaleSequential(it).domain(met==='part'?[lo,hi]:[lo,hi]),lo,hi,it}}
+function paint(){if(!gSel||dist!=='DG')return;const s=scale();gSel.selectAll('path.m').attr('fill',d=>{const m=byN[d.n];const v=m&&mv(m,met);return v==null?'#b8c2d3':s.f(v)});
+  const M=METS.find(x=>x[0]===met);const st=[0,.25,.5,.75,1].map(t=>s.it(t)).join(',');
+  $('legend').innerHTML=`<b>${M[1]}</b><div class="g" style="background:linear-gradient(90deg,${st})"></div><div style="display:flex;justify-content:space-between"><span>${fmt(s.lo)}${M[2]}</span><span>${fmt(s.hi)}${M[2]}</span></div>`}
+let byN={};
+function drawMap(){
+  const W=$('mapwrap').clientWidth,H=$('mapwrap').clientHeight;svgSel=d3.select('#map');svgSel.selectAll('*').remove();svgSel.attr('viewBox',`0 0 ${W} ${H}`);
+  const feats=GEO.features.filter(f=>dist==='DG'?f.properties.n!=='Guatemala':f.properties.n==='Guatemala').map(f=>({...f,n:f.properties.n}));
+  proj=d3.geoMercator().fitExtent([[20,20],[W-20,H-20]],{type:'FeatureCollection',features:feats});path=d3.geoPath(proj);
+  gSel=svgSel.append('g');
+  gSel.selectAll('path.m').data(feats).join('path').attr('class','m').attr('d',path).attr('fill',dist==='DC'?'#9cc3ec':'#ccc')
+    .on('mousemove',(e,d)=>tipM(e,d.n)).on('mouseleave',()=>$('tip').style.display='none').on('click',(e,d)=>{e.stopPropagation();dist==='DG'?pickMun(d.n):null});
+  gSel.append('g').attr('id','lbl').selectAll('text').data(dist==='DG'?feats:[]).join('text').attr('text-anchor','middle').attr('x',d=>path.centroid(d)[0]).attr('y',d=>path.centroid(d)[1]).text(d=>d.n);
+  gSel.append('g').attr('id','dots');
+  zoom=d3.zoom().scaleExtent([1,14]).on('zoom',e=>{gSel.attr('transform',e.transform);gSel.selectAll('text').style('font-size',(11/e.transform.k)+'px').style('stroke-width',(3/e.transform.k)+'px');gSel.selectAll('circle.s').attr('r',function(){return this.dataset.r/e.transform.k})});
+  svgSel.call(zoom).on('click',()=>{});
+  if(dist==='DG'){paint();if(selM)pickMun(selM)}else drawDC();
+}
+function tipM(e,n){const m=byN[n];if(!m)return;const r=$('mapwrap').getBoundingClientRect();const t=$('tip');t.style.display='block';t.style.left=Math.min(e.clientX-r.left+12,r.width-270)+'px';t.style.top=(e.clientY-r.top+12)+'px';
+  t.innerHTML=`<b>${esc(m.n)}</b> · prioridad ${m.prio}<br>Empadronados: ${fmt(m.pad)}<br>No votaron: ${fmt(m.novot)}<br>Participación: ${m.part?m.part+'%':'suspendida'}<br>Meta 1.ª casilla: ${fmt(m.meta1)}`}
+function zoomTo(f){const W=$('mapwrap').clientWidth,H=$('mapwrap').clientHeight;const [[x0,y0],[x1,y1]]=path.bounds(f);const k=Math.min(14,.85/Math.max((x1-x0)/W,(y1-y0)/H));svgSel.transition().duration(700).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2))}
+function pickMun(n){selM=n;const m=byN[n];const f=gSel.selectAll('path.m').classed('sel',d=>d.n===n).filter(d=>d.n===n).datum();zoomTo(f);
+  const c=path.centroid(f);const mx=d3.max(m.sec,s=>s.pad);
+  const dots=gSel.select('#dots').selectAll('g').data(m.sec).join('g');dots.selectAll('*').remove();
+  dots.each(function(s,i){const p=PTS[n+'|'+s.n];let xy=p?proj(p):null;if(!xy||isNaN(xy[0])){const a=i*2.4;xy=[c[0]+Math.cos(a)*(6+i*3),c[1]+Math.sin(a)*(6+i*3)]}
+    const r=4+14*Math.sqrt(s.pad/mx);const col=s.agua==null?'#e31b23':d3.interpolateOrRd(.25+Math.min(1,(s.agua+(s.dren||0))/160)*.75);
+    d3.select(this).append('circle').attr('class','s').attr('cx',xy[0]).attr('cy',xy[1]).attr('data-r',r).attr('r',r/(d3.zoomTransform(svgSel.node()).k||1)).attr('fill',col).attr('fill-opacity',.85)
+     .on('mousemove',e=>{const rr=$('mapwrap').getBoundingClientRect();const t=$('tip');t.style.display='block';t.style.left=Math.min(e.clientX-rr.left+12,rr.width-270)+'px';t.style.top=(e.clientY-rr.top+12)+'px';t.innerHTML=`<b>${esc(s.n)}</b><br>Habitantes 2018: ${fmt(s.pob)}<br>Empadronados (estim.): ${fmt(s.pad)}${s.agua!=null?`<br>Sin agua entubada: ${s.agua}%<br>Sin drenaje: ${s.dren}%`:''}<br>Esfuerzo: ${s.esf}% · meta ${fmt(s.meta)}`}).on('mouseleave',()=>$('tip').style.display='none');
+    d3.select(this).append('text').attr('x',xy[0]).attr('y',xy[1]-r/2-3).attr('text-anchor','middle').text(s.n)});
+  const k=d3.zoomTransform(svgSel.node()).k;
+  $('mpanel').innerHTML=munCard(m,true);
+}
+function drawDC(){const C=D.DC;const f=gSel.select('path.m').datum();zoomTo(f);const mx=d3.max(C.zonas,z=>z.pad);
+  const dots=gSel.select('#dots').selectAll('g').data(C.zonas).join('g');
+  dots.each(function(z){const xy=proj([z.lng,z.lat]);const r=8+22*Math.sqrt(z.pad/mx);d3.select(this).append('circle').attr('class','s').attr('cx',xy[0]).attr('cy',xy[1]).attr('data-r',r).attr('r',r).attr('fill','#e31b23').attr('fill-opacity',.75).on('click',()=>dcPanel(z));d3.select(this).append('text').attr('x',xy[0]).attr('y',xy[1]+4).attr('text-anchor','middle').text(z.n)});
+  $('legend').innerHTML='<b>Distrito Central</b><br>Círculo: empadronados por zona';
+  $('mpanel').innerHTML=`<h3>Distrito Central</h3><p class="muted">11 diputados · ${fmt(C.pad)} empadronados</p><div class="grid"><div class="kpi"><b>${fmt(C.meta1)}</b><span>votos para la 1.ª casilla</span></div><div class="kpi"><b>${fmt(C.novot)}</b><span>no votaron en 2023</span></div></div><p>${esc(C.brecha)}</p><p class="muted">Toca una zona para ver sus colonias.</p>`+C.zonas.map(z=>`<button class="chip" data-z="${esc(z.n)}">${esc(z.n)}</button>`).join(' ');
+  $('mpanel').onclick=e=>{const b=e.target.closest('[data-z]');if(b)dcPanel(C.zonas.find(z=>z.n===b.dataset.z))}}
+function dcPanel(z){$('mpanel').innerHTML=`<h3>${esc(z.n)}</h3><div class="grid"><div class="kpi"><b>${fmt(z.pad)}</b><span>empadronados (estim.)</span></div><div class="kpi"><b>${fmt(z.novot)}</b><span>no votaron 2023</span></div><div class="kpi"><b>${fmt(z.muj)}</b><span>mujeres</span></div><div class="kpi"><b>${fmt(z.hom)}</b><span>hombres</span></div></div><p>${esc(z.det)}</p><p><b>Necesidad:</b> ${esc(z.nec)} · <b>Esfuerzo:</b> ${z.esf}% · <b>Meta 1.ª:</b> ${fmt(z.meta1)}</p><h3>Sectores prioritarios</h3>`+z.sec.map(s=>`<div class="bar"><span>${esc(s[0])}</span><i style="width:${s[1]*2.5}%"></i><span class="muted">${s[1]}%</span></div>`).join('')}
+$('zin').onclick=()=>svgSel.transition().call(zoom.scaleBy,1.6);$('zout').onclick=()=>svgSel.transition().call(zoom.scaleBy,1/1.6);
+$('zre').onclick=()=>{selM=null;gSel.selectAll('path.m').classed('sel',false);gSel.select('#dots').selectAll('*').remove();svgSel.transition().duration(600).call(zoom.transform,d3.zoomIdentity);$('mpanel').innerHTML='<h3>Toca un municipio</h3><p class="muted">Al tocarlo verás sus colonias y aldeas.</p>';if(dist==='DC')drawDC()};
+addEventListener('resize',()=>{if(mapReady&&$('v-mapa').classList.contains('on'))drawMap()});
+
+// ---------- MUNICIPIOS ----------
+function munCard(m,short){
+  const k=key(m.n);const gr=GR[k]||{};
+  const sec=`<div class="scroll"><table class="stack"><thead><tr><th>Sector</th><th class="n">Habitantes</th><th class="n">Padrón</th><th class="n">Sin agua</th><th class="n">Sin drenaje</th><th class="n">Esfuerzo</th><th class="n">Meta</th></tr></thead><tbody>${m.sec.map(s=>`<tr><td>${esc(s.n)}</td><td class="n">${fmt(s.pob)}</td><td class="n">${fmt(s.pad)}</td><td class="n">${s.agua==null?'':s.agua+'%'}</td><td class="n">${s.dren==null?'':s.dren+'%'}</td><td class="n"><b>${s.esf}%</b></td><td class="n">${fmt(s.meta)}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<h3>${esc(m.n)} <span class="tag ${m.prio===1?'r':''}">Prioridad ${m.prio}</span></h3>
+  <div class="grid" style="margin:10px 0"><div class="kpi"><b>${fmt(m.pad)}</b><span>empadronados</span></div><div class="kpi"><b>${fmt(m.novot)}</b><span>no votaron 2023</span></div><div class="kpi"><b>${fmt(m.muj)}</b><span>mujeres</span></div><div class="kpi"><b>${fmt(m.hom)}</b><span>hombres</span></div><div class="kpi"><b>${m.part?m.part+'%':'—'}</b><span>participación</span></div><div class="kpi"><b>${fmt(m.meta1)}</b><span>meta 1.ª casilla</span></div></div>
+  <table class="stack"><tr><th>Tema</th><th>Situación</th></tr>${[['Política',m.alcalde],['Agua',m.agua],['Drenaje',m.dren],['Seguridad',m.seg],['Tema local',m.tema],['Oportunidad',m.opo]].filter(r=>r[1]).map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}</td></tr>`).join('')}</table>
+  <h3 style="margin-top:16px">Colonias, aldeas y sectores</h3>${sec}
+  ${short?`<button class="btn sec" style="margin-top:10px" data-open="${esc(m.n)}">Abrir ficha completa</button>`:`
+  <h3 style="margin-top:16px">Grupos organizados</h3><p class="muted">Marca con el equipo el estado de cada grupo en ${esc(m.n)}.</p>
+  <div class="grid">${['Líderes comunitarios','COCODE','Iglesias','Ligas deportivas','Mercados y comerciantes','Transportistas','Trabajadores de maquila','Sindicatos','Ex-PAC','Veteranos militares','Jóvenes','Mujeres organizadas'].map(g=>`<label class="muted">${g}<select data-g="${esc(g)}" data-k="${k}">${['Sin mapear','Contactado','Aliado','Neutral','En contra'].map(o=>`<option${gr[g]===o?' selected':''}>${o}</option>`).join('')}</select></label>`).join('')}</div>
+  <h3>Avance</h3><label class="muted">Personas contactadas</label><input type="number" min="0" data-av="${k}" value="${AV[k]||0}">
+  <h3>Notas del equipo</h3><textarea rows="4" data-nota="${k}" placeholder="Líderes, compromisos, problemas que escuchamos...">${esc(NOTAS[k]||'')}</textarea><p class="muted">${db?'Se guarda para todo el equipo.':'Se guarda en este teléfono.'}</p>`}`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){go('municipios');openMun(b.dataset.open)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.g){GR[t.dataset.k]={...(GR[t.dataset.k]||{}),[t.dataset.g]:t.value};save('grupos',t.dataset.k,GR[t.dataset.k])}if(t.dataset.av){AV[t.dataset.av]=+t.value||0;save('avance',t.dataset.av,{n:+t.value||0});renderHoy()}if(t.dataset.nota!=null){NOTAS[t.dataset.nota]=t.value;save('notas',t.dataset.nota,{t:t.value})}});
+let sortK='prio';
+const SORTS=[['prio','Prioridad'],['pad','Empadronados'],['novot','No votaron'],['part','Participación'],['agua','Sin agua']];
+$('sortChips').innerHTML=SORTS.map(([k,t])=>`<button class="chip${k===sortK?' on':''}" data-s="${k}">${t}</button>`).join('');
+$('sortChips').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;sortK=b.dataset.s;[...$('sortChips').children].forEach(c=>c.classList.toggle('on',c===b));renderRank()};
+function renderRank(){const ms=[...D.mun].sort((a,b)=>sortK==='prio'?a.prio-b.prio:sortK==='part'?(a.part??0)-(b.part??0):(mv(b,sortK)??0)-(mv(a,sortK)??0));
+  $('tRank').innerHTML=`<thead><tr><th>#</th><th>Municipio</th><th class="n">Población 2026</th><th class="n">Padrón</th><th class="n">Mujeres</th><th class="n">Hombres</th><th class="n">Votaron</th><th class="n">No votaron</th><th class="n">Particip.</th><th class="n">Meta 1.ª</th></tr></thead><tbody>`+ms.map(m=>`<tr class="click" data-r="${esc(m.n)}"><td>${m.prio}</td><td><b>${esc(m.n)}</b></td><td class="n">${fmt(m.pob)}</td><td class="n"><b>${fmt(m.pad)}</b></td><td class="n">${fmt(m.muj)}</td><td class="n">${fmt(m.hom)}</td><td class="n">${fmt(m.vot)}</td><td class="n">${fmt(m.novot)}</td><td class="n">${m.part?m.part+'%':'Suspendida'}</td><td class="n">${fmt(m.meta1)}</td></tr>`).join('')+'</tbody>'}
+$('tRank').onclick=e=>{const r=e.target.closest('[data-r]');if(r)openMun(r.dataset.r)};
+function openMun(n){$('detalle').innerHTML=`<div class="card">${munCard(byN[n],false)}</div>`;$('detalle').scrollIntoView({behavior:'smooth'})}
+
+// ---------- AGENDA ----------
+function renderAgenda(){if(!D)return;const t=today();const l=[...AG].sort((a,b)=>(a.f+(a.h||'')).localeCompare(b.f+(b.h||'')));
+  const fut=l.filter(a=>a.f>=t),past=l.filter(a=>a.f<t).slice(-5);
+  $('agList').innerHTML=(fut.length?'':'<p class="muted">No hay actividades próximas. Agrega la primera.</p>')+[...fut,...past].map(a=>{const d=new Date(a.f+'T12:00:00');return `<div class="ev" style="${a.f<t?'opacity:.5':''}"><div class="d">${d.getDate()}<small>${d.toLocaleDateString('es-GT',{month:'short'})}</small></div><div><b>${esc(a.t)}</b><br><span class="muted">${esc(a.h||'')} ${a.l?'· '+esc(a.l):''} ${a.r?'· '+esc(a.r):''}</span></div><button class="x" data-del="${esc(a.id)}" aria-label="Quitar">×</button></div>`}).join('');
+  $('steps').innerHTML=D.pasos.map((p,i)=>`<div class="step ${p[0]>='2027-03-29'?'camp':''} ${p[0]<t?'past':''}"><i>${i+1}</i><div><b>${esc(p[1])}</b><br><span class="muted">${fTxt(p[0])}${p[0]>=t?` · faltan ${dias(p[0])} días`:''}</span></div></div>`).join('')}
+$('agList').onclick=e=>{const b=e.target.closest('[data-del]');if(b&&b.dataset.del)del('agenda',b.dataset.del)};
+$('agForm').onsubmit=async e=>{e.preventDefault();const a={f:$('aF').value,h:$('aH').value,t:$('aT').value.trim(),l:$('aL').value.trim(),r:$('aR').value.trim(),creado:Date.now()};if(!a.f||!a.t)return;const id='a'+Date.now().toString(36);await save('agenda',id,a);if(!db)renderAgenda();['aT','aL','aR'].forEach(i=>$(i).value='')};
+
+// ---------- ESTRATEGIA ----------
+function renderEstr(){const G=D.DG;
+  $('tTerr').innerHTML='<thead><tr><th>Territorio</th><th class="n">Padrón</th><th class="n">% del distrito</th><th>Esfuerzo</th><th class="n">Meta 1.ª</th><th class="n">Meta 3.ª</th><th>Mensaje</th></tr></thead><tbody>'+G.territorios.map(t=>`<tr><td><b>${esc(t[0])}</b></td><td class="n">${fmt(t[1])}</td><td class="n">${t[2]}%</td><td><div class="bar" style="grid-template-columns:minmax(0,1fr) auto;margin:0"><i class="${t[0]==='Villa Canales'?'r':''}" style="width:${t[3]*4}%"></i><span>${t[3]}%</span></div></td><td class="n">${fmt(t[4])}</td><td class="n">${fmt(t[5])}</td><td>${esc(t[6])}</td></tr>`).join('')+'</tbody>';
+  const mx=G.comp[0][1];$('compBars').innerHTML=G.comp.map(c=>`<div class="bar"><span>${esc(c[0])}</span><i class="${c[0]==='Vamos'?'r':''}" style="width:${c[1]/mx*100}%"></i><span class="muted">${fmt(c[1])} · ${c[2]}</span></div>`).join('');
+  const em=d3.max(G.edades,e=>e[1]);
+  $('perfil').innerHTML=`<div style="display:flex;height:16px;border-radius:8px;overflow:hidden;margin:6px 0"><div style="width:54.9%;background:#e0569b"></div><div style="width:45.1%;background:var(--sky)"></div></div><p><b>${fmt(G.muj)}</b> mujeres (54.9%) · <b>${fmt(G.hom)}</b> hombres (45.1%)</p><h3>Votantes por edad (estimado)</h3>`+G.edades.map(e=>`<div class="bar"><span>${e[0]}</span><i style="width:${e[1]/em*100}%"></i><span class="muted">${fmt(e[1])} · ${e[2]}%</span></div>`).join('')+'<p class="muted">62% tiene menos de 46 años.</p>';
+  $('tLeyes').innerHTML='<thead><tr><th>Tema</th><th>Iniciativa</th><th>Qué hacemos</th></tr></thead><tbody>'+D.leyes.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td><td><span class="tag ${l[2]==='Ley nueva'?'r':''}">${esc(l[2])}</span></td></tr>`).join('')+'</tbody>';
+  $('tHor').innerHTML='<thead><tr><th>Público</th><th>Cuándo</th></tr></thead><tbody>'+D.hor.map(h=>`<tr><td><b>${esc(h[0])}</b></td><td>${esc(h[1])}</td></tr>`).join('')+'</tbody>';
+  $('tLegal').innerHTML='<thead><tr><th>Fecha</th><th>Regla</th><th>Riesgo</th></tr></thead><tbody>'+D.legal.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td><td><span class="tag r">${esc(l[2])}</span></td></tr>`).join('')+'</tbody>'}
+
+// ---------- NOTICIAS ----------
+let nf='todas';
+function renderNews(){const tipos=[['todas','Todas'],['competencia','Competencia'],['seguridad','Seguridad'],['tse','TSE'],['Villa Canales','Villa Canales'],['Mixco','Mixco'],['Villa Nueva','Villa Nueva']];
+  $('nFil').innerHTML=tipos.map(([k,t])=>`<button class="chip${k===nf?' on':''}" data-nf="${k}">${t}</button>`).join('');
+  const l=NEWS.noticias.filter(n=>nf==='todas'||n.tipo===nf||(n.mun||[]).includes(nf));
+  $('nList').innerHTML=l.length?l.map(nItem).join(''):'<p class="muted">Sin noticias en este filtro.</p>';
+  $('nUpd').textContent=NEWS.actualizado?'Actualizado: '+new Date(NEWS.actualizado).toLocaleString('es-GT',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'. Se actualiza sola todos los días a las 7:00 con Google Noticias.':''}
+$('nFil').onclick=e=>{const b=e.target.closest('[data-nf]');if(b){nf=b.dataset.nf;renderNews()}};
+
+// ---------- ASISTENTE ----------
+const SUG=['¿Qué hago hoy?','¿Cómo está Villa Canales?','¿Qué hace la competencia?','¿Dónde hay más gente que no votó?','¿Qué no puedo hacer antes del 29 de marzo?'];
+$('sug').innerHTML=SUG.map(s=>`<button class="chip" data-q="${esc(s)}">${esc(s)}</button>`).join('');
+$('sug').onclick=e=>{const b=e.target.closest('[data-q]');if(b){$('q').value=b.dataset.q;ask()}};
+let sample=null,tts=null,dict=null,hist=[];
+const addMsg=(t,c)=>{const d=document.createElement('div');d.className='msg '+c;d.textContent=t;$('chat').append(d);$('chat').scrollTop=1e6;return d};
+function ctx(){return 'Eres el asistente del equipo de campaña de un candidato a diputado por Vamos en el Distrito de Guatemala (16 municipios sin la capital), Guatemala, elecciones del 27 de junio de 2027. Hoy es '+today()+'. '+fase()+' Responde en español sencillo, breve (máximo 6 líneas), práctico y legal: nunca sugieras regalar cosas a cambio de votos ni hacer propaganda antes del 29 de marzo. Usa SOLO estos datos:\n'+JSON.stringify({metas:{primera:D.DG.meta1,tercera:D.DG.meta3},municipios:D.mun.map(m=>({n:m.n,prio:m.prio,padron:m.pad,noVotaron:m.novot,part:m.part,alcalde:m.alcalde,agua:m.agua,seguridad:m.seg,tema:m.tema,oportunidad:m.opo,meta:m.meta1,sectores:m.sec.map(s=>s.n+' '+s.pad)})),competencia2023:D.DG.comp,leyes:D.leyes,legal:D.legal,horarios:D.hor,noticias:NEWS.noticias.slice(0,8).map(n=>n.f+': '+n.t),agenda:AG.filter(a=>a.f>=today()).slice(0,8).map(a=>a.f+' '+(a.h||'')+' '+a.t)})}
+async function ask(){const q=$('q').value.trim();if(!q)return;$('q').value='';addMsg(q,'u');const out=addMsg('Pensando…','a');
+  if(!sample){out.textContent=localAnswer(q);speak(out.textContent);return}
+  hist.push({role:'user',content:q});
+  try{const msgs=hist.map((h,i)=>i===0?{role:'user',content:ctx()+'\n\nPregunta: '+h.content}:h);const r=await sample(msgs,{cache:false,modelTier:'quick',onText:({text})=>{out.textContent=text}});
+    out.textContent=r.text;hist.push({role:'assistant',content:r.text});if(tts&&$('q').dataset.voz==='1'){tts.speak(r.text.slice(0,1900)).catch(()=>{})}$('q').dataset.voz=''}
+  catch(e){out.textContent=e&&e.code==='rate_limited'?'Muchas preguntas seguidas; espera un momento.':'No pude responder ahora.';hist.pop()}}
+$('askF').onsubmit=e=>{e.preventDefault();ask()};
+$('mic').onclick=()=>{if(!dict)return;if($('mic').classList.contains('on')){dict.stop().catch(()=>{});return}$('q').value='';dict.start().catch(e=>{if(e&&e.code==='not_granted')$('mic').hidden=true})};
+
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function localAnswer(q){const n=q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const m=D.mun.find(x=>n.includes(x.n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()));
+  if(m){const s=[...m.sec].sort((a,b)=>b.esf-a.esf)[0];return `${m.n}: ${fmt(m.pad)} empadronados y ${fmt(m.novot)} que no votaron en 2023. Meta para la primera casilla: ${fmt(m.meta1)} votos. Sector principal: ${s.n}. Tema: ${m.tema}. Oportunidad: ${m.opo}.`}
+  if(/competencia|partido|noticia|rival/.test(n)){const l=NEWS.noticias.slice(0,3);return 'Lo último de la competencia: '+l.map(x=>x.t).join(' ')}
+  if(/hoy|hago|recomend/.test(n)){const p=AG.filter(a=>a.f>=today()).sort((a,b)=>a.f.localeCompare(b.f))[0];return (NEWS.recomendaciones||[]).slice(0,3).join(' ')+(p?' Próxima actividad: '+p.t+', '+fTxt(p.f)+'.':'')}
+  if(/no vot|abstenc/.test(n)){const t=[...D.mun].sort((a,b)=>b.novot-a.novot).slice(0,3);return 'Donde más gente no votó: '+t.map(x=>x.n+' ('+fmt(x.novot)+')').join(', ')+'.'}
+  if(/no puedo|prohib|legal|29 de marzo/.test(n))return D.legal.map(l=>l[0]+': '+l[1]).join('. ');
+  return 'Pregúntame por un municipio (por ejemplo Villa Canales), por la competencia, qué hacer hoy, dónde no votaron o qué no se puede hacer.'}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){$('mic').hidden=false;$('mic').onclick=()=>{const r=new SR();r.lang='es-GT';$('mic').classList.add('on');r.onresult=e=>{$('q').value=e.results[0][0].transcript;ask()};r.onend=()=>$('mic').classList.remove('on');r.start()}}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+// ---------- carga ----------
+Promise.all([fetch('datos.json').then(r=>r.json()),fetch('geo.json').then(r=>r.json()),fetch('sectores.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('noticias.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>NEWS)]).then(([d,g,p,n])=>{
+  D=d;GEO=g;PTS=p;NEWS=n;D.mun.forEach(m=>byN[m.n]=m);
+  renderHoy();renderRank();renderEstr();renderNews();renderAgenda();go(location.hash.slice(1)||'inicio');
+}).catch(()=>{$('heroT').textContent='No se pudieron cargar los datos. Recarga la página.'});
+initDb();
+claude.use('desktop').then(async d=>{if(!d||!d.install)return;const st=await d.install.state();const b=$('inst');if(st==='available'){b.hidden=false;b.onclick=()=>d.install.request().catch(()=>{})}else if(st==='installed'&&d.install.open){b.hidden=false;b.lastChild.textContent='Abrir app de escritorio';b.onclick=()=>d.install.open()}}).catch(()=>{});
+claude.use('sample').then(s=>{sample=s}).catch(()=>{});
+claude.use('tts').then(t=>{tts=t}).catch(()=>{});
+claude.use('dictation').then(d=>{if(!d)return;dict=d;$('mic').hidden=false;d.onPartial(({text})=>{$('q').value=text});d.onFinal(({text})=>{$('q').value=text;$('q').dataset.voz='1'});d.onState(({state})=>{$('mic').classList.toggle('on',state==='listening');if(state==='idle'&&$('q').value.trim()&&$('q').dataset.voz==='1')ask()})}).catch(()=>{});
+}
+</script>
+</body>
+</html>

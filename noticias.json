@@ -1,0 +1,20 @@
+{
+ "actualizado": "2026-12-12T07:00:00-06:00",
+ "resumen": "Los partidos aceleran sus proclamaciones antes de la convocatoria del 22 de enero. Todos ya presentó su planilla para los municipios de Guatemala y Cabal mueve gente en Villa Nueva y San José Pinula. La violencia subió en Villa Canales, Palencia y Amatitlán.",
+ "recomendaciones": [
+  "Pide a los líderes de Villa Canales que anoten qué partidos ya visitaron su colonia esta semana.",
+  "La violencia subió en Villa Canales y Amatitlán: haz recorridos de día y en grupos de tres.",
+  "Todos ya tiene planilla en el distrito: prepara una comparación de propuestas sobre agua, sin atacar a nadie.",
+  "Faltan 41 días para la convocatoria: confirma con el partido tu casilla y la papelería de inscripción."
+ ],
+ "noticias": [
+  {"f":"2026-12-12","t":"El ministro de Gobernación dijo que los hechos violentos aumentaron en Palencia, Villa Canales y Amatitlán.","fuente":"Prensa Libre","url":"https://www.prensalibre.com/ahora/?top=70","mun":["Villa Canales","Palencia","Amatitlán"],"tipo":"seguridad","imp":"Afecta a tu municipio prioridad 1: recorridos de día y en grupo."},
+  {"f":"2026-12-11","t":"El TSE recibió 3,074 solicitudes para integrar las Juntas Electorales Departamentales; expertos cuestionan el nuevo método.","fuente":"Prensa Libre","url":"https://www.prensalibre.com/guatemala/politica/decision-libre-2027-tse-suma-3-mil-74-postulantes-a-jed-en-un-proceso-cuestionado-por-expertos/","mun":[],"tipo":"tse","imp":"Vigilar quién queda en la junta del departamento de Guatemala."},
+  {"f":"2026-12-07","t":"Todos proclamó a Edgar Chin, exdirector del Conjuve, en la casilla uno del distrito metropolitano.","fuente":"Publinews","url":"https://www.publinews.gt/noticias/2026/12/07/edgar-chin-proclamado-como-candidato-a-diputado-por-todos/","mun":[],"tipo":"competencia","imp":"Competidor directo con perfil joven: reforzar el mensaje a votantes de 18 a 35 años."},
+  {"f":"2026-12-06","t":"Todos presentó su planilla de diputados por los municipios del departamento de Guatemala y proclamó a Sergio Madrazo como presidenciable.","fuente":"Partido Todos / Infobae","url":"https://www.infobae.com/guatemala/2026/12/07/guatemala-todos-proclamo-presidenciales-y-presento-una-nomina-para-diputados-con-figuras-senaladas-por-corrupcion-y-vinculos-cuestionables/","mun":["San Juan Sacatepéquez"],"tipo":"competencia","imp":"Todos ya tiene planilla en tu distrito; dice estar creciendo en San Juan Sacatepéquez."},
+  {"f":"2026-12-06","t":"Servir proclamó a Carlos Pineda y André Pozuelos, y juramentó a sus aspirantes a diputados por lista nacional.","fuente":"Infobae","url":"https://www.infobae.com/guatemala/2026/12/06/guatemala-suma-su-cuarto-binomio-presidencial-entre-28-partidos-legalmente-inscritos-rumbo-a-2027/","mun":[],"tipo":"competencia","imp":"Pineda arrastra voto rural y de redes; vigilar su lista en el distrito."},
+  {"f":"2026-11-29","t":"Cabal proclamó su lista nacional: Herman Echeverría, que dejó Vamos, va en tercera casilla, y Johnny Josué Ayala en sexta.","fuente":"Prensa Libre / CR Prensa","url":"https://crprensa.com/2026/11/29/partido-cabal-de-guatemala-proclama-binomio-presidencial-y-lista-de-diputados-para-elecciones-de-2027/","mun":["San José Pinula"],"tipo":"competencia","imp":"Cabal gobierna San José Pinula y San Pedro Ayampuc: ahí tendrá estructura."},
+  {"f":"2026-11-08","t":"Creo proclamó a Neto Bran, alcalde de Mixco, como su candidato presidencial.","fuente":"Política Electoral","url":"https://www.politicaelectoral.com/es/guatemala/generales-2027/nacional","mun":["Mixco"],"tipo":"competencia","imp":"En Mixco, hablar de agua y tránsito, no del alcalde."},
+  {"f":"2026-09-04","t":"El exalcalde Javier Gramajo busca volver a Villa Nueva con Elefante; Cabal hace afiliación en Villa Nueva con el diputado Manuel Archila.","fuente":"La Hora","url":"https://lahora.gt/nacionales/kgutierrez/2026/09/04/las-munis-como-reducto-los-exalcaldes-que-buscan-recuperar-el-poder-y-se-alistan-para-el-2027/","mun":["Villa Nueva"],"tipo":"competencia","imp":"Villa Nueva tendrá varias estructuras activas: llegar primero a Bárcenas y Peronia."}
+ ]
+}
