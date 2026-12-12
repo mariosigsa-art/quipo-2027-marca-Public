@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Tablero de campaña para un equipo territorial rumbo a las elecciones de 2027 en el departamento de Guatemala. Muestra mapas interactivos por municipio y sector, ranking de votantes, agenda compartida, estrategia, noticias de la competencia y un asistente por voz. Parecido a un centro de mando o dashboard electoral.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a2a66"><link rel="apple-touch-icon" href="icon-192.png">
 <script>window.claude=window.claude||{use:async()=>null}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -54,6 +55,10 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
 .tag{display:inline-block;font-size:12px;border-radius:8px;padding:3px 8px;background:var(--soft);color:var(--ink);margin:2px 4px 2px 0}
 .tag.r{background:#e31b2322;color:light-dark(#b3141a,#ff8a8f)}.tag.g{background:#14a06a22;color:light-dark(#0c7a50,#5fe0a8)}
 .nav-m{display:none}
+.side button[hidden]{display:none}
+.logo-fix{position:fixed;top:12px;right:14px;height:38px;width:auto;z-index:900;background:#fff;border-radius:10px;padding:4px;box-shadow:0 4px 14px #0003}
+.logo-s{height:34px;width:auto;display:block;margin-bottom:10px;background:#fff;border-radius:8px;padding:3px}
+@media(min-width:861px){.logo-fix{display:none}}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}
 .nav-m{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--nav);z-index:50;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .nav-m button{all:unset;color:#c9d6f0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;min-width:44px;cursor:pointer}
@@ -61,8 +66,9 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
 </style>
 <div class="app">
 <aside class="side" id="side">
-  <div class="brand">Equipo Distrito Guatemala<small>Vamos · Elecciones 2027</small></div>
+  <div class="brand"><img src="logo.png" alt="" class="logo-s" onerror="this.remove()">Equipo Distrito Guatemala<small>Vamos · Elecciones 2027</small></div>
 </aside>
+<img src="logo.png" alt="Logo" class="logo-fix" onerror="this.remove()">
 <main>
 
 <!-- INICIO -->
@@ -99,7 +105,10 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
 <style>
 .maphead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .mapwrap{position:relative;background:light-dark(#dfe9f6,#0b1a36);border-radius:18px;overflow:hidden;height:min(68vh,620px);touch-action:none}
-#map{width:100%;height:100%;display:block;cursor:grab}
+#map{width:100%;height:100%}
+.legend{z-index:500;bottom:34px!important}.zbtn{z-index:500;top:auto!important;bottom:28px;right:12px!important}
+.leaflet-tooltip.lbl{background:#0a2a66d9;color:#fff;border:0;border-radius:8px;font:600 11px Inter;padding:3px 7px;box-shadow:none}.leaflet-tooltip.lbl::before{display:none}
+.leaflet-popup-content{font:14px/1.45 Inter}.leaflet-container{font-family:Inter,sans-serif;background:#0b1a36}
 #map path.m{stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke;cursor:pointer;transition:opacity .2s}
 #map path.m:hover{stroke:var(--red);stroke-width:2.5}
 #map path.sel{stroke:var(--red);stroke-width:3}
@@ -119,11 +128,11 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
   </div>
   <div class="chips" id="metChips" style="margin-bottom:12px"></div>
   <div class="two">
-    <div class="mapwrap" id="mapwrap"><svg id="map"></svg><div class="tip" id="tip"></div><div class="legend" id="legend"></div>
-      <div class="zbtn"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button><button id="zre" aria-label="Ver todo">⤢</button></div></div>
+    <div class="mapwrap" id="mapwrap"><div id="map"></div><div class="legend" id="legend"></div>
+      <div class="zbtn"><button id="zre" aria-label="Ver todo el distrito" title="Ver todo">⤢</button></div></div>
     <div class="card panel" id="mpanel"><h3>Toca un municipio</h3><p class="muted">Arrastra para moverte y usa los botones o dos dedos para acercar. Al tocar un municipio verás sus colonias y aldeas en el mapa.</p></div>
   </div>
-  <p class="muted">Límites: OpenStreetMap. Ubicación de colonias aproximada. Padrón: TSE 8 de diciembre de 2026; habitantes y servicios: Censo 2018.</p>
+  <p class="muted">Imágenes satelitales: Esri y Maxar. Límites: OpenStreetMap. Ubicación de colonias aproximada. Padrón: TSE 8 de diciembre de 2026; habitantes y servicios: Censo 2018.</p>
 </section>
 
 <!-- MUNICIPIOS -->
@@ -207,6 +216,7 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
 <nav class="nav-m" id="navm"></nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -263,57 +273,57 @@ function renderHoy(){if(!D)return;
 }
 const nItem=n=>`<div class="news-i"><span class="muted">${esc(fTxt(n.f))} · ${esc(n.fuente)}</span><b>${esc(n.t)}</b>${n.imp?`<span class="imp">Para nosotros: ${esc(n.imp)}</span><br>`:''}${(n.mun||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}${/^https:\/\//.test(n.url||'')?` <a href="${esc(n.url)}" target="_blank" rel="noopener" style="font-size:13px">Leer nota</a>`:''}</div>`;
 
-// ---------- MAPA ----------
-const METS=[['esf','Esfuerzo asignado','%',false],['pad','Empadronados','',false],['novot','No votaron 2023','',false],['part','Participación 2023','%',true],['agua','Sin agua entubada','%',false],['dren','Sin drenaje','%',false]];
-let met='esf',dist='DG',zoom,svgSel,gSel,selM=null,proj,path;
+// ---------- MAPA (satelital, gratis) ----------
+const METS=[['esf','Esfuerzo asignado','%'],['pad','Empadronados',''],['novot','No votaron 2023',''],['part','Participación 2023','%'],['agua','Sin agua entubada','%'],['dren','Sin drenaje','%']];
+let met='esf',dist='DG',selM=null,LM=null,capMun=null,capSec=null,legendC=null;
+const byN={};
 $('metChips').innerHTML=METS.map(([k,t])=>`<button class="chip${k===met?' on':''}" data-m="${k}">${t}</button>`).join('');
 $('metChips').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;met=b.dataset.m;[...$('metChips').children].forEach(c=>c.classList.toggle('on',c===b));paint()};
 $('distChips').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;dist=b.dataset.d;[...$('distChips').children].forEach(c=>c.classList.toggle('on',c===b));$('metChips').style.display=dist==='DG'?'':'none';selM=null;drawMap()};
 const mv=(m,k)=>k==='agua'?pct(m.agua):k==='dren'?pct(m.dren):m[k];
-function scale(){const vals=D.mun.map(m=>mv(m,met)).filter(v=>v!=null);const lo=d3.min(vals),hi=d3.max(vals);
-  const it=met==='part'?d3.interpolateRdYlBu:(met==='agua'||met==='dren')?d3.interpolateOrRd:d3.interpolateBlues;
-  return {f:d3.scaleSequential(it).domain(met==='part'?[lo,hi]:[lo,hi]),lo,hi,it}}
-function paint(){if(!gSel||dist!=='DG')return;const s=scale();gSel.selectAll('path.m').attr('fill',d=>{const m=byN[d.n];const v=m&&mv(m,met);return v==null?'#b8c2d3':s.f(v)});
-  const M=METS.find(x=>x[0]===met);const st=[0,.25,.5,.75,1].map(t=>s.it(t)).join(',');
-  $('legend').innerHTML=`<b>${M[1]}</b><div class="g" style="background:linear-gradient(90deg,${st})"></div><div style="display:flex;justify-content:space-between"><span>${fmt(s.lo)}${M[2]}</span><span>${fmt(s.hi)}${M[2]}</span></div>`}
-let byN={};
+const earth=(lat,lng,d)=>`https://earth.google.com/web/@${lat},${lng},1500a,${d||9000}d,35y,0h,50t,0r`;
+const earthBtn=(lat,lng,d)=>`<a class="btn sec" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;margin:6px 0" href="${earth(lat,lng,d)}" target="_blank" rel="noopener">🌎 Ver en Google Earth</a>`;
+function scale(){const vals=D.mun.map(m=>mv(m,met)).filter(v=>v!=null);const lo=d3.min(vals),hi=d3.max(vals);const it=met==='part'?d3.interpolateRdYlBu:(met==='agua'||met==='dren')?d3.interpolateOrRd:d3.interpolateYlGnBu;return{f:d3.scaleSequential(it).domain([lo,hi]),lo,hi,it}}
+function styleM(f){if(dist==='DC')return{color:'#fff',weight:2,fillColor:'#e31b23',fillOpacity:.12};const m=byN[f.properties.n];const v=m&&mv(m,met);const s=scale();return{color:f.properties.n===selM?'#e31b23':'#ffffff',weight:f.properties.n===selM?4:1.6,fillColor:v==null?'#9aa6b8':s.f(v),fillOpacity:f.properties.n===selM?.08:.5}}
+function paint(){if(!capMun)return;capMun.setStyle(styleM);if(dist!=='DG')return;const M=METS.find(x=>x[0]===met),s=scale();const st=[0,.25,.5,.75,1].map(t=>s.it(t)).join(',');$('legend').innerHTML=`<b>${M[1]}</b><div class="g" style="background:linear-gradient(90deg,${st})"></div><div style="display:flex;justify-content:space-between"><span>${fmt(s.lo)}${M[2]}</span><span>${fmt(s.hi)}${M[2]}</span></div>`}
 function drawMap(){
-  const W=$('mapwrap').clientWidth,H=$('mapwrap').clientHeight;svgSel=d3.select('#map');svgSel.selectAll('*').remove();svgSel.attr('viewBox',`0 0 ${W} ${H}`);
-  const feats=GEO.features.filter(f=>dist==='DG'?f.properties.n!=='Guatemala':f.properties.n==='Guatemala').map(f=>({...f,n:f.properties.n}));
-  proj=d3.geoMercator().fitExtent([[20,20],[W-20,H-20]],{type:'FeatureCollection',features:feats});path=d3.geoPath(proj);
-  gSel=svgSel.append('g');
-  gSel.selectAll('path.m').data(feats).join('path').attr('class','m').attr('d',path).attr('fill',dist==='DC'?'#9cc3ec':'#ccc')
-    .on('mousemove',(e,d)=>tipM(e,d.n)).on('mouseleave',()=>$('tip').style.display='none').on('click',(e,d)=>{e.stopPropagation();dist==='DG'?pickMun(d.n):null});
-  gSel.append('g').attr('id','lbl').selectAll('text').data(dist==='DG'?feats:[]).join('text').attr('text-anchor','middle').attr('x',d=>path.centroid(d)[0]).attr('y',d=>path.centroid(d)[1]).text(d=>d.n);
-  gSel.append('g').attr('id','dots');
-  zoom=d3.zoom().scaleExtent([1,14]).on('zoom',e=>{gSel.attr('transform',e.transform);gSel.selectAll('text').style('font-size',(11/e.transform.k)+'px').style('stroke-width',(3/e.transform.k)+'px');gSel.selectAll('circle.s').attr('r',function(){return this.dataset.r/e.transform.k})});
-  svgSel.call(zoom).on('click',()=>{});
-  if(dist==='DG'){paint();if(selM)pickMun(selM)}else drawDC();
+  if(!window.L){$('map').innerHTML='<p style="padding:20px">El mapa necesita internet.</p>';return}
+  if(!LM){LM=L.map('map',{zoomControl:true,attributionControl:true,preferCanvas:false}).setView([14.6,-90.52],10);
+    const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imágenes: Esri, Maxar, Earthstar Geographics'});
+    const lab=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19});
+    const cal=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+    const hib=L.layerGroup([sat,lab]).addTo(LM);
+    L.control.layers({'Satélite':hib,'Satélite sin nombres':sat,'Calles':cal},null,{position:'topright'}).addTo(LM);
+    L.control.scale({imperial:false}).addTo(LM);}
+  if(capMun)capMun.remove();if(capSec)capSec.remove();capSec=L.layerGroup().addTo(LM);
+  const feats=GEO.features.filter(f=>dist==='DG'?f.properties.n!=='Guatemala':f.properties.n==='Guatemala');
+  capMun=L.geoJSON({type:'FeatureCollection',features:feats},{style:styleM,onEachFeature:(f,l)=>{const m=byN[f.properties.n];
+    if(m)l.bindTooltip(`<b>${esc(m.n)}</b> · prioridad ${m.prio}<br>Empadronados: ${fmt(m.pad)}<br>No votaron: ${fmt(m.novot)}<br>Meta 1.ª casilla: ${fmt(m.meta1)}`,{sticky:true});
+    l.on('click',()=>{if(dist==='DG')pickMun(f.properties.n)});
+    if(dist==='DG')l.on('mouseover',()=>l.setStyle({weight:3})).on('mouseout',()=>capMun.resetStyle(l));}}).addTo(LM);
+  LM.fitBounds(capMun.getBounds(),{padding:[20,20]});
+  if(dist==='DG'){paint();if(selM)pickMun(selM);else resetPanel()}else drawDC();
+  setTimeout(()=>LM.invalidateSize(),50);
 }
-function tipM(e,n){const m=byN[n];if(!m)return;const r=$('mapwrap').getBoundingClientRect();const t=$('tip');t.style.display='block';t.style.left=Math.min(e.clientX-r.left+12,r.width-270)+'px';t.style.top=(e.clientY-r.top+12)+'px';
-  t.innerHTML=`<b>${esc(m.n)}</b> · prioridad ${m.prio}<br>Empadronados: ${fmt(m.pad)}<br>No votaron: ${fmt(m.novot)}<br>Participación: ${m.part?m.part+'%':'suspendida'}<br>Meta 1.ª casilla: ${fmt(m.meta1)}`}
-function zoomTo(f){const W=$('mapwrap').clientWidth,H=$('mapwrap').clientHeight;const [[x0,y0],[x1,y1]]=path.bounds(f);const k=Math.min(14,.85/Math.max((x1-x0)/W,(y1-y0)/H));svgSel.transition().duration(700).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2))}
-function pickMun(n){selM=n;const m=byN[n];const f=gSel.selectAll('path.m').classed('sel',d=>d.n===n).filter(d=>d.n===n).datum();zoomTo(f);
-  const c=path.centroid(f);const mx=d3.max(m.sec,s=>s.pad);
-  const dots=gSel.select('#dots').selectAll('g').data(m.sec).join('g');dots.selectAll('*').remove();
-  dots.each(function(s,i){const p=PTS[n+'|'+s.n];let xy=p?proj(p):null;if(!xy||isNaN(xy[0])){const a=i*2.4;xy=[c[0]+Math.cos(a)*(6+i*3),c[1]+Math.sin(a)*(6+i*3)]}
-    const r=4+14*Math.sqrt(s.pad/mx);const col=s.agua==null?'#e31b23':d3.interpolateOrRd(.25+Math.min(1,(s.agua+(s.dren||0))/160)*.75);
-    d3.select(this).append('circle').attr('class','s').attr('cx',xy[0]).attr('cy',xy[1]).attr('data-r',r).attr('r',r/(d3.zoomTransform(svgSel.node()).k||1)).attr('fill',col).attr('fill-opacity',.85)
-     .on('mousemove',e=>{const rr=$('mapwrap').getBoundingClientRect();const t=$('tip');t.style.display='block';t.style.left=Math.min(e.clientX-rr.left+12,rr.width-270)+'px';t.style.top=(e.clientY-rr.top+12)+'px';t.innerHTML=`<b>${esc(s.n)}</b><br>Habitantes 2018: ${fmt(s.pob)}<br>Empadronados (estim.): ${fmt(s.pad)}${s.agua!=null?`<br>Sin agua entubada: ${s.agua}%<br>Sin drenaje: ${s.dren}%`:''}<br>Esfuerzo: ${s.esf}% · meta ${fmt(s.meta)}`}).on('mouseleave',()=>$('tip').style.display='none');
-    d3.select(this).append('text').attr('x',xy[0]).attr('y',xy[1]-r/2-3).attr('text-anchor','middle').text(s.n)});
-  const k=d3.zoomTransform(svgSel.node()).k;
-  $('mpanel').innerHTML=munCard(m,true);
+function resetPanel(){$('mpanel').innerHTML='<h3>Toca un municipio</h3><p class="muted">El mapa es satelital: acerca con dos dedos o con + y −. Al tocar un municipio verás sus colonias y aldeas, y podrás abrirlo en Google Earth en 3D.</p>'}
+function pickMun(n){selM=n;const m=byN[n];capMun.setStyle(styleM);let lay;capMun.eachLayer(l=>{if(l.feature.properties.n===n)lay=l});
+  if(lay){LM.flyToBounds(lay.getBounds(),{padding:[30,30],duration:.8});lay.bringToFront()}
+  capSec.clearLayers();const c=lay?lay.getBounds().getCenter():{lat:14.6,lng:-90.5};const mx=d3.max(m.sec,s=>s.pad);
+  m.sec.forEach((s,i)=>{let p=PTS[n+'|'+s.n];let ll=p?[p[1],p[0]]:[c.lat+Math.sin(i*2.4)*.004*(i+1),c.lng+Math.cos(i*2.4)*.004*(i+1)];
+    const col=s.agua==null?'#e31b23':d3.interpolateOrRd(.3+Math.min(1,(s.agua+(s.dren||0))/160)*.7);
+    L.circleMarker(ll,{radius:6+16*Math.sqrt(s.pad/mx),color:'#fff',weight:2,fillColor:col,fillOpacity:.9}).addTo(capSec)
+     .bindTooltip(esc(s.n),{permanent:true,direction:'top',className:'lbl',offset:[0,-6]})
+     .bindPopup(`<b>${esc(s.n)}</b><br>Habitantes 2018: ${fmt(s.pob)}<br>Empadronados (estim.): ${fmt(s.pad)}${s.agua!=null?`<br>Sin agua entubada: ${s.agua}%<br>Sin drenaje: ${s.dren}%`:''}<br>Esfuerzo: ${s.esf}% · meta ${fmt(s.meta)}${p?'':'<br><i>Ubicación aproximada</i>'}<br>${earthBtn(ll[0],ll[1],3000)}`)});
+  $('mpanel').innerHTML=earthBtn(c.lat,c.lng,14000)+munCard(m,true);
 }
-function drawDC(){const C=D.DC;const f=gSel.select('path.m').datum();zoomTo(f);const mx=d3.max(C.zonas,z=>z.pad);
-  const dots=gSel.select('#dots').selectAll('g').data(C.zonas).join('g');
-  dots.each(function(z){const xy=proj([z.lng,z.lat]);const r=8+22*Math.sqrt(z.pad/mx);d3.select(this).append('circle').attr('class','s').attr('cx',xy[0]).attr('cy',xy[1]).attr('data-r',r).attr('r',r).attr('fill','#e31b23').attr('fill-opacity',.75).on('click',()=>dcPanel(z));d3.select(this).append('text').attr('x',xy[0]).attr('y',xy[1]+4).attr('text-anchor','middle').text(z.n)});
+function drawDC(){const C=D.DC;const mx=d3.max(C.zonas,z=>z.pad);
+  C.zonas.forEach(z=>L.circleMarker([z.lat,z.lng],{radius:10+22*Math.sqrt(z.pad/mx),color:'#fff',weight:2,fillColor:'#e31b23',fillOpacity:.75}).addTo(capSec).bindTooltip(esc(z.n),{permanent:true,direction:'center',className:'lbl'}).on('click',()=>dcPanel(z)));
   $('legend').innerHTML='<b>Distrito Central</b><br>Círculo: empadronados por zona';
   $('mpanel').innerHTML=`<h3>Distrito Central</h3><p class="muted">11 diputados · ${fmt(C.pad)} empadronados</p><div class="grid"><div class="kpi"><b>${fmt(C.meta1)}</b><span>votos para la 1.ª casilla</span></div><div class="kpi"><b>${fmt(C.novot)}</b><span>no votaron en 2023</span></div></div><p>${esc(C.brecha)}</p><p class="muted">Toca una zona para ver sus colonias.</p>`+C.zonas.map(z=>`<button class="chip" data-z="${esc(z.n)}">${esc(z.n)}</button>`).join(' ');
   $('mpanel').onclick=e=>{const b=e.target.closest('[data-z]');if(b)dcPanel(C.zonas.find(z=>z.n===b.dataset.z))}}
-function dcPanel(z){$('mpanel').innerHTML=`<h3>${esc(z.n)}</h3><div class="grid"><div class="kpi"><b>${fmt(z.pad)}</b><span>empadronados (estim.)</span></div><div class="kpi"><b>${fmt(z.novot)}</b><span>no votaron 2023</span></div><div class="kpi"><b>${fmt(z.muj)}</b><span>mujeres</span></div><div class="kpi"><b>${fmt(z.hom)}</b><span>hombres</span></div></div><p>${esc(z.det)}</p><p><b>Necesidad:</b> ${esc(z.nec)} · <b>Esfuerzo:</b> ${z.esf}% · <b>Meta 1.ª:</b> ${fmt(z.meta1)}</p><h3>Sectores prioritarios</h3>`+z.sec.map(s=>`<div class="bar"><span>${esc(s[0])}</span><i style="width:${s[1]*2.5}%"></i><span class="muted">${s[1]}%</span></div>`).join('')}
-$('zin').onclick=()=>svgSel.transition().call(zoom.scaleBy,1.6);$('zout').onclick=()=>svgSel.transition().call(zoom.scaleBy,1/1.6);
-$('zre').onclick=()=>{selM=null;gSel.selectAll('path.m').classed('sel',false);gSel.select('#dots').selectAll('*').remove();svgSel.transition().duration(600).call(zoom.transform,d3.zoomIdentity);$('mpanel').innerHTML='<h3>Toca un municipio</h3><p class="muted">Al tocarlo verás sus colonias y aldeas.</p>';if(dist==='DC')drawDC()};
-addEventListener('resize',()=>{if(mapReady&&$('v-mapa').classList.contains('on'))drawMap()});
+function dcPanel(z){LM.flyTo([z.lat,z.lng],14,{duration:.8});$('mpanel').innerHTML=`<h3>${esc(z.n)}</h3>${earthBtn(z.lat,z.lng,5000)}<div class="grid"><div class="kpi"><b>${fmt(z.pad)}</b><span>empadronados (estim.)</span></div><div class="kpi"><b>${fmt(z.novot)}</b><span>no votaron 2023</span></div><div class="kpi"><b>${fmt(z.muj)}</b><span>mujeres</span></div><div class="kpi"><b>${fmt(z.hom)}</b><span>hombres</span></div></div><p>${esc(z.det)}</p><p><b>Necesidad:</b> ${esc(z.nec)} · <b>Esfuerzo:</b> ${z.esf}% · <b>Meta 1.ª:</b> ${fmt(z.meta1)}</p><h3>Sectores prioritarios</h3>`+z.sec.map(s=>`<div class="bar"><span>${esc(s[0])}</span><i style="width:${s[1]*2.5}%"></i><span class="muted">${s[1]}%</span></div>`).join('')}
+$('zre').onclick=()=>{selM=null;drawMap()};
+addEventListener('resize',()=>{if(LM)LM.invalidateSize()});
 
 // ---------- MUNICIPIOS ----------
 function munCard(m,short){
