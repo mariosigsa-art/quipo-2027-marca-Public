@@ -128,6 +128,7 @@ table>tr td{background:light-dark(#f8fbff,#10213f)}
     <div class="card"><h2>Candidatos a diputado: qué hace la competencia</h2><p id="resumen" class="muted"></p><div id="newsTop"></div><button class="btn sec" data-go="noticias">Ver todas las noticias</button></div>
     <div>
       <div class="card reco"><h2>Recomendaciones del día</h2><ul id="recos"></ul><p class="muted" id="fase"></p></div>
+      <div class="card reco" id="asesorCard" style="border-left-color:#E81B21"><h2>Asesor de campaña: estrategia de la semana</h2><p class="muted" id="asFecha"></p><p id="asTitulo" style="font-weight:700"></p><ol id="asLista"></ol><p class="muted" id="asAlerta"></p></div>
       <div class="card"><h2>Avance del equipo hacia la meta</h2><div id="avance"></div><p class="muted">Contactos registrados por el equipo, contra la meta de primera casilla.</p></div>
     </div>
   </div>
@@ -526,6 +527,12 @@ claude.use('sample').then(s=>{sample=s}).catch(()=>{});
 claude.use('tts').then(t=>{tts=t}).catch(()=>{});
 claude.use('dictation').then(d=>{if(!d)return;dict=d;$('mic').hidden=false;d.onPartial(({text})=>{$('q').value=text});d.onFinal(({text})=>{$('q').value=text;$('q').dataset.voz='1'});d.onState(({state})=>{$('mic').classList.toggle('on',state==='listening');if(state==='idle'&&$('q').value.trim()&&$('q').dataset.voz==='1')ask()})}).catch(()=>{});
 }
+
+// ---------- ASESOR ----------
+fetch('asesor.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(a=>{if(!a)return;
+  $('asFecha').textContent='Actualizado: '+(a.fecha||'');$('asTitulo').textContent=a.titulo||'';
+  $('asLista').innerHTML=(a.recomendaciones||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  $('asAlerta').textContent=a.alerta?('Atención: '+a.alerta):'';}).catch(()=>{});
 </script>
 </body>
 </html>
