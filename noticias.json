@@ -1,12 +1,23 @@
 {
- "actualizado": "2026-12-14T08:38-06:00",
- "resumen": "0 noticias nuevas de candidatos a diputado en el departamento de Guatemala. Hoy no hubo movimientos nuevos publicados.",
+ "actualizado": "2026-12-15T08:32-06:00",
+ "resumen": "1 noticias nuevas de candidatos a diputado en el departamento de Guatemala. La principal: Diputado César Dávila participa en celebración en honor a la Virgen Morena en Mixco.",
  "recomendaciones": [
-  "Pide a tus líderes que anoten qué candidato a diputado visitó su colonia esta semana.",
   "Compara lo que ofrecen los otros candidatos con tus cinco leyes: agua, obras paralizadas, inversión por colonia, canchas y extorsión.",
-  "Antes del 29 de marzo habla de problemas y leyes; no pidas el voto ni regales nada."
+  "Antes del 29 de marzo habla de problemas y leyes; no pidas el voto ni regales nada.",
+  "Donde la competencia ya pasó, regresa con una propuesta concreta de ley, no con promesas de obra."
  ],
  "noticias": [
+  {
+   "f": "2026-12-14",
+   "t": "Diputado César Dávila participa en celebración en honor a la Virgen Morena en Mixco",
+   "fuente": "elmetropolitano.com.gt",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNY0lIN1I0M1lacC1Yenh4b2xoSl9MRDVrWXVKaFN3RkppeExQWlo4ajZ0cmp6UFBxQ2VDZ2lzYXV3NnAwU2FYcV91WmsxU0h1SktKbWNJMTlYZmRpYW4yZTF3ZGR6R2VoREhGOWZWalVwM0loZ2JZcmNEejhTM1lJRzczZGJDLTdmLXFETVV6bUM5aHpWUFp2Z2JtcnAxamFPbGJQbUFaZTViaHRNcmZ0WUhPeDlqdldLZFE?oc=5",
+   "mun": [
+    "Mixco"
+   ],
+   "tipo": "competencia",
+   "imp": "Movimiento de un candidato en Mixco: anotar dónde anda y qué ofrece."
+  },
   {
    "f": "2026-12-07",
    "t": "Todos proclamó a Edgar Chin, exdirector del Conjuve, en la casilla uno del distrito metropolitano.",
