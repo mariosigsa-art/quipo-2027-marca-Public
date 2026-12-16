@@ -411,7 +411,8 @@ function drawMap(){
   if(capMun)capMun.remove();if(capSec)capSec.remove();capSec=L.layerGroup().addTo(LM);
   const feats=GEO.features.filter(f=>dist==='DG'?f.properties.n!=='Guatemala':f.properties.n==='Guatemala');
   capMun=L.geoJSON({type:'FeatureCollection',features:feats},{style:styleM,onEachFeature:(f,l)=>{const m=byN[f.properties.n];
-    if(m)l.bindTooltip(`<b>${esc(m.n)}</b> · prioridad ${m.prio}<br>Empadronados: ${fmt(m.pad)}<br>No votaron: ${fmt(m.novot)}<br>Meta de búsqueda: ${fmt(m.meta1)}`,{sticky:true});
+    if(!m&&f.properties.n==='Guatemala')l.bindTooltip('<b>Ciudad de Guatemala</b><br><b>Gobierna:</b> Ricardo Quiñónez Lemus (Valor-Unionista)',{sticky:true});
+    if(m)l.bindTooltip(`<b>${esc(m.n)}</b> · prioridad ${m.prio}<br><b>Gobierna:</b> ${esc(m.alcalde)}<br>Empadronados: ${fmt(m.pad)}<br>No votaron: ${fmt(m.novot)}<br>Meta de búsqueda: ${fmt(m.meta1)}`,{sticky:true});
     l.on('click',()=>{if(dist==='DG')pickMun(f.properties.n)});
     if(dist==='DG')l.on('mouseover',()=>l.setStyle({weight:3})).on('mouseout',()=>capMun.resetStyle(l));}}).addTo(LM);
   if(capLbl)capLbl.remove();capLbl=L.layerGroup().addTo(LM);
@@ -524,12 +525,12 @@ function drawHist(){
     $('hCargos').innerHTML=H.cargos23.map(c=>`<details class="cg"><summary>${esc(c[0])} · ${c[1].length} cargo${c[1].length>1?'s':''}</summary><ul>${c[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
     $('tComp').innerHTML='<thead><tr><th>Indicador</th><th>2019</th><th>2023</th><th>Hoy</th></tr></thead><tbody>'+H.comparativo.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td><b>${esc(c[3])}</b></td></tr>`).join('')+'</tbody>';
     if(!window.L)return;
-    const pv={};H.muni.forEach(r=>pv[r[0]==='Guatemala (capital)'?'Guatemala':r[0]]={p:r[col[1]],pa:r[col[4]],l:r[col[2]]});
+    const pv={};H.muni.forEach(r=>pv[r[0]==='Guatemala (capital)'?'Guatemala':r[0]]={p:r[col[1]],pa:r[col[4]],l:r[col[2]],a:r[col[3]],hoy:r[9]+' ('+r[10]+')'});
     const sc=d3.scaleSequential(d3.interpolateBlues).domain([0,50]);
     $('hLeg').innerHTML=`<b>% de votos de Vamos ${yr==='23'?'2023':'2019'}</b><div class="g" style="height:10px;width:170px;border-radius:5px;margin:6px 0 3px;background:linear-gradient(90deg,${[0,.25,.5,.75,1].map(t=>sc(t*50)).join(',')})"></div><div style="display:flex;justify-content:space-between"><span>0%</span><span>50%</span></div>★ alcaldía de Vamos`;
     if(!HM){HM=L.map('hmap');L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri, Maxar'}).addTo(HM)}
     if(HL)HL.remove();HL=L.layerGroup().addTo(HM);
-    const g=L.geoJSON(GEO,{style:f=>{const v=pv[f.properties.n];return{color:'#fff',weight:1.5,fillColor:v?sc(v.p):'#999',fillOpacity:.8}},onEachFeature:(f,l)=>{const v=pv[f.properties.n];if(v)l.bindTooltip(`<b>${esc(f.properties.n)}</b><br>Vamos: ${v.p}% · ${v.l}.º lugar<br>Alcaldía: ${esc(v.pa)}`,{sticky:true})}}).addTo(HL);
+    const g=L.geoJSON(GEO,{style:f=>{const v=pv[f.properties.n];return{color:'#fff',weight:1.5,fillColor:v?sc(v.p):'#999',fillOpacity:.8}},onEachFeature:(f,l)=>{const v=pv[f.properties.n];if(v)l.bindTooltip(`<b>${esc(f.properties.n)}</b><br>Vamos: ${v.p}% · ${v.l}.º lugar<br>Alcalde electo en ${yr==='23'?'2023':'2019'}: ${esc(v.a)} (${esc(v.pa)})<br><b>Gobierna hoy:</b> ${esc(f.properties.n==='Chuarrancho'?'Roberto Gómez Hernández (Vamos), tras el asesinato de Gerson Ajcuc':v.hoy)}`,{sticky:true})}}).addTo(HL);
     GEO.features.forEach(f=>{const v=pv[f.properties.n];if(!v)return;const c=d3.geoCentroid(f);L.marker([c[1],c[0]],{interactive:false,icon:L.divIcon({className:'mlbl',html:`<span>${v.pa==='Vamos'?'★ ':''}${esc(f.properties.n==='Guatemala'?'Capital':f.properties.n)} ${v.p}%</span>`,iconSize:null})}).addTo(HL)});
     HM.fitBounds(g.getBounds(),{padding:[10,10]});setTimeout(()=>HM.invalidateSize(),60)};
   if(HI)go2();else fetch('historia.json').then(r=>r.json()).then(h=>{HI=h;go2()}).catch(()=>{$('hLect').textContent='No se pudo cargar la historia.'});
