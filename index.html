@@ -288,6 +288,21 @@ table>tr td{background:light-dark(#f8fbff,#10213f)}
       <p class="muted" style="margin-top:14px">Para el equipo: solo el TSE empadrona. Ayuda a la gente a hacerlo, pero no guardes números de DPI, no pidas el voto y no des nada a cambio.</p>
     </div>
   </div></div>
+  <div class="card"><h2>Comparte la app del equipo</h2>
+  <div class="qrbox">
+    <div class="qrcard"><b>Escanea para abrir la app</b><img src="qr-app.png" alt="Código QR para abrir e instalar la app del equipo Distrito de Guatemala 2027"><span>Gratis · teléfono o computadora</span></div>
+    <div>
+      <p>Muestra este código a un miembro del equipo: lo escanea con la cámara y se abre la app en su teléfono.</p>
+      <ol class="pasos">
+        <li>Escanea el código con la cámara del teléfono.</li>
+        <li>En Chrome, toca el menú <b>⋮</b> y elige <b>Agregar a la pantalla principal</b> o <b>Instalar app</b>.</li>
+        <li>En iPhone (Safari), toca <b>Compartir</b> y luego <b>Agregar a inicio</b>.</li>
+      </ol>
+      <a class="btn" style="display:inline-block;text-decoration:none" href="qr-app.png" download="QR-App-Equipo-2027.png">Descargar el QR</a>
+      <button class="btn sec" id="shareApp" type="button">Compartir enlace por WhatsApp</button>
+      <p class="muted" style="margin-top:14px">Compártelo solo con personas del equipo.</p>
+    </div>
+  </div></div>
 </section>
 
 <!-- HISTORIA -->
@@ -589,6 +604,7 @@ function renderAgenda(){if(!D)return;const t=today();
   $('agPend').innerHTML=(D.pend||[]).map(p=>`<div class="pend"><span>${esc(p[0])}</span>${esc(p[1])}</div>`).join('');
   let cur=D.pasos.findIndex(p=>p[0]>=t);
   $('steps').innerHTML=D.pasos.map((p,i)=>`<div class="step ${p[0]>='2027-03-29'?'camp':''} ${p[0]<t?'past':''} ${i===cur?'now':''}"><i>${p[0]<t?'✓':i+1}</i><div><b>${esc(p[1])}</b><br><span class="muted">${fTxt(p[0])}${p[0]===t?' · <b style="color:#d97706">HOY</b>':p[0]>t?` · faltan ${dias(p[0])} días`:''}</span></div></div>`).join('')}
+$('shareApp').onclick=()=>{const u='https://mariosigsa-art.github.io/quipo-2027-marca-Public/',t='App del equipo Distrito de Guatemala 2027. Ábrela e instálala: '+u;if(navigator.share)navigator.share({title:'App Equipo 2027',text:t,url:u}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
 $('agList').onclick=e=>{const b=e.target.closest('[data-del]');if(b&&b.dataset.del)del('agenda',b.dataset.del)};
 $('agForm').onsubmit=async e=>{e.preventDefault();const a={f:$('aF').value,h:$('aH').value,t:$('aT').value.trim(),l:$('aL').value.trim(),r:$('aR').value.trim(),creado:Date.now()};if(!a.f||!a.t)return;const id='a'+Date.now().toString(36);await save('agenda',id,a);if(!db)renderAgenda();['aT','aL','aR'].forEach(i=>$(i).value='')};
 
