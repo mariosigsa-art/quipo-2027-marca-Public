@@ -222,7 +222,6 @@ table>tr td{background:light-dark(#f8fbff,#10213f)}
   <div class="card"><h2>Una lista, 125 mil votos</h2><p class="muted">Cada 23,800 votos entra un diputado más de la lista de Vamos. En 2023 Vamos sacó 42,840 votos y metió 2.</p><div id="escalera"></div></div>
   <div class="card"><h2>Cinco frentes para buscar 125 mil votos</h2><div class="scroll"><table class="stack" id="tTerr"></table></div></div>
   <div class="card"><h2>Equipos territoriales: un solo voto, Vamos</h2><div class="scroll"><table class="stack" id="tEq"></table></div><p class="muted">Nadie compite contra su compañero: toda la lista pide el mismo voto. El avance se mide cada semana.</p></div>
-  <div class="card"><h2>FODA del Distrito de Guatemala</h2><div class="foda" id="foda"></div></div>
   <div class="card"><h2>A quién le hablamos</h2><div class="scroll"><table class="stack" id="tSeg"></table></div><p class="muted">Padrón 54.9% mujeres y 62% menor de 46 años. Segmentos estimados.</p></div>
   <div class="card"><h2>Tres vueltas a los 16 municipios</h2><div class="vueltas" id="vueltas"></div></div>
   <div class="card"><h2>Seis pasos antes de que cierre la inscripción</h2><table class="stack" id="tPasos"></table></div>
@@ -238,6 +237,14 @@ table>tr td{background:light-dark(#f8fbff,#10213f)}
 </section>
 
 <!-- NOTICIAS -->
+<section class="view" id="v-foda">
+  <div class="card fhero"><div class="fh-in"><small>ANÁLISIS FODA · DISTRITO DE GUATEMALA</small><h2>Tenemos base y datos; nos falta territorio</h2><p>Corte: 16 de diciembre de 2026</p></div><div class="fwheel"><b style="--c:#0f766e">F</b><b style="--c:#0284c7">O</b><b style="--c:#c2410c">D</b><b style="--c:#be123c">A</b></div></div>
+  <div class="fgrid" id="fGrid"></div>
+  <h2 class="ft">Qué hacemos con cada cruce del FODA</h2>
+  <div class="fgrid fx" id="fCruce"></div>
+  <div class="card"><h3>Información pública pedida a 8 entidades</h3><div class="infos" id="fInfo"></div><p class="muted" id="fInfoN"></p></div>
+  <p class="muted">Matriz FODA cruzada del Distrito de Guatemala. Ideas de emprendimiento, economía y coordinación de eventos: aporte de Sergio Regalado (DINESE 2024, GEM, INE Censo 2018).</p>
+</section>
 <section class="view" id="v-noticias">
   <div class="card"><h2>Candidatos a diputado en el departamento de Guatemala</h2><p class="muted" id="nUpd"></p>
     <div class="chips" id="nFil" style="margin:10px 0"></div><div id="nList"></div></div>
@@ -287,6 +294,43 @@ table>tr td{background:light-dark(#f8fbff,#10213f)}
 .caps button{flex:none;border:0;border-radius:999px;padding:10px 14px;background:var(--soft);color:var(--ink);font:600 14px Inter;cursor:pointer}
 .cap{display:flex;align-items:center;gap:12px;font-size:24px;margin:26px 0 12px;scroll-margin-top:70px}.cap span{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:linear-gradient(135deg,#0f766e,#0284c7);color:#fff;font:800 20px Outfit}
 .v-ok{background:light-dark(#dcfce7,#14532d)!important}
+
+/* ===== FODA ===== */
+.fhero{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,#062a5c,#0b5fae 55%,#0f766e);color:#fff;border:0;overflow:hidden;position:relative}
+.fhero small{letter-spacing:.18em;opacity:.8;font-weight:700;font-size:11px}.fhero h2{color:#fff;font-size:clamp(22px,4vw,30px);margin:6px 0}.fhero p{margin:0;opacity:.8}
+.fwheel{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:none;animation:spin 18s linear infinite}
+.fwheel b{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--c);font:800 20px Outfit;box-shadow:0 6px 16px #0004;animation:spinr 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinr{to{transform:rotate(-360deg)}}
+.fgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-bottom:14px}
+.fq{border-radius:18px;padding:18px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.fq::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--c)}
+.fq h3{display:flex;align-items:center;gap:10px;color:var(--c);margin:4px 0 10px}.fq h3 i{font-style:normal;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--c);color:#fff;font:800 17px Outfit}
+.fq ul{list-style:none;padding:0;margin:0}.fq li{position:relative;padding:8px 0 8px 22px;border-top:1px dashed var(--line);font-size:14.5px}.fq li:first-child{border-top:0}
+.fq li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.fq .cnt{position:absolute;right:16px;top:14px;font:800 34px Outfit;color:var(--c);opacity:.15}
+.fx .fq{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 10%,var(--card)),var(--card))}
+.fx .fq h3 small{display:block;font:500 12.5px Inter;color:var(--mut)}
+.ft{margin:24px 0 12px}
+@media (max-width:700px){.fhero{flex-direction:column;align-items:flex-start}.fhero h2{padding-right:40px}.fwheel{grid-template-columns:repeat(4,auto);animation:none}.fwheel b{width:38px;height:38px;animation:bob 2.4s ease-in-out infinite alternate}.fwheel b:nth-child(2){animation-delay:.3s}.fwheel b:nth-child(3){animation-delay:.6s}.fwheel b:nth-child(4){animation-delay:.9s}}
+@keyframes bob{to{transform:translateY(-6px)}}
+.infos{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.infos div{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--soft)}
+.infos i{width:12px;height:12px;border-radius:50%;flex:none}.infos .ok i{background:#16a34a;box-shadow:0 0 0 4px #16a34a33}.infos .tr i{background:#f59e0b;animation:blink 1.4s infinite}.infos .no i{background:#dc2626}
+.infos small{display:block;color:var(--mut)}@keyframes blink{50%{opacity:.3}}
+.fq li{opacity:0;transform:translateX(-10px);transition:all .45s ease}.in .fq li,.fq.in li{opacity:1;transform:none}
+/* ===== Animaciones globales ===== */
+.rv{opacity:0;transform:translateY(24px) scale(.985);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.view.on{animation:vin .45s cubic-bezier(.2,.8,.2,1)}@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+#topbar{position:fixed;top:0;left:0;height:3px;width:0;z-index:999;background:linear-gradient(90deg,#3fa9f5,#0f766e,#f59e0b);box-shadow:0 0 10px #3fa9f5;transition:width .5s ease,opacity .4s}
+.card{transition:transform .3s,box-shadow .3s}@media (hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 18px 36px #0a2a6622}}
+.side button{transition:background .25s,transform .2s,padding .25s}.side button:hover{transform:translateX(4px)}
+.nav-m button{transition:transform .2s,color .2s}.nav-m button.on svg{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{40%{transform:scale(1.3) translateY(-3px)}}
+button:active,.chip:active{transform:scale(.95)}
+tbody tr{animation:row .5s ease both}tbody tr:nth-child(2){animation-delay:.04s}tbody tr:nth-child(3){animation-delay:.08s}tbody tr:nth-child(4){animation-delay:.12s}tbody tr:nth-child(5){animation-delay:.16s}tbody tr:nth-child(n+6){animation-delay:.2s}@keyframes row{from{opacity:0;transform:translateY(8px)}}
+#kpis>div,.kpi{position:relative;overflow:hidden}#kpis>div::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff45 50%,transparent 70%);transform:translateX(-100%);animation:shine 1.5s .6s ease 1}
+@keyframes shine{to{transform:translateX(100%)}}
+.brandlogo,.logo-mini{animation:float2 4s ease-in-out infinite alternate}@keyframes float2{to{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.fq li{opacity:1!important;transform:none!important}}
 /* Animaciones de Historia */
 #v-historia .rv{opacity:0;transform:translateY(26px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 #v-historia .rv.in{opacity:1;transform:none}
@@ -379,13 +423,25 @@ const fTxt=f=>new Date(f+'T12:00:00').toLocaleDateString('es-GT',{weekday:'short
 const pct=s=>{const m=String(s||'').match(/([\d.]+)%/);return m?+m[1]:null};
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 
-const ICON={inicio:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',mapa:'M9 4l6 2 6-2v16l-6 2-6-2-6 2V6zM9 4v16M15 6v16',municipios:'M4 20V9h4v11M10 20V4h4v16M16 20v-7h4v7',agenda:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',estrategia:'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 11a1 1 0 1 0 1 1',noticias:'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7',historia:'M12 7v5l3 3M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5',empadronate:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2',asistente:'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3'};
-const VIEWS=[['inicio','Inicio'],['mapa','Mapa'],['municipios','Municipios'],['agenda','Agenda'],['estrategia','Estrategia'],['noticias','Noticias'],['empadronate','Empadrónate'],['historia','Historia'],['asistente','Asistente']];
+const ICON={foda:'M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z',inicio:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',mapa:'M9 4l6 2 6-2v16l-6 2-6-2-6 2V6zM9 4v16M15 6v16',municipios:'M4 20V9h4v11M10 20V4h4v16M16 20v-7h4v7',agenda:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',estrategia:'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 11a1 1 0 1 0 1 1',noticias:'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7',historia:'M12 7v5l3 3M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5',empadronate:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2',asistente:'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3'};
+const VIEWS=[['inicio','Inicio'],['mapa','Mapa'],['municipios','Municipios'],['agenda','Agenda'],['estrategia','Estrategia'],['foda','FODA'],['noticias','Noticias'],['empadronate','Empadrónate'],['historia','Historia'],['asistente','Asistente']];
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[k]}"/></svg>`;
 $('side').insertAdjacentHTML('beforeend',VIEWS.map(([k,t])=>`<button data-go="${k}">${ico(k)}${t}</button>`).join('')+'<button id="inst" hidden>'+ico('inicio')+'Instalar en la computadora</button><div class="foot">Realizado por MSc. Mario Pacheco<br>© 2026 MSc. Mario Pacheco<br>Todos los derechos reservados</div>');
 $('navm').innerHTML=VIEWS.map(([k,t])=>`<button data-go="${k}">${ico(k)}${{municipios:'Lugares',estrategia:'Plan',empadronate:'Padrón',asistente:'Ayuda'}[k]||t}</button>`).join('');
 let D,GEO,PTS={},NEWS={noticias:[],recomendaciones:[]},mapReady=false;
-function go(v){if(!VIEWS.some(x=>x[0]===v))v='inicio';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v&&!b.classList.contains('btn')));if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);window.scrollTo(0,0);if(v==='mapa'&&D&&GEO&&!mapReady){mapReady=true;requestAnimationFrame(drawMap)}if(v==='historia'&&D&&GEO)requestAnimationFrame(drawHist)}
+
+function drawFoda(){const G=D.DG,C={F:['Fortalezas','#0f766e'],O:['Oportunidades','#0284c7'],D:['Debilidades','#c2410c'],A:['Amenazas','#be123c']},X={FO:['Usar fortalezas para aprovechar oportunidades','#0f766e'],DO:['Corregir debilidades con las oportunidades','#0284c7'],FA:['Usar fortalezas contra las amenazas','#7c3aed'],DA:['Reducir debilidades y evitar amenazas','#be123c']};
+  const q=(k,t,c,l,sub)=>`<div class="fq rv" style="--c:${c}"><span class="cnt">${l.length}</span><h3><i>${k}</i><span>${t}${sub?'<small>'+sub+'</small>':''}</span></h3><ul>${l.map((x,i)=>`<li style="transition-delay:${.15+i*.07}s">${esc(x)}</li>`).join('')}</ul></div>`;
+  $('fGrid').innerHTML=Object.entries(C).map(([k,[t,c]])=>q(k,t,c,G.foda[k])).join('');
+  $('fCruce').innerHTML=Object.entries(X).map(([k,[t,c]])=>q(k,k==='FO'?'Ofensiva':k==='DO'?'Reorientación':k==='FA'?'Defensa':'Supervivencia',c,G.fodaX[k],t)).join('');
+  $('fInfo').innerHTML=G.info.map(r=>`<div class="${r[1]}"><i></i><span><b>${esc(r[0])}</b><small>${esc(r[2])}</small></span></div>`).join('');$('fInfoN').textContent=G.infoNota;reveal('v-foda')}
+function reveal(id){const root=$(id);if(!root||id==='v-historia'||id==='v-mapa')return;
+  const els=root.querySelectorAll(':scope > .card, :scope > .two > .card, :scope > .grid > .card, :scope > div > .card, .fq');
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+  els.forEach((e,i)=>{if(e.classList.contains('in'))return;e.classList.add('rv');e.style.transitionDelay=(Math.min(i,4)*.06)+'s';io.observe(e)});
+  setTimeout(()=>els.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('in')}),60)}
+function topbar(){let b=$('topbar');if(!b){b=document.createElement('div');b.id='topbar';document.body.appendChild(b)}b.style.opacity=1;b.style.width='0';requestAnimationFrame(()=>{b.style.width='100%';setTimeout(()=>{b.style.opacity=0},550)})}
+function go(v){if(!VIEWS.some(x=>x[0]===v))v='inicio';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v&&!b.classList.contains('btn')));if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);window.scrollTo(0,0);if(v==='mapa'&&D&&GEO&&!mapReady){mapReady=true;requestAnimationFrame(drawMap)}if(v==='historia'&&D&&GEO)requestAnimationFrame(drawHist);topbar();if(v==='foda'&&D)drawFoda();else if(D)requestAnimationFrame(()=>reveal('v-'+v));if(v==='inicio'&&$('kpis'))countUp($('kpis'))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
 
@@ -523,7 +579,6 @@ function renderEstr(){const G=D.DG;
   $('tTerr').innerHTML='<thead><tr><th>Frente</th><th>Dónde</th><th>Cómo</th><th class="n">Padrón</th><th class="n">Corte</th><th class="n">Búsqueda</th></tr></thead><tbody>'+G.frentes.map(f=>`<tr><td><b>${esc(f[0])}</b></td><td>${esc(f[1])}</td><td>${esc(f[5])}</td><td class="n">${fmt(f[2])}</td><td class="n">${fmt(f[3])}</td><td class="n"><b>${fmt(f[4])}</b></td></tr>`).join('')+`<tr><td><b>Total</b></td><td></td><td>Tres leyes y un informe corto cada mes</td><td class="n">1,369,781</td><td class="n">95,200</td><td class="n"><b>125,000</b></td></tr></tbody>`;
   $('tEq').innerHTML='<thead><tr><th>Equipo</th><th>Territorio</th><th class="n">Padrón</th><th class="n">Corte</th><th class="n">Búsqueda</th></tr></thead><tbody>'+G.equipos.map(f=>`<tr><td><b>${esc(f[0])}</b></td><td>${esc(f[1])}</td><td class="n">${fmt(f[2])}</td><td class="n">${fmt(f[3])}</td><td class="n"><b>${fmt(f[4])}</b></td></tr>`).join('')+'</tbody>';
   const FT={F:['Fortalezas','#0f766e'],O:['Oportunidades','#0284c7'],D:['Debilidades','#c2410c'],A:['Amenazas','#be123c']};
-  $('foda').innerHTML=Object.entries(FT).map(([k,[t,c]])=>`<div style="border-top:6px solid ${c}"><h3 style="color:${c}">${t}</h3><ul>${G.foda[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
   $('tSeg').innerHTML='<thead><tr><th>Segmento</th><th class="n">Votantes</th><th>Qué le importa</th><th>Cómo le llegamos</th></tr></thead><tbody>'+G.segmentos.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td class="n">${fmt(x[1])}</td><td>${esc(x[2])}</td><td>${esc(x[3])}</td></tr>`).join('')+'</tbody>';
   $('vueltas').innerHTML=G.vueltas.map((v,i)=>`<div><span class="num">${i+1}</span><h3>${esc(v[0])}</h3><p class="muted">${esc(v[1])}</p><ul>${v[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Meta:</b> ${esc(v[3])}</p></div>`).join('');
   $('tPasos').innerHTML='<thead><tr><th>Cuándo</th><th>Qué</th></tr></thead><tbody>'+G.pasos6.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td></tr>`).join('')+'</tbody>';
@@ -593,8 +648,8 @@ function animHist(){const root=$('v-historia');
   els.forEach(e=>{e.classList.remove('in');io.observe(e)});
   // sección activa en la barra de capítulos
   const caps=[...root.querySelectorAll('h2.cap')];const io2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){$('hCaps').querySelectorAll('button').forEach(b=>{const on=b.dataset.c===x.target.id;b.classList.toggle('on',on);if(on)$('hCaps').scrollTo({left:b.offsetLeft-20,behavior:'smooth'})})}}),{rootMargin:'-20% 0px -70% 0px'});caps.forEach(c=>io2.observe(c))}
-function countUp(box){box.querySelectorAll('b').forEach(b=>{const t=b.textContent;const nums=t.match(/[\d.]+/g);if(!nums)return;const st=performance.now(),D=1200;
-  const fr=n=>{const k=Math.min(1,(n-st)/D),e=1-Math.pow(1-k,3);let i=0;b.textContent=t.replace(/[\d.]+/g,m=>{const v=parseFloat(m);const dec=(m.split('.')[1]||'').length;return (v*e).toFixed(dec)});if(k<1)requestAnimationFrame(fr)};requestAnimationFrame(fr)})}
+function countUp(box){box.querySelectorAll('b').forEach(b=>{if(b.dataset.cu)return;const t=b.textContent;const R=/\d[\d,]*(?:\.\d+)?/g;if(!R.test(t))return;b.dataset.cu=1;const st=performance.now(),D=1300;
+  const fr=n=>{const k=Math.min(1,(n-st)/D),e=1-Math.pow(1-k,3);b.textContent=k>=1?t:t.replace(R,m=>{const v=parseFloat(m.replace(/,/g,''));const dec=(m.split('.')[1]||'').length;const r=v*e;return m.includes(',')?Math.round(r).toLocaleString('en-US'):r.toFixed(dec)});if(k<1)requestAnimationFrame(fr)};requestAnimationFrame(fr)})}
 $('hCaps').onclick=e=>{const b=e.target.closest('[data-c]');if(b)document.getElementById(b.dataset.c).scrollIntoView({behavior:'smooth'})};
 $('hYear').onclick=e=>{const b=e.target.closest('[data-y]');if(!b)return;HY=b.dataset.y;[...$('hYear').children].forEach(c=>c.classList.toggle('on',c===b));drawHist()};
 // ---------- ASISTENTE ----------
