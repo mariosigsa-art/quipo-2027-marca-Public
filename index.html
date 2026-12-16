@@ -283,26 +283,45 @@ table>tr td{background:light-dark(#f8fbff,#10213f)}
 .tl div{position:relative;margin:0 0 14px}.tl div::before{content:"";position:absolute;left:-20px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #0284c7}
 .tl small{display:inline-block;font-weight:700;color:#0f766e;min-width:80px}.tl em{display:block;font-style:normal;color:var(--mut);font-size:13px}
 .ytabs{display:flex;gap:8px;margin:0 0 10px}
+.caps{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:8px 0;margin-bottom:8px;background:var(--bg);scrollbar-width:none}
+.caps button{flex:none;border:0;border-radius:999px;padding:10px 14px;background:var(--soft);color:var(--ink);font:600 14px Inter;cursor:pointer}
+.cap{display:flex;align-items:center;gap:12px;font-size:24px;margin:26px 0 12px;scroll-margin-top:70px}.cap span{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:linear-gradient(135deg,#0f766e,#0284c7);color:#fff;font:800 20px Outfit}
+.v-ok{background:light-dark(#dcfce7,#14532d)!important}
 details.cg{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--card)}details.cg summary{cursor:pointer;font-weight:700}
 .up{color:#16a34a;font-weight:700}.dn{color:#e11d48;font-weight:700}
 </style>
 <section class="view" id="v-historia">
-  <div class="card" style="background:linear-gradient(135deg,var(--nav),var(--blue));color:#fff;border:0"><h2 style="color:#fff">Vamos 2019 → 2027 en el departamento de Guatemala</h2><p id="hLect" style="margin:0;opacity:.9"></p></div>
+  <div class="card" style="background:linear-gradient(135deg,var(--nav),var(--blue));color:#fff;border:0"><h2 style="color:#fff">Historia de Vamos 2019 → 2027</h2><p id="hLect" style="margin:0;opacity:.9"></p></div>
   <div class="hk" id="hKpi"></div>
-  <div class="card"><h2>Mapa: voto municipal de Vamos</h2>
+  <nav class="caps" id="hCaps"><button data-c="c1">1. Cómo empezó</button><button data-c="c2">2. La transición</button><button data-c="c3">3. Elección 2023</button><button data-c="c4">4. La fuga</button><button data-c="c5">5. Cómo están hoy</button><button data-c="c6">6. Lo que viene</button></nav>
+
+  <h2 class="cap" id="c1"><span>1</span>Cómo empezó · 2019</h2>
+  <div class="card"><h3>Primera elección: Vamos gana la presidencia</h3><table class="stack" id="tPres"></table></div>
+  <div class="card"><h3>Los 17 diputados electos en 2019 y dónde están hoy</h3><div class="scroll"><table class="stack" id="tD19"></table></div><p class="muted">Sin dato público: no se encontró su partido actual al 15 de diciembre de 2026.</p></div>
+  <div class="card"><h3>Los 21 cargos municipales de 2019 en el departamento</h3><p class="muted">Vamos ganó solo la alcaldía de San José del Golfo.</p><div id="hC19"></div></div>
+
+  <h2 class="cap" id="c2"><span>2</span>La transición · Vamos en el gobierno 2020-2023</h2>
+  <div class="card"><div id="hGob"></div><h3 style="margin-top:14px">Línea de tiempo completa</h3><div class="tl" id="hLinea"></div></div>
+
+  <h2 class="cap" id="c3"><span>3</span>Elección 2023 · pierde la presidencia, gana la mayor estructura</h2>
+  <div class="card"><h3>Candidatos de Vamos en el departamento de Guatemala</h3><table class="stack" id="tDip"></table></div>
+  <div class="card"><h3>Lista completa de candidatos a diputado de Vamos en 2023</h3><div class="two"><div><b>Distrito de Guatemala (19 casillas)</b><ol id="hLDG"></ol></div><div><b>Distrito Central</b><ol id="hLDC"></ol></div></div><p class="muted" id="hLNota"></p></div>
+  <div class="card"><h3>Voto municipal de Vamos por municipio</h3>
     <div class="chips ytabs" id="hYear"><button class="chip on" data-y="23">Elección 2023</button><button class="chip" data-y="19">Elección 2019</button></div>
     <div class="two"><div class="mapwrap" style="height:min(60vh,520px)"><div id="hmap" style="width:100%;height:100%"></div><div class="legend" id="hLeg" style="bottom:34px"></div></div>
-    <div><h3>Ranking por % de votos de Vamos</h3><div class="scroll"><table id="tHist"></table></div><p class="muted">★ alcaldía ganada por Vamos. % de votos válidos para corporación municipal (TSE).</p></div></div></div>
-  <div class="two">
-    <div class="card"><h2>Línea de tiempo</h2><div class="tl" id="hLinea"></div></div>
-    <div>
-      <div class="card"><h2>De 39 diputados quedan 4</h2><div id="hFuga"></div><p class="muted" id="hQuedan"></p></div>
-      <div class="card"><h2>Vamos en diputados del departamento</h2><table class="stack" id="tDip"></table></div>
-    </div>
-  </div>
-  <div class="card"><h2>Alcaldías de Vamos: qué pasó</h2><table class="stack" id="tAlc"></table></div>
-  <div class="card"><h2>Los 54 cargos municipales de Vamos (2023)</h2><p class="muted">Base territorial para entrar a cada municipio. Toca un municipio para ver los nombres.</p><div id="hCargos"></div></div>
-  <div class="card"><h2>Cómo venía Vamos y cómo está hoy</h2><div class="scroll"><table id="tComp"></table></div><p class="muted" id="hFuentes"></p></div>
+    <div><div class="scroll"><table id="tHist"></table></div><p class="muted">★ alcaldía ganada por Vamos. % de votos válidos para corporación municipal (TSE).</p></div></div></div>
+  <div class="card"><h3>Los 54 cargos municipales de Vamos (2023)</h3><p class="muted">Base territorial para entrar a cada municipio. Toca un municipio para ver los nombres.</p><div id="hCargos"></div></div>
+
+  <h2 class="cap" id="c4"><span>4</span>La fuga de cuadros · 2024-2026</h2>
+  <div class="two"><div class="card"><h3>De 39 diputados quedan 4</h3><div id="hFuga"></div><p class="muted" id="hQuedan"></p></div>
+  <div class="card"><h3>Alcaldías de Vamos: qué pasó</h3><table class="stack" id="tAlc"></table></div></div>
+
+  <h2 class="cap" id="c5"><span>5</span>Cómo están hoy todos los diputados de Vamos</h2>
+  <div class="card"><h3>Los 39 diputados electos en 2023 y dónde están hoy</h3><div class="chips" id="hFil" style="margin-bottom:10px"></div><div class="scroll"><table class="stack" id="tD23"></table></div><p class="muted">*Bloque Todos: se sientan con Todos aunque en el registro oficial siguen inscritos en Vamos (La Hora, 6 de octubre de 2026).</p></div>
+  <div class="card"><h3>Cómo venía Vamos y cómo está hoy</h3><div class="scroll"><table id="tComp"></table></div></div>
+
+  <h2 class="cap" id="c6"><span>6</span>Lo que viene · 2027</h2>
+  <div class="card"><div id="hViene"></div><p class="muted" id="hFuentes"></p></div>
 </section>
 
 <!-- ASISTENTE -->
@@ -520,6 +539,16 @@ function drawHist(){
     $('tHist').innerHTML='<thead><tr><th>#</th><th>Municipio</th><th class="n">Votos</th><th class="n">%</th><th class="n">Lugar</th><th class="n">Cambio</th><th class="n">Cargos</th></tr></thead><tbody>'+rows.map((r,i)=>{const d=(r.p23-r.p19).toFixed(1);return `<tr><td><b>${i+1}</b></td><td><b>${r.pa==='Vamos'?'★ ':''}${esc(r.n)}</b><br><span class="muted">${esc(r.a)} (${esc(r.pa)})</span></td><td class="n">${fmt(r.v)}</td><td class="n"><b>${r.p}%</b></td><td class="n">${r.l}.º</td><td class="n ${d>=0?'up':'dn'}">${d>=0?'+':''}${d}</td><td class="n">${r.c19} → ${r.c23}</td></tr>`}).join('')+'</tbody>';
     $('hLinea').innerHTML=H.linea.map(l=>`<div><small>${esc(l[0])}</small> ${esc(l[1])}<em>${esc(l[2])}</em></div>`).join('');
     const mx=d3.max(H.fuga,f=>f[1]);$('hFuga').innerHTML=H.fuga.map(f=>`<div class="bar"><span>${esc(f[0])}</span><i class="${f[0]==='Sigue en Vamos'?'':'r'}" style="width:${f[1]/mx*100}%"></i><span class="muted">${f[1]}</span></div>`).join('');$('hQuedan').textContent=H.quedan;
+    $('tPres').innerHTML='<thead><tr><th>Elección</th><th>Binomio</th><th>Resultado</th></tr></thead><tbody>'+H.pres.map(d=>`<tr><td><b>${esc(d[0])}</b></td><td>${esc(d[1])}</td><td>${esc(d[2])}</td></tr>`).join('')+'</tbody>';
+    $('tD19').innerHTML='<thead><tr><th>Distrito</th><th>Diputado</th><th>¿Reelecto en 2023?</th><th>Dónde está hoy</th></tr></thead><tbody>'+H.dip19.map(d=>`<tr><td>${esc(d[0])}</td><td><b>${esc(d[1])}</b></td><td>${esc(d[2])}</td><td class="${/Sigue/.test(d[3])?'v-ok':''}"><b>${esc(d[3])}</b></td></tr>`).join('')+'</tbody>';
+    $('hC19').innerHTML=H.cargos19.map(c=>`<details class="cg"><summary>${esc(c[0])} · ${c[1].length} cargo${c[1].length>1?'s':''}</summary><ul>${c[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
+    $('hGob').innerHTML=H.gobierno.map(g=>`<p><b>${esc(g[0])}:</b> ${esc(g[1])}</p>`).join('');
+    $('hLDG').innerHTML=H.cand23.DG.map(n=>`<li>${/electa?\)/.test(n)?'<b>'+esc(n)+'</b>':esc(n)}</li>`).join('');$('hLDC').innerHTML=H.cand23.DC.map(n=>`<li>${esc(n)}</li>`).join('');$('hLNota').textContent=H.cand23.nota;
+    const fil=['Todos','Sigue en Vamos','Distrito de Guatemala','Cabal','UNE','Comunidad Elefante','Valor'];
+    const d23=f=>{$('hFil').innerHTML=fil.map(x=>`<button class="chip${x===f?' on':''}" data-f="${x}">${x}</button>`).join('');const l=H.dip23.filter(d=>f==='Todos'||d[0]===f||d[2].startsWith(f));
+      $('tD23').innerHTML='<thead><tr><th>Distrito</th><th>Diputado electo en 2023</th><th>Dónde está hoy</th></tr></thead><tbody>'+l.map(d=>`<tr><td>${esc(d[0])}</td><td><b>${esc(d[1])}</b></td><td class="${/Sigue/.test(d[2])?'v-ok':''}"><b>${esc(d[2])}</b></td></tr>`).join('')+'</tbody>'};
+    d23('Todos');$('hFil').onclick=e=>{const b=e.target.closest('[data-f]');if(b)d23(b.dataset.f)};
+    $('hViene').innerHTML=H.viene.map(g=>`<p><b>${esc(g[0])}:</b> ${esc(g[1])}</p>`).join('');
     $('tDip').innerHTML='<thead><tr><th>Elección</th><th>Candidatos de Vamos</th><th>Resultado</th></tr></thead><tbody>'+H.dip.map(d=>`<tr><td><b>${esc(d[0])}</b></td><td>${esc(d[1])}</td><td>${esc(d[2])}</td></tr>`).join('')+'</tbody>';
     $('tAlc').innerHTML='<thead><tr><th>Municipio</th><th>Electo con Vamos</th><th>Situación al 15 de diciembre de 2026</th></tr></thead><tbody>'+H.alcaldias.map(d=>`<tr><td><b>${esc(d[0])}</b></td><td>${esc(d[1])}</td><td>${esc(d[2])}</td></tr>`).join('')+'</tbody>';
     $('hCargos').innerHTML=H.cargos23.map(c=>`<details class="cg"><summary>${esc(c[0])} · ${c[1].length} cargo${c[1].length>1?'s':''}</summary><ul>${c[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
@@ -535,6 +564,7 @@ function drawHist(){
     HM.fitBounds(g.getBounds(),{padding:[10,10]});setTimeout(()=>HM.invalidateSize(),60)};
   if(HI)go2();else fetch('historia.json').then(r=>r.json()).then(h=>{HI=h;go2()}).catch(()=>{$('hLect').textContent='No se pudo cargar la historia.'});
 }
+$('hCaps').onclick=e=>{const b=e.target.closest('[data-c]');if(b)document.getElementById(b.dataset.c).scrollIntoView({behavior:'smooth'})};
 $('hYear').onclick=e=>{const b=e.target.closest('[data-y]');if(!b)return;HY=b.dataset.y;[...$('hYear').children].forEach(c=>c.classList.toggle('on',c===b));drawHist()};
 // ---------- ASISTENTE ----------
 const SUG=['¿Qué hago hoy?','¿Cómo está Villa Canales?','¿Qué hace la competencia?','¿Dónde hay más gente que no votó?','¿Qué no puedo hacer antes del 29 de marzo?'];
