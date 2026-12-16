@@ -9,3 +9,5 @@ App web instalable (en teléfono y computadora) del equipo de campaña.
 - **Datos:** `datos.json` (municipios, sectores, metas), `geo.json` (límites de OpenStreetMap), `sectores.json` (ubicación aproximada de colonias).
 
 Realizado por MSc. Mario Pacheco
+
+© 2026 MSc. Mario Pacheco. Todos los derechos reservados. Propietario de la app: MSc. Mario Pacheco.
