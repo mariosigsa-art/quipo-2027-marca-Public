@@ -26,6 +26,14 @@ a{color:var(--sky)}button,select,input,textarea{font:inherit;font-size:16px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div id="login" class="login"><form id="lgForm" class="lgbox" autocomplete="on">
+  <img src="logo.png" alt="Vamos" class="lglogo"><h1>Equipo Distrito de Guatemala</h1><p>Elecciones 2027 · acceso solo para el equipo</p>
+  <label>Usuario</label><input id="lgU" autocomplete="username" required placeholder="usuario" autocapitalize="none">
+  <label>Contraseña</label><div class="lgpw"><input id="lgP" type="password" autocomplete="current-password" required><button type="button" id="lgEye" aria-label="Mostrar contraseña">👁</button></div>
+  <button class="btn" type="submit" id="lgBtn">Entrar</button><p class="lgerr" id="lgErr"></p>
+  <small>¿No tienes usuario? Pídeselo al administrador del equipo.</small><small class="lgcp">© 2026 MSc. Mario Pacheco. Todos los derechos reservados.</small>
+</form></div>
+
 
 <style>
 .app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
@@ -319,6 +327,19 @@ table>tr td{background:light-dark(#f8fbff,#10213f)}
 .cap{display:flex;align-items:center;gap:12px;font-size:24px;margin:26px 0 12px;scroll-margin-top:70px}.cap span{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:linear-gradient(135deg,#0f766e,#0284c7);color:#fff;font:800 20px Outfit}
 .v-ok{background:light-dark(#dcfce7,#14532d)!important}
 
+
+/* ===== Ingreso ===== */
+.login{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#1e6fd9,transparent 50%),radial-gradient(circle at 90% 90%,#0f766e,transparent 50%),#062a5c;transition:opacity .5s}
+.login.out{opacity:0;pointer-events:none}body.locked{overflow:hidden}
+.lgbox{width:min(100%,380px);background:var(--card);border-radius:22px;padding:28px 24px;box-shadow:0 30px 70px #0007;display:flex;flex-direction:column;gap:6px;animation:vin .6s cubic-bezier(.2,.8,.2,1)}
+.lglogo{width:74px;height:74px;object-fit:contain;align-self:center;border-radius:18px;background:#fff;padding:6px;box-shadow:0 8px 20px #0003;animation:float2 3s ease-in-out infinite alternate}
+.lgbox h1{font:800 21px Outfit;text-align:center;margin:10px 0 0;color:var(--ink)}.lgbox>p{text-align:center;color:var(--mut);margin:0 0 10px;font-size:14px}
+.lgbox label{font-size:13px;color:var(--mut);margin-top:6px}.lgbox input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:16px;box-sizing:border-box}
+.lgpw{position:relative}.lgpw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:18px;cursor:pointer}
+.lgbox .btn{margin-top:14px;padding:13px;font-size:16px}.lgerr{color:#dc2626;min-height:18px;margin:6px 0 0;font-size:13.5px;text-align:center}
+.lgbox small{text-align:center;color:var(--mut);font-size:12px}.lgcp{font-size:10.5px!important;margin-top:6px}
+.lgbox.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.userbar{font-size:12px;color:#c9d6f0;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}.userbar button{all:unset;cursor:pointer;color:#fff;background:#ffffff22;border-radius:8px;padding:5px 9px;font-size:12px}
 /* ===== FODA ===== */
 .fhero{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,#062a5c,#0b5fae 55%,#0f766e);color:#fff;border:0;overflow:hidden;position:relative}
 .fhero small{letter-spacing:.18em;opacity:.8;font-weight:700;font-size:11px}.fhero h2{color:#fff;font-size:clamp(22px,4vw,30px);margin:6px 0}.fhero p{margin:0;opacity:.8}
@@ -434,6 +455,9 @@ details.cg{border:1px solid var(--line);border-radius:12px;padding:10px 14px;mar
 </div>
 <nav class="nav-m" id="navm"></nav>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -475,8 +499,9 @@ const fase=()=>{const t=today();return t<'2027-01-22'?'Fase de organización: an
 let db=null,AG=[],AV={},NOTAS={},GR={};
 const local=()=>{AG=ls('ag')||[];AV=ls('av')||{};NOTAS=ls('notas')||{};GR=ls('gr')||{}};
 local();
+const FB=window.firebase?firebase.initializeApp({apiKey:"AIzaSyDo1hX7O4JcqW7GeABMKMQP5cQ7pH87UVo",authDomain:"equipo-2027-distrito-gua-4f335.firebaseapp.com",projectId:"equipo-2027-distrito-gua-4f335",storageBucket:"equipo-2027-distrito-gua-4f335.firebasestorage.app",messagingSenderId:"564351414957",appId:"1:564351414957:web:49cba14f831c5598708c24"}):null;
 async function initDb(){
-  try{db=await claude.use('db')}catch(e){db=null}
+  if(FB){db=firebase.firestore()}else{try{db=await claude.use('db')}catch(e){db=null}}
   if(!db){$('dbState').textContent='Modo sin conexión al equipo: lo que guardes queda solo en este teléfono.';renderAgenda();return}
   $('dbState').textContent='Agenda compartida: todo el equipo ve lo mismo.';
   const t=setTimeout(()=>{$('dbState').textContent='La agenda compartida tarda en cargar; revisa tu conexión.'},10000);
@@ -720,7 +745,16 @@ Promise.all([fetch('datos.json').then(r=>r.json()),fetch('geo.json').then(r=>r.j
   D=d;GEO=g;PTS=p;NEWS=n;D.mun.forEach(m=>byN[m.n]=m);
   renderHoy();renderRank();renderEstr();renderNews();renderAgenda();go(location.hash.slice(1)||'inicio');
 }).catch(()=>{$('heroT').textContent='No se pudieron cargar los datos. Recarga la página.'});
-initDb();
+document.body.classList.add('locked');
+const DOM='@equipo2027.gt';
+$('lgEye').onclick=()=>{const p=$('lgP');p.type=p.type==='password'?'text':'password'};
+$('lgForm').onsubmit=async e=>{e.preventDefault();let u=$('lgU').value.trim().toLowerCase();if(!u.includes('@'))u+=DOM;$('lgBtn').textContent='Entrando…';$('lgErr').textContent='';
+  try{await firebase.auth().signInWithEmailAndPassword(u,$('lgP').value)}catch(err){$('lgBtn').textContent='Entrar';$('lgErr').textContent=/network/.test(err.code||'')?'Sin internet: revisa tu conexión.':'Usuario o contraseña incorrectos.';const f=$('lgForm');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}};
+let dbOn=false;
+if(FB){firebase.auth().onAuthStateChanged(us=>{if(us){$('login').classList.add('out');document.body.classList.remove('locked');$('lgBtn').textContent='Entrar';$('lgP').value='';
+    let ub=$('userbar');if(!ub){$('side').insertAdjacentHTML('beforeend','<div class="userbar" id="userbar"></div>');ub=$('userbar')}ub.innerHTML='<span>👤 '+esc(us.email.replace(DOM,''))+'</span><button id="salir">Salir</button>';$('salir').onclick=()=>firebase.auth().signOut();
+    if(!dbOn){dbOn=true;initDb()}}else{$('login').classList.remove('out');document.body.classList.add('locked');if(dbOn)location.reload()}})}
+else{$('login').classList.add('out');document.body.classList.remove('locked');initDb()}
 claude.use('desktop').then(async d=>{if(!d||!d.install)return;const st=await d.install.state();const b=$('inst');if(st==='available'){b.hidden=false;b.onclick=()=>d.install.request().catch(()=>{})}else if(st==='installed'&&d.install.open){b.hidden=false;b.lastChild.textContent='Abrir app de escritorio';b.onclick=()=>d.install.open()}}).catch(()=>{});
 claude.use('sample').then(s=>{sample=s}).catch(()=>{});
 claude.use('tts').then(t=>{tts=t}).catch(()=>{});
