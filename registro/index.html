@@ -86,7 +86,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid 
 .cob{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}.cob div{padding:10px 12px;border-radius:12px;font-weight:600;font-size:13.5px;display:flex;justify-content:space-between;gap:6px;animation:pop .4s both}.cob .si{background:#dcfce7;color:#14532d}.cob .no{background:light-dark(#fee2e2,#4c1d1d);color:light-dark(#991b1b,#fecaca)}
 .grp{margin-bottom:14px}.grp h4{font:700 15px Outfit;margin:0 0 6px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#09539f,#2f8fe0);color:#fff;display:flex;justify-content:space-between}
 td.num,th.num{text-align:center}tfoot td{font-weight:800;background:light-dark(#e6eefb,#132a52)}
-.mapw{position:relative}.map{height:min(68vh,600px);border-radius:14px;overflow:hidden;background:#0b1e3d}.map.sm{height:300px;margin:6px 0 4px}
+.mapw{position:relative}.map{height:min(70vh,620px);border-radius:14px;overflow:hidden;background:#0b1e3d}.map.sm{height:300px;margin:6px 0 4px}
 .mleg{position:absolute;left:10px;bottom:10px;z-index:500;background:#ffffffee;color:#0c1f3f;border-radius:10px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px #0003}.mleg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
 .mlbl{color:#fff;font:700 11px Inter;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap;background:none;border:0;box-shadow:none}.mlbl::before{display:none}
 .pulse{animation:pls 2s infinite}@keyframes pls{50%{opacity:.45}}
@@ -170,10 +170,12 @@ tr.r-er td{background:light-dark(#fff1f2,#3b1520)!important}tr.r-du td{backgroun
     <div class="card"><h3 id="lTit">Listado consolidado</h3><div id="rList"></div></div>
   </section>
   <section class="view" id="v-mapa">
-    <div class="top"><div><h1>Mapa del territorio</h1><p>Distrito de Guatemala · candidatos, oportunidades y problemas</p></div><button class="btn blue" data-an="">📊 Análisis del distrito</button></div>
-    <div class="card" style="padding:12px"><div class="chips2" id="capas" style="margin:0 0 10px"><button class="on" data-l="cand">🗳 Candidatos por municipio</button><button class="on" data-l="opo">🟢 Oportunidades</button><button class="on" data-l="pro">🔴 Problemas</button></div>
+    <div class="top"><div><h1>Mapa de Guatemala</h1><p id="mSub">Candidatos registrados por departamento</p></div><div class="seg" id="mModo"><button class="on" data-m="pais">🇬🇹 Guatemala</button><button data-m="dist">📍 Distrito de Guatemala</button></div></div>
+    <div class="kpis" id="mK"></div>
+    <div class="card" style="padding:12px"><div class="chips2" id="capas" style="margin:0 0 10px" hidden><button class="on" data-l="cand">🗳 Candidatos por municipio</button><button class="on" data-l="opo">🟢 Oportunidades</button><button class="on" data-l="pro">🔴 Problemas</button></div>
       <div class="mapw"><div id="mapa" class="map"></div><div class="mleg" id="mleg"></div></div>
-      <p class="hint">Verde: sectores con más votos por buscar (tamaño = meta de votos). Rojo: sectores con falta de agua o drenaje y municipios con problemas de seguridad. Toca un punto o un municipio para ver el detalle.</p></div>
+      <p class="hint" id="mHint">Toca un departamento para ver su resumen.</p></div>
+    <div class="card" id="mInfo" hidden></div>
   </section>
   <section class="view" id="v-nuevo">
     <div class="top"><div><h1 id="fTit">Registro de candidato</h1><p>Los campos con <span class="req">*</span> son obligatorios.</p></div></div>
@@ -302,7 +304,7 @@ function render(){const v=document.querySelector('.view.on')?.id;if(!v)return;
     $('cat').innerHTML=vista==='g'?'<div class="grid">'+l.map((c,i)=>`<div class="cc" data-id="${c.id}" style="animation-delay:${Math.min(i,12)*.04}s"><div class="ph">${c.foto?`<img src="${c.foto}" alt="" loading="lazy">`:`<span class="ini">${esc(ini(c))}</span>`}<span class="est">${estB(c)}</span>${c.casilla?`<span class="cas">#${esc(c.casilla)}</span>`:''}</div><div class="bd"><b>${esc(nom(c))}</b><small>${esc(c.cargo||'')}</small><small>${esc(c.distrito||'')}${c.municipio?' · '+esc(c.municipio):''}</small></div><div class="ft"><span>Papelería ${avance(c)}%</span><span class="prog"><i style="width:${avance(c)}%"></i></span></div></div>`).join('')+'</div>'
      :'<div class="scroll"><table><thead><tr><th>#</th><th>Nombre</th><th>Cargo</th><th>Distrito</th><th>Municipio</th><th>Sexo</th><th>Estado</th><th>Papelería</th></tr></thead><tbody>'+l.map(c=>`<tr data-id="${c.id}"><td>${esc(c.casilla||'')}</td><td><b>${esc(nom(c))}</b></td><td>${esc(c.cargo||'')}</td><td>${esc(c.distrito||'')}</td><td>${esc(c.municipio||'')}</td><td>${esc(c.sexo||'')}</td><td>${estB(c)}</td><td>${avance(c)}%</td></tr>`).join('')+'</tbody></table></div>'}
   if(v==='v-resumen')rRender();
-  if(v==='v-mapa'&&!MAPS.mapa)cargaT().then(()=>mkMap('mapa',null,capasSel()));
+  if(v==='v-mapa'&&!MAPS.mapa)modo(MODO);
   if(v==='v-permisos'&&isAd()){$('pList').innerHTML=PERM.length?PERM.map(p=>`<div><span>${p.nivel==='todo'?'⭐':'✍'} <b>${esc(p.id.replace(DOM,''))}</b><br><small class="hint">${p.nivel==='todo'?'Hacer de todo':'Registrar y ver'} · desde ${fch(p.dado)}</small></span><button class="btn sec sm" data-quita="${esc(p.id)}">Quitar</button></div>`).join(''):'<p class="hint">Nadie más tiene permiso todavía.</p>'}}
 ['fQ','fCargo','fDist','fEst','fOrd','fArch'].forEach(i=>$(i).addEventListener('input',render));
 $('vista').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;vista=b.dataset.v;$('vista').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()};
@@ -403,11 +405,38 @@ async function mkMap(el,focus,capas){if(!window.L)return;await cargaG();if(MAPS[
     if(cap.opo)L.circleMarker(p,{radius:5+14*Math.sqrt((s.meta||0)/mxMeta),color:'#fff',weight:1.5,fillColor:'#16a34a',fillOpacity:.85}).bindPopup(info).addTo(mp);
     if(cap.pro&&prob)L.circleMarker(p,{radius:6+12*Math.sqrt((s.meta||0)/mxMeta)+4,color:'#e30613',weight:3,fill:false,className:'pulse'}).bindPopup(info).addTo(mp)});
     if(cap.pro&&m.seg){const f=GEO.features.find(f=>normM(nMun(f))===normM(m.n));if(f){const c=L.geoJSON(f).getBounds().getCenter();L.marker([c.lat-.012,c.lng],{icon:L.divIcon({className:'',html:'<div class="pulse" style="background:#e30613;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:12px;box-shadow:0 0 0 3px #fff8">⚠</div>',iconSize:[22,22]})}).bindPopup(`<b>${esc(m.n)}</b><br><b>Seguridad:</b> ${esc(m.seg)}${m.tema?`<br><b>Tema:</b> ${esc(m.tema)}`:''}`).addTo(mp)}}});
-  const b=L.geoJSON({type:'FeatureCollection',features:feats.length?feats:GEO.features}).getBounds();if(b.isValid())mp.fitBounds(b,{padding:[10,10]});
-  setTimeout(()=>mp.invalidateSize(),250)}
+  const b=L.geoJSON({type:'FeatureCollection',features:feats.length?feats:GEO.features}).getBounds();if(b.isValid())mp.fitBounds(b,{padding:[10,10],animate:false});
+  setTimeout(()=>{if(MAPS[el]===mp)mp.invalidateSize()},250)}
 function capasSel(){const o={};$('capas').querySelectorAll('button').forEach(b=>{if(b.classList.contains('on'))o[b.dataset.l]=1});return o}
 $('capas').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;b.classList.toggle('on');mkMap('mapa',null,capasSel())};
-$('mleg').innerHTML='<b>Candidatos registrados</b><br><i style="background:#94a3b8"></i>0 <i style="background:#2f8fe0"></i>1-2 <i style="background:#09539f"></i>3-4 <i style="background:#062e63"></i>5+';
+
+
+/* ===== Mapa país ===== */
+let DEPG=null,MODO='pais';
+const cntD=d=>C.filter(c=>!c.archivado&&DEP(c)===d);
+function colorD(n,mx){if(!n)return '#cbd5e1';const k=n/Math.max(1,mx);return k>.66?'#062e63':k>.33?'#09539f':'#5aa9ec'}
+async function mkPais(){if(!window.L)return;if(!DEPG){try{DEPG=await fetch('deptos.json').then(r=>r.json())}catch(e){DEPG={features:[]}}}
+  if(MAPS.mapa){MAPS.mapa.remove();delete MAPS.mapa}const box=$('mapa');if(box._leaflet_id){box._leaflet_id=null;box.innerHTML=''}
+  const mp=L.map('mapa',{attributionControl:false,scrollWheelZoom:false,zoomSnap:.25}).setView([15.6,-90.3],7);MAPS.mapa=mp;
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:12}).addTo(mp);
+  const mx=Math.max(0,...DEPG.features.map(f=>cntD(f.properties.n).length));
+  const lay=L.geoJSON(DEPG,{style:f=>({color:'#fff',weight:1.5,fillColor:colorD(cntD(f.properties.n).length,mx),fillOpacity:.88}),
+    onEachFeature:(f,l)=>{const d=f.properties.n,a=cntD(d);l.bindTooltip(`<b>${esc(d)}</b><br>${a.length} candidato${a.length===1?'':'s'}`,{sticky:true});
+      l.on('mouseover',()=>l.setStyle({weight:3,fillOpacity:1}));l.on('mouseout',()=>lay.resetStyle(l));l.on('click',()=>infoDep(d));
+      const c=l.getBounds().getCenter();L.marker(c,{icon:L.divIcon({className:'',html:`<div style="transform:translate(-50%,-50%);text-align:center;font:700 10px Inter;color:#0c1f3f;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap">${esc(d)}${a.length?`<br><span style="display:inline-block;background:#e30613;color:#fff;border-radius:99px;padding:1px 7px;margin-top:2px;text-shadow:none">${a.length}</span>`:''}</div>`,iconSize:null}),interactive:false}).addTo(mp)}}).addTo(mp);
+  if(lay.getBounds().isValid())mp.fitBounds(lay.getBounds(),{padding:[6,6],animate:false});setTimeout(()=>{if(MAPS.mapa===mp)mp.invalidateSize()},200);
+  $('mleg').innerHTML='<b>Candidatos registrados</b><br><i style="background:#cbd5e1"></i>0 <i style="background:#5aa9ec"></i>pocos <i style="background:#09539f"></i>medio <i style="background:#062e63"></i>más';
+  const A=C.filter(c=>!c.archivado),dc=new Set(A.map(DEP).filter(d=>DEPS.includes(d))).size;
+  $('mK').innerHTML=[['k1',A.length,'candidatos en el país'],['k2',dc+' de 22','departamentos con candidatos'],['k3',A.filter(c=>/Diputado/.test(c.cargo)).length,'diputados'],['k4',A.filter(c=>c.cargo==='Alcalde').length,'alcaldes'],['k5',A.length?Math.round(100*A.filter(c=>c.sexo==='Mujer').length/A.length)+'%':'0%','mujeres']].map(k=>`<div class="kpi ${k[0]}"><b>${k[1]}</b><span>${k[2]}</span></div>`).join('')}
+function infoDep(d){const a=cntD(d),g=f=>a.filter(f).length;const mun=[...new Set(a.map(c=>c.municipio).filter(Boolean))];
+  $('mInfo').hidden=false;$('mInfo').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">📍 ${esc(d)}</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec sm" id="iGen">📊 Ver en General</button>${d==='Guatemala'?'<button class="btn blue sm" id="iDis">Ver detalle del distrito</button>':''}</div></div>
+   <div class="dl" style="margin-top:12px"><div><dt>Candidatos</dt><dd>${a.length}</dd></div><div><dt>Diputados</dt><dd>${g(c=>/Diputado/.test(c.cargo))}</dd></div><div><dt>Alcaldes</dt><dd>${g(c=>c.cargo==='Alcalde')}</dd></div><div><dt>Síndicos y concejales</dt><dd>${g(c=>/Síndico|Concejal/.test(c.cargo))}</dd></div><div><dt>Mujeres</dt><dd>${g(c=>c.sexo==='Mujer')}</dd></div><div><dt>Aprobados o inscritos</dt><dd>${g(c=>['apr','ins'].includes(c.estado))}</dd></div><div><dt>Municipios con candidatos</dt><dd>${mun.length}</dd></div></div>
+   ${a.length?`<div class="plist" style="margin-top:12px">${a.slice(0,8).map(c=>`<div data-id="${c.id}" style="cursor:pointer"><span><b>${esc(nom(c))}</b><br><small class="hint">${esc(c.cargo)}${c.municipio?' · '+esc(c.municipio):''}</small></span>${estB(c)}</div>`).join('')}</div>${a.length>8?`<p class="hint">y ${a.length-8} más: ábrelos en General.</p>`:''}`:'<p class="hint">Todavía no hay candidatos registrados en este departamento.</p>'}`;
+  $('iGen').onclick=()=>{go('resumen');$('rDep').value=d;$('rMun').value='';rRender()};if($('iDis'))$('iDis').onclick=()=>modo('dist');$('mInfo').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function modo(m){MODO=m;$('mModo').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('capas').hidden=m!=='dist';$('mInfo').hidden=true;
+  $('mSub').textContent=m==='pais'?'Candidatos registrados por departamento':'Candidatos, oportunidades y problemas por municipio';$('mHint').textContent=m==='pais'?'Toca un departamento para ver su resumen.':'Verde: sectores con más votos por buscar. Rojo: falta de agua o drenaje y problemas de seguridad. Toca un municipio para ver su análisis.';
+  if(m==='pais')mkPais();else{$('mK').innerHTML='';$('mleg').innerHTML='<b>Candidatos registrados</b><br><i style="background:#94a3b8"></i>0 <i style="background:#2f8fe0"></i>1-2 <i style="background:#09539f"></i>3-4 <i style="background:#062e63"></i>5+';cargaT().then(()=>mkMap('mapa',null,capasSel()))}}
+$('mModo').onclick=e=>{const b=e.target.closest('[data-m]');if(b)modo(b.dataset.m)};
 
 /* ===== Análisis del territorio (ventana emergente) ===== */
 let TD=null,TH=null;
@@ -518,7 +547,7 @@ $('lgEye').onclick=()=>{const p=$('lgP');p.type=p.type==='password'?'text':'pass
 $('lgForm').onsubmit=async e=>{e.preventDefault();let u=$('lgU').value.trim().toLowerCase();if(!u.includes('@'))u+=DOM;$('lgBtn').textContent='Entrando…';$('lgErr').textContent='';
   try{await firebase.auth().signInWithEmailAndPassword(u,$('lgP').value)}catch(err){$('lgBtn').textContent='Entrar';$('lgErr').textContent=/network/.test(err.code||'')?'Sin internet: revisa tu conexión.':'Usuario o contraseña incorrectos.';const f=$('lgForm');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}};
 function escuchar(){unsubs.forEach(u=>u());unsubs=[];
-  unsubs.push(db.collection('candidatos').onSnapshot(s=>{C=s.docs.map(d=>({id:d.id,...d.data()}));if(MAPS.mapa&&$('v-mapa').classList.contains('on'))mkMap('mapa',null,capasSel());render()},e=>toast('Sin acceso a los candidatos. Avisa al administrador.','bad')));
+  unsubs.push(db.collection('candidatos').onSnapshot(s=>{C=s.docs.map(d=>({id:d.id,...d.data()}));if(MAPS.mapa&&$('v-mapa').classList.contains('on'))modo(MODO);render()},e=>toast('Sin acceso a los candidatos. Avisa al administrador.','bad')));
   if(isEd())unsubs.push(db.collection('candidatos_priv').onSnapshot(s=>{PRIV={};s.docs.forEach(d=>PRIV[d.id]=d.data())},()=>{}));
   if(isAd()){unsubs.push(db.collection('permisos').onSnapshot(s=>{PERM=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
     unsubs.push(db.collection('bitacora').orderBy('t','desc').limit(200).onSnapshot(s=>{$('bit').innerHTML=s.docs.map(d=>{const b=d.data();return `<tr><td>${new Date(b.t).toLocaleString('es-GT',{dateStyle:'short',timeStyle:'short'})}</td><td>${esc((b.u||'').replace(DOM,''))}</td><td>${esc(b.acc)}</td><td>${esc(b.cand||'')}</td></tr>`}).join('')||'<tr><td colspan="4">Sin cambios todavía.</td></tr>'}))}}
