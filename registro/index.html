@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Registro de Candidatos · Vamos 2027</title>
+<meta name="theme-color" content="#062e63">
+<meta name="author" content="MSc. Mario Pacheco">
+<meta name="copyright" content="© 2026 MSc. Mario Pacheco. Todos los derechos reservados.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3fa,#08142b);--card:light-dark(#fff,#0f2142);--ink:light-dark(#0c1f3f,#e8eefb);--mut:light-dark(#5a6b88,#9fb0cf);--line:light-dark(#dde6f2,#1d3360);--nav:#062e63;--blue:#09539f;--sky:#2f8fe0;--red:#e30613;--ok:#14a06a;--soft:light-dark(#e6eefb,#132a52);--sh:0 10px 30px #062e6314}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0}body{font:15px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0 0 8px;line-height:1.2}h2{font-size:22px}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{background:linear-gradient(180deg,#062e63,#041f45);color:#fff;padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}.brand img{width:46px;height:46px;border-radius:12px;background:#fff;padding:4px;object-fit:contain}.brand b{font:800 16px Outfit;display:block}.brand small{opacity:.7;font-size:11.5px}
+.nv{all:unset;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;cursor:pointer;color:#c9d6f0;font-weight:600;transition:background .25s,transform .2s,color .2s}.nv:hover{background:#ffffff14;transform:translateX(3px);color:#fff}.nv.on{background:#fff;color:var(--nav)}.nv svg{width:20px;height:20px;flex:none}.nv[hidden]{display:none}
+.side .sp{flex:1}.who{font-size:12px;color:#c9d6f0;padding:10px;border-top:1px solid #ffffff22;display:flex;flex-direction:column;gap:6px}.who b{color:#fff}.who button{all:unset;cursor:pointer;background:#ffffff22;border-radius:8px;padding:6px 10px;text-align:center;color:#fff}.side .cp{font-size:10.5px;opacity:.6;padding:6px 10px;line-height:1.4}
+.rol{display:inline-block;font:700 10.5px Inter;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:2px 7px;background:#f59e0b;color:#fff}.rol.v{background:#64748b}.rol.e{background:#0ea5e9}.rol.r{background:#14a06a}
+main{padding:22px clamp(14px,3vw,32px) 90px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}.top h1{font-size:clamp(22px,3vw,28px);margin:0}.top p{margin:2px 0 0;color:var(--mut)}
+.mlogo{display:none;position:fixed;top:12px;right:14px;width:42px;height:42px;border-radius:12px;background:#fff;padding:4px;box-shadow:var(--sh);z-index:30;object-fit:contain}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh);margin-bottom:16px}
+.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--red);color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,box-shadow .2s,filter .2s}.btn:hover{filter:brightness(1.07);box-shadow:0 8px 18px #e3061340}.btn:active{transform:scale(.96)}
+.btn.sec{background:var(--soft);color:var(--ink)}.btn.sec:hover{box-shadow:none}.btn.blue{background:var(--blue)}.btn.dark{background:#334155}.btn.ghost{background:none;color:var(--mut);padding:8px 10px}.btn.sm{padding:7px 11px;font-size:13.5px;border-radius:10px}.btn[disabled]{opacity:.5;pointer-events:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:16px}
+.kpi{border-radius:16px;padding:16px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--sh)}.kpi b{display:block;font:800 30px Outfit}.kpi span{font-size:13px;opacity:.92}
+.kpi::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff40 50%,transparent 70%);transform:translateX(-100%);animation:shine 1.5s .4s ease 1}@keyframes shine{to{transform:translateX(100%)}}
+.k1{background:linear-gradient(135deg,#062e63,#09539f)}.k2{background:linear-gradient(135deg,#0b6bc7,#2f8fe0)}.k3{background:linear-gradient(135deg,#062e63,#3949ab)}.k4{background:linear-gradient(135deg,#0f8a5f,#14a06a)}.k5{background:linear-gradient(135deg,#be123c,#e30613)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.bars div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 40px;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}.bars i{display:block;height:12px;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--sky));transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}.bars span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bars em{font-style:normal;font-weight:700;text-align:right}@keyframes grow{from{transform:scaleX(0)}}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);outline:none;transition:border-color .2s,box-shadow .2s}input:focus,select:focus,textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px #3fa9f533}
+textarea{min-height:80px;resize:vertical}label{font-size:13px;color:var(--mut);font-weight:600;display:block;margin:0 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:var(--sh);transition:transform .25s,box-shadow .25s;animation:pop .45s cubic-bezier(.2,.8,.2,1) both;display:flex;flex-direction:column}
+.cc:hover{transform:translateY(-4px);box-shadow:0 18px 36px #062e6326}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.cc .ph{aspect-ratio:4/3;background:linear-gradient(135deg,#dbeafe,#e0f2fe);display:grid;place-items:center;position:relative}.cc .ph img{width:100%;height:100%;object-fit:cover}.cc .ini{font:800 44px Outfit;color:#09539f;opacity:.75}
+.cc .est{position:absolute;top:10px;left:10px}.cc .cas{position:absolute;top:10px;right:10px;background:#062e63;color:#fff;border-radius:10px;padding:3px 9px;font:700 13px Outfit}
+.cc .bd{padding:12px 14px;flex:1}.cc .bd b{display:block;font-size:15.5px;line-height:1.3}.cc .bd small{color:var(--mut);display:block;margin-top:2px}
+.cc .ft{padding:8px 14px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut)}
+.prog{height:6px;border-radius:9px;background:var(--soft);overflow:hidden;width:90px}.prog i{display:block;height:100%;background:var(--ok)}
+.badge{display:inline-flex;align-items:center;gap:5px;font:700 11px Inter;border-radius:99px;padding:4px 9px;color:#fff;background:#64748b}
+.b-prop{background:#64748b}.b-rev{background:#f59e0b}.b-apr{background:#0ea5e9}.b-ins{background:#14a06a}.b-rec{background:#dc2626}.b-arch{background:#334155}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#09539f;color:#fff;font-weight:600;position:sticky;top:0}tbody tr:nth-child(even){background:light-dark(#f4f8fd,#11264b)}tbody tr{cursor:pointer;transition:background .2s}tbody tr:hover{background:light-dark(#e0f2fe,#173563)}
+.scroll{overflow:auto;max-height:70vh;border-radius:12px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}.form .full{grid-column:1/-1}
+.steps{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.steps span{flex:1;min-width:110px;text-align:center;padding:9px;border-radius:12px;background:var(--soft);font-weight:600;font-size:13.5px;color:var(--mut);transition:all .3s}.steps span.on{background:var(--blue);color:#fff}.steps span.ok{background:#dcfce7;color:#166534}
+.fstep{display:none;animation:pop .4s ease}.fstep.on{display:block}
+.photo{display:flex;gap:14px;align-items:center}.photo .pv{width:110px;height:110px;border-radius:18px;background:var(--soft);display:grid;place-items:center;overflow:hidden;flex:none;border:2px dashed var(--line)}.photo .pv img{width:100%;height:100%;object-fit:cover}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}.chk label{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:500;cursor:pointer;margin:0}.chk input{width:18px;height:18px;flex:none;accent-color:#14a06a}
+.req{color:var(--red)}.hint{font-size:12px;color:var(--mut);margin-top:4px}.err{border-color:#dc2626!important;box-shadow:0 0 0 3px #dc262622!important}
+
+/* ===== Identidad Vamos ===== */
+.vstripe{height:5px;background:linear-gradient(90deg,#09539f 0 70%,#fff 70% 78%,#e30613 78%);position:fixed;top:0;left:0;right:0;z-index:60}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:26px 24px;margin-bottom:16px;color:#fff;background:linear-gradient(120deg,#041f45,#09539f 60%,#0b6bc7);box-shadow:0 18px 40px #062e6340;display:flex;align-items:center;gap:20px}
+.hero h1{color:#fff;font-size:clamp(22px,3.4vw,32px);margin:0 0 6px}.hero p{margin:0;opacity:.88;max-width:560px}
+.hero .hl{width:clamp(80px,12vw,120px);height:clamp(80px,12vw,120px);border-radius:26px;background:#fff;padding:8px;object-fit:contain;flex:none;box-shadow:0 12px 30px #0005;animation:float 3.5s ease-in-out infinite alternate;position:relative;z-index:2}
+.hero .tx{position:relative;z-index:2;flex:1}.hero .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.hero .btn.w{background:#fff;color:#062e63}
+.hero .bub{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffffff30,transparent 70%);animation:drift 9s ease-in-out infinite alternate}
+.hero .b1{width:260px;height:260px;right:-60px;top:-90px}.hero .b2{width:180px;height:180px;right:28%;bottom:-100px;animation-delay:-3s;background:radial-gradient(circle,#e3061340,transparent 70%)}.hero .b3{width:120px;height:120px;left:40%;top:-50px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(-30px,25px) scale(1.15)}}
+.hero .rs{position:absolute;right:0;top:0;bottom:0;width:10px;background:linear-gradient(#e30613,#ff4d57)}
+.ill{width:min(220px,60%);display:block;margin:0 auto 10px}
+.inst{display:grid;gap:16px}.istep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh)}
+.istep .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#e30613;color:#fff;font:800 17px Outfit;margin-right:8px}.istep h3{display:flex;align-items:center}.istep img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 8px 20px #062e6322}
+.qrw{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.qrw img{width:200px;height:200px;border-radius:18px;background:#fff;padding:8px;box-shadow:var(--sh)}
+.tabs{display:inline-flex;gap:6px;margin-bottom:12px}.tabs button{border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;background:var(--soft);color:var(--mut)}.tabs button.on{background:#09539f;color:#fff}
+@media (max-width:700px){.istep{grid-template-columns:1fr}.hero{flex-direction:column;text-align:center}.hero .acts{justify-content:center}}
+.chips2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chips2 button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;font-weight:600;font-size:13px;cursor:pointer;transition:all .2s}.chips2 button:hover,.chips2 button.on{background:#09539f;color:#fff;border-color:#09539f}
+.cob{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}.cob div{padding:10px 12px;border-radius:12px;font-weight:600;font-size:13.5px;display:flex;justify-content:space-between;gap:6px;animation:pop .4s both}.cob .si{background:#dcfce7;color:#14532d}.cob .no{background:light-dark(#fee2e2,#4c1d1d);color:light-dark(#991b1b,#fecaca)}
+.grp{margin-bottom:14px}.grp h4{font:700 15px Outfit;margin:0 0 6px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#09539f,#2f8fe0);color:#fff;display:flex;justify-content:space-between}
+td.num,th.num{text-align:center}tfoot td{font-weight:800;background:light-dark(#e6eefb,#132a52)}
+.mapw{position:relative}.map{height:min(68vh,600px);border-radius:14px;overflow:hidden;background:#0b1e3d}.map.sm{height:300px;margin:6px 0 4px}
+.mleg{position:absolute;left:10px;bottom:10px;z-index:500;background:#ffffffee;color:#0c1f3f;border-radius:10px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px #0003}.mleg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.mlbl{color:#fff;font:700 11px Inter;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap;background:none;border:0;box-shadow:none}.mlbl::before{display:none}
+.pulse{animation:pls 2s infinite}@keyframes pls{50%{opacity:.45}}
+.leaflet-popup-content{font:13px/1.45 Inter;margin:12px 14px}.leaflet-popup-content b{font-size:14px}
+/* modal */
+.ov{position:fixed;inset:0;background:#06183acc;backdrop-filter:blur(4px);z-index:500;display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s}.ov.on{opacity:1;pointer-events:auto}
+.md{background:var(--card);border-radius:22px;width:min(100%,820px);max-height:92vh;overflow:auto;box-shadow:0 30px 80px #0008;transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.ov.on .md{transform:none}.md.sm{width:min(100%,430px)}
+.mh{display:flex;gap:16px;align-items:center;padding:20px;background:linear-gradient(135deg,#062e63,#09539f 60%,#0f766e);color:#fff;border-radius:22px 22px 0 0;position:relative}.mh img,.mh .ini{width:96px;height:96px;border-radius:20px;object-fit:cover;background:#fff;flex:none;display:grid;place-items:center;font:800 38px Outfit;color:#09539f}.mh h2{color:#fff;margin:0}.mh p{margin:4px 0 0;opacity:.85}
+.mx{position:absolute;top:12px;right:12px;border:0;background:#ffffff26;color:#fff;width:36px;height:36px;border-radius:10px;font-size:20px;cursor:pointer}
+.mb{padding:20px}.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 18px}.dl div{border-bottom:1px dashed var(--line);padding-bottom:7px}.dl dt{font-size:12px;color:var(--mut);font-weight:600}.dl dd{margin:2px 0 0;font-weight:600}
+.mf{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line)}
+.lock{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.hist{font-size:13px;color:var(--mut);border-left:3px solid var(--line);padding-left:12px;margin-top:8px}.hist div{margin:5px 0}
+/* toast */
+.toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:900;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:#0c1f3f;color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 12px 30px #0006;display:flex;gap:10px;align-items:center;font-weight:600;animation:tin .35s cubic-bezier(.2,.8,.2,1)}.toast.ok{background:#14a06a}.toast.bad{background:#dc2626}@keyframes tin{from{opacity:0;transform:translateY(20px)}}
+/* login */
+.login{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#1e6fd9,transparent 50%),radial-gradient(circle at 90% 90%,#e30613aa,transparent 45%),#062a5c;transition:opacity .5s}.login.out{opacity:0;pointer-events:none}
+.lgbox{width:min(100%,380px);background:var(--card);border-radius:22px;padding:28px 24px;box-shadow:0 30px 70px #0007;display:flex;flex-direction:column;gap:6px;animation:pop .6s cubic-bezier(.2,.8,.2,1)}
+.lglogo{width:74px;height:74px;object-fit:contain;align-self:center;border-radius:18px;background:#fff;padding:6px;box-shadow:0 8px 20px #0003;animation:float 3s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(-4px)}}
+.lgbox h1{font-size:21px;text-align:center;margin:10px 0 0}.lgbox>p{text-align:center;color:var(--mut);margin:0 0 10px;font-size:14px}.lgbox label{margin-top:6px}
+.lgpw{position:relative}.lgpw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:18px;cursor:pointer}
+.lgbox .btn{margin-top:14px;padding:13px;justify-content:center}.lgerr{color:#dc2626;min-height:18px;margin:6px 0 0;font-size:13.5px;text-align:center}.lgbox small{text-align:center;color:var(--mut);font-size:12px}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.view{display:none}.view.on{display:block;animation:vin .45s cubic-bezier(.2,.8,.2,1)}@keyframes vin{from{opacity:0;transform:translateY(12px)}}
+.empty{text-align:center;padding:40px 16px;color:var(--mut)}.empty b{display:block;font:700 18px Outfit;color:var(--ink);margin-bottom:6px}
+.sk{border-radius:18px;height:270px;background:linear-gradient(90deg,var(--soft),var(--card),var(--soft));background-size:200% 100%;animation:skl 1.2s infinite}@keyframes skl{to{background-position:-200% 0}}
+.foot{text-align:center;color:var(--mut);font-size:11.5px;margin-top:28px;line-height:1.5}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}.seg button{border:0;background:none;padding:7px 12px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--mut)}.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 6px #0001}
+.plist div{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--soft);margin-bottom:8px}
+.navm{display:none}
+@media (max-width:860px){.mlogo{display:block}.app{grid-template-columns:1fr}.side{display:none}.filters{grid-template-columns:1fr 1fr}.filters .q{grid-column:1/-1}
+ .navm{display:flex;position:fixed;bottom:0;left:0;right:0;background:#062e63;z-index:100;padding:6px 4px calc(6px + env(safe-area-inset-bottom));overflow-x:auto}
+ .navm button{all:unset;flex:1 0 64px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#c9d6f0;font-size:11px;font-weight:600;cursor:pointer;padding:4px}.navm button.on{color:#fff}.navm button.on svg{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}.navm svg{width:22px;height:22px}.navm button[hidden]{display:none}
+ @keyframes bump{40%{transform:scale(1.3) translateY(-3px)}} .top{padding-right:50px}}
+@media print{.side,.navm,.mlogo,.mf,.mx,.toasts,.top .btn{display:none!important}.ov{position:static;background:none;backdrop-filter:none;opacity:1}.md{box-shadow:none;max-height:none;width:100%}body{background:#fff}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="login" class="login"><form id="lgForm" class="lgbox">
+  <img src="../logo.png" alt="Vamos" class="lglogo"><h1>Registro de Candidatos</h1><p>Partido Vamos · Elecciones 2027</p>
+  <label for="lgU">Usuario</label><input id="lgU" autocomplete="username" required placeholder="usuario" autocapitalize="none">
+  <label for="lgP">Contraseña</label><div class="lgpw"><input id="lgP" type="password" autocomplete="current-password" required><button type="button" id="lgEye" aria-label="Mostrar contraseña">👁</button></div>
+  <button class="btn" type="submit" id="lgBtn">Entrar</button><p class="lgerr" id="lgErr"></p>
+  <small>Usa el mismo usuario de la app del equipo.</small><small><a href="manual.html" style="color:#09539f;font-weight:600">Manual de instalación</a></small><small style="font-size:10.5px">© 2026 MSc. Mario Pacheco. Todos los derechos reservados.</small>
+</form></div>
+
+<div class="vstripe"></div><img class="mlogo" src="../logo.png" alt="Vamos">
+<div class="app">
+<aside class="side" id="side">
+  <div class="brand"><img src="../logo.png" alt=""><div><b>Registro de Candidatos</b><small>Vamos · Elecciones 2027</small></div></div>
+  <div id="navD"></div><div class="sp"></div>
+  <div class="who" id="who"></div>
+  <div class="cp">Realizado por MSc. Mario Pacheco<br>© 2026 MSc. Mario Pacheco. Todos los derechos reservados.</div>
+</aside>
+<main>
+  <section class="view" id="v-panel">
+    <div class="hero"><span class="bub b1"></span><span class="bub b2"></span><span class="bub b3"></span><span class="rs"></span><img class="hl" src="../logo.png" alt="Vamos"><div class="tx"><h1>Registro de candidatos</h1><p>Partido Vamos · Elecciones generales del 27 de junio de 2027. Registra, revisa y da seguimiento a cada candidato en un solo lugar.</p><div class="acts"><button class="btn" data-go="nuevo">＋ Registrar candidato</button><button class="btn w" data-go="catalogo">🔍 Buscar candidatos</button><button class="btn w" data-go="resumen">📊 General</button></div></div></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="two"><div class="card"><h3>Por cargo</h3><div class="bars" id="bCargo"></div></div><div class="card"><h3>Por distrito</h3><div class="bars" id="bDist"></div></div></div>
+    <div class="two"><div class="card"><h3>Por estado</h3><div class="bars" id="bEst"></div></div><div class="card"><h3>Últimos registros</h3><div id="ult"></div></div></div>
+  </section>
+
+  <section class="view" id="v-catalogo">
+    <div class="top"><div><h1>Buscar candidatos</h1><p id="cCount"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" id="vista"><button class="on" data-v="g">Tarjetas</button><button data-v="t">Tabla</button></div><button class="btn sec" id="exp" hidden>⬇ Excel</button><button class="btn" data-go="nuevo">＋ Registrar</button></div></div>
+    <div class="filters"><input class="q" id="fQ" placeholder="Buscar por nombre, municipio, profesión…" type="search"><select id="fCargo"></select><select id="fDist"></select><select id="fEst"></select><select id="fOrd"><option value="r">Más recientes</option><option value="n">Nombre A-Z</option><option value="c">Casilla</option><option value="a">Avance de papelería</option></select></div>
+    <label class="lock" id="archWrap" hidden><input type="checkbox" id="fArch" style="width:auto"> Mostrar archivados</label>
+    <div id="cat"></div>
+  </section>
+
+  <section class="view" id="v-resumen">
+    <div class="top"><div><h1>General de registros</h1><p id="rSub">Filtra por cargo, departamento y municipio</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn blue" id="rAn" data-an="">📊 Análisis del territorio</button><button class="btn sec" id="rPrint">🖨 Imprimir</button><button class="btn sec" id="rExp">⬇ Excel</button></div></div>
+    <div class="card"><div class="filters" style="grid-template-columns:repeat(5,minmax(0,1fr));margin:0"><select id="rCargo"></select><select id="rDep"></select><select id="rMun"></select><select id="rEst"></select><select id="rSexo"><option value="">Mujeres y hombres</option><option>Mujer</option><option>Hombre</option></select></div>
+      <div class="chips2" id="rQuick"></div></div>
+    <div class="kpis" id="rK"></div>
+    <div class="two"><div class="card"><h3>Cargo por estado</h3><div class="scroll"><table id="tCE"></table></div></div><div class="card"><h3>Por departamento</h3><div class="scroll" style="max-height:420px"><table id="tDep"></table></div></div></div>
+    <div class="card" id="cobW"><h3>Cobertura de alcaldías · departamento de Guatemala</h3><p class="hint">Municipios con candidato a alcalde registrado. Toca un municipio para ver su análisis.</p><div class="cob" id="cob"></div></div>
+    <div class="card"><h3 id="lTit">Listado consolidado</h3><div id="rList"></div></div>
+  </section>
+  <section class="view" id="v-mapa">
+    <div class="top"><div><h1>Mapa del territorio</h1><p>Distrito de Guatemala · candidatos, oportunidades y problemas</p></div><button class="btn blue" data-an="">📊 Análisis del distrito</button></div>
+    <div class="card" style="padding:12px"><div class="chips2" id="capas" style="margin:0 0 10px"><button class="on" data-l="cand">🗳 Candidatos por municipio</button><button class="on" data-l="opo">🟢 Oportunidades</button><button class="on" data-l="pro">🔴 Problemas</button></div>
+      <div class="mapw"><div id="mapa" class="map"></div><div class="mleg" id="mleg"></div></div>
+      <p class="hint">Verde: sectores con más votos por buscar (tamaño = meta de votos). Rojo: sectores con falta de agua o drenaje y municipios con problemas de seguridad. Toca un punto o un municipio para ver el detalle.</p></div>
+  </section>
+  <section class="view" id="v-nuevo">
+    <div class="top"><div><h1 id="fTit">Registro de candidato</h1><p>Los campos con <span class="req">*</span> son obligatorios.</p></div></div>
+    <div class="card">
+      <div class="steps" id="stp"><span class="on">1. Datos personales</span><span>2. Candidatura</span><span>3. Contacto</span><span>4. Papelería</span></div>
+      <form id="frm" novalidate>
+        <div class="fstep on" data-s="0"><div class="form">
+          <div class="full photo"><div class="pv" id="pv">📷</div><div><label>Fotografía</label><input type="file" id="foto" accept="image/*" style="max-width:280px"><div class="hint">Se reduce automáticamente para que cargue rápido.</div><button type="button" class="btn ghost sm" id="quitaFoto" hidden>Quitar foto</button></div></div>
+          <div><label>Nombres <span class="req">*</span></label><input name="nombres" required></div>
+          <div><label>Apellidos <span class="req">*</span></label><input name="apellidos" required></div>
+          <div><label>Sexo <span class="req">*</span></label><select name="sexo" required><option value="">Elegir…</option><option>Mujer</option><option>Hombre</option></select></div>
+          <div><label>Fecha de nacimiento</label><input name="nac" type="date"></div>
+          <div><label>Profesión u oficio</label><input name="profesion" list="lProf"></div>
+          <div><label>Pueblo / comunidad lingüística</label><select name="pueblo"><option value="">Elegir…</option><option>Ladino / mestizo</option><option>Maya</option><option>Garífuna</option><option>Xinka</option><option>Otro</option></select></div>
+          <div><label>Sector que representa</label><input name="sector" list="lSector" placeholder="Ej.: jóvenes, transporte, emprendedores"></div>
+        </div></div>
+        <div class="fstep" data-s="1"><div class="form">
+          <div><label>Cargo <span class="req">*</span></label><select name="cargo" required id="sCargo"></select></div>
+          <div><label>Departamento <span class="req">*</span></label><select name="departamento" required id="sDep"></select></div>
+          <div><label>Municipio <span id="mReq" class="req" hidden>*</span></label><input name="municipio" list="lMun" id="iMun" placeholder="Escribe o elige"></div>
+          <div><label>Distrito electoral <span class="req">*</span></label><select name="distrito" required id="sDist"></select><div class="hint">Se llena solo según el cargo y el lugar.</div></div>
+          <div><label>Casilla propuesta</label><input name="casilla" type="number" min="1" max="160"></div>
+          <div><label>Afiliado a Vamos desde</label><input name="afiliado" type="month"></div>
+          <div><label>Propuesto por</label><input name="propone" placeholder="Nombre de quien lo propone"></div>
+          <div class="full"><label>Trayectoria y liderazgo</label><textarea name="trayectoria" placeholder="Cargos, organizaciones, trabajo comunitario…"></textarea></div>
+        </div></div>
+        <div class="fstep" data-s="2"><div class="form">
+          <div class="full lock">🔒 Estos datos solo los ven el administrador y quienes tienen permiso.</div>
+          <div><label>Teléfono <span class="req">*</span></label><input name="tel" type="tel" required inputmode="tel" placeholder="5555-5555"></div>
+          <div><label>Correo electrónico</label><input name="correo" type="email"></div>
+          <div><label>Número de DPI</label><input name="dpi" inputmode="numeric" maxlength="15" placeholder="13 dígitos"><div class="hint">Lo pide el TSE para la inscripción.</div></div>
+          <div class="full"><label>Dirección</label><input name="dir"></div>
+          <div class="full"><label>Observaciones internas</label><textarea name="obs"></textarea></div>
+        </div></div>
+        <div class="fstep" data-s="3">
+          <p class="hint" style="margin-top:0">Marca los documentos que ya entregó. Ajustable según lo que pida el TSE y el partido.</p>
+          <div class="chk" id="chk"></div>
+          <div class="form" style="margin-top:14px"><div id="estWrap" hidden><label>Estado del candidato</label><select name="estado" id="sEst"></select></div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap"><button type="button" class="btn sec" id="atras">← Atrás</button><div style="display:flex;gap:8px"><button type="button" class="btn ghost" id="cancelF">Cancelar</button><button type="button" class="btn blue" id="sig">Siguiente →</button><button type="submit" class="btn" id="guardar" hidden>✔ Guardar</button></div></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="view" id="v-permisos">
+    <div class="top"><div><h1>Permisos</h1><p>Solo el administrador ve esta ventana.</p></div></div>
+    <div class="two"><div class="card"><h3>Dar permiso a un usuario</h3>
+      <div class="plist" style="margin-bottom:10px"><div><span><b>👁 Solo ver</b><br><small class="hint">Entra, busca y ve fichas y el General. No registra ni cambia nada.</small></span></div><div><span><b>⭐ Hacer de todo</b><br><small class="hint">Registra, edita, cambia estado, archiva, borra y ve teléfono y DPI.</small></span></div><div><span><b>✍ Ve y registra</b> (sin permiso asignado)<br><small class="hint">Lo normal para el equipo: ve y registra, pero no edita ni borra.</small></span></div></div>
+      <label>Usuario</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pU" placeholder="ej.: juan" style="flex:1;min-width:140px"><select id="pN" style="width:auto"><option value="ver">👁 Solo ver</option><option value="todo">⭐ Hacer de todo</option></select><button class="btn" id="pAdd">Guardar</button></div>
+      <p class="hint">Primero crea el usuario en Firebase; aquí solo le das el permiso.</p></div>
+      <div class="card"><h3>Usuarios con permiso asignado</h3><div class="plist" id="pList"></div></div></div>
+    <div class="card"><h3>Bitácora de cambios</h3><div class="scroll" style="max-height:45vh"><table><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Candidato</th></tr></thead><tbody id="bit"></tbody></table></div></div>
+  </section>
+
+  <section class="view" id="v-instalar">
+    <div class="top"><div><h1>Instalar y compartir</h1><p>Gratis, en el teléfono o la computadora</p></div></div>
+    <div class="card"><div class="qrw"><img src="qr-registro.png" alt="Código QR para abrir la app de registro de candidatos"><div style="flex:1;min-width:220px"><h3>Comparte la app con el equipo</h3><p>Muestra este código: lo escanean con la cámara y se abre la app. Cada persona entra con el usuario que le da el administrador.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="qr-registro.png" download="QR-Registro-Candidatos-Vamos.png" style="text-decoration:none">⬇ Descargar QR</a><button class="btn sec" id="shr">Compartir enlace</button></div></div></div></div>
+    <div class="tabs" id="iTabs"><button class="on" data-t="and">Android</button><button data-t="ios">iPhone</button><button data-t="pc">Computadora</button></div>
+    <div class="inst" id="iSteps"></div>
+  </section>
+  <section class="view" id="v-ayuda">
+    <div class="top"><div><h1>Cómo funciona</h1><p>Permisos y buenas prácticas</p></div></div>
+    <div class="two">
+      <div class="card"><h3>Quién puede hacer qué</h3><table><thead><tr><th>Acción</th><th>Solo ver</th><th>Ve y registra</th><th>Hace de todo</th><th>Administrador</th></tr></thead><tbody>
+        <tr><td>Buscar, ver fichas, General y Mapa</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Registrar candidatos</td><td>—</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Ver teléfono, DPI y dirección</td><td>—</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Editar, cambiar estado y archivar</td><td>—</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Borrar</td><td>—</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Dar permisos y ver bitácora</td><td>—</td><td>—</td><td>—</td><td>✔</td></tr></tbody></table></div>
+      <div class="card"><h3>Estados del candidato</h3><div id="estAy"></div><h3 style="margin-top:14px">Recomendaciones</h3><ul style="margin:0;padding-left:18px"><li>Revisa duplicados: la app avisa si ya existe alguien con el mismo nombre o DPI.</li><li>Pide la foto de frente, fondo claro.</li><li>Usa "Archivar" en lugar de borrar: así queda historial.</li><li>No compartas tu usuario: cada cambio queda en la bitácora con tu nombre.</li></ul></div>
+    </div>
+  </section>
+  <div class="foot">Realizado por MSc. Mario Pacheco<br>© 2026 MSc. Mario Pacheco. Todos los derechos reservados.</div>
+</main>
+</div>
+<nav class="navm" id="navM"></nav>
+<div class="ov" id="ov"><div class="md" id="md"></div></div>
+<div class="toasts" id="toasts"></div>
+<datalist id="lMun"></datalist><datalist id="lProf"><option>Abogado(a)</option><option>Administrador(a) de empresas</option><option>Comerciante</option><option>Contador(a)</option><option>Docente</option><option>Emprendedor(a)</option><option>Ingeniero(a)</option><option>Médico(a)</option><option>Agricultor(a)</option><option>Transportista</option><option>Estudiante</option></datalist>
+<datalist id="lSector"><option>Jóvenes</option><option>Mujeres</option><option>Adulto mayor</option><option>Transporte</option><option>Emprendedores</option><option>Veteranos y ex-PAC</option><option>Maquilas</option><option>Agricultura</option><option>Comunidades indígenas</option><option>Personas con discapacidad</option></datalist>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ADMIN='admin@equipo2027.gt',DOM='@equipo2027.gt';
+const CARGOS=['Presidente','Vicepresidente','Diputado por lista nacional','Diputado distrital','Diputado al Parlacen','Alcalde','Síndico','Concejal','Síndico suplente','Concejal suplente'];
+const DIST=['Lista nacional','Parlacen','Distrito Central','Distrito de Guatemala','Alta Verapaz','Baja Verapaz','Chimaltenango','Chiquimula','El Progreso','Escuintla','Huehuetenango','Izabal','Jalapa','Jutiapa','Petén','Quetzaltenango','Quiché','Retalhuleu','Sacatepéquez','San Marcos','Santa Rosa','Sololá','Suchitepéquez','Totonicapán','Zacapa'];
+const DEPS=['Guatemala','Alta Verapaz','Baja Verapaz','Chimaltenango','Chiquimula','El Progreso','Escuintla','Huehuetenango','Izabal','Jalapa','Jutiapa','Petén','Quetzaltenango','Quiché','Retalhuleu','Sacatepéquez','San Marcos','Santa Rosa','Sololá','Suchitepéquez','Totonicapán','Zacapa'];
+const MUNI=['Alcalde','Síndico','Concejal','Síndico suplente','Concejal suplente'];
+const MUNG=['Guatemala','Villa Canales','Mixco','Villa Nueva','San Juan Sacatepéquez','San Miguel Petapa','Chinautla','Amatitlán','Santa Catarina Pinula','San José Pinula','Palencia','San Pedro Ayampuc','Fraijanes','San Pedro Sacatepéquez','San Raymundo','Chuarrancho','San José del Golfo'];
+const EST=[['prop','Propuesto','Registrado, falta revisar'],['rev','En revisión','Revisando perfil y papelería'],['apr','Aprobado','Aprobado por el partido'],['ins','Inscrito en el TSE','Inscripción confirmada'],['rec','No aprobado','No continúa']];
+const DOCS=['Constancia de afiliación a Vamos','Copia de DPI','Certificado de nacimiento (RENAP)','Antecedentes penales','Antecedentes policíacos','Constancia de ciudadanía del TSE','Finiquito de la Contraloría (si manejó fondos públicos)','Fotografía reciente','Hoja de vida','Declaración jurada'];
+const ICON={panel:'M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z',catalogo:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',nuevo:'M12 5v14M5 12h14',permisos:'M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',instalar:'M12 3v12M7 10l5 5 5-5M5 21h14',resumen:'M4 20V10M10 20V4M16 20v-8M22 20H2',mapa:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',ayuda:'M12 22a10 10 0 110-20 10 10 0 010 20zM9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 4M12 17h.01'};
+const VIEWS=[['panel','Inicio'],['nuevo','Registro'],['catalogo','Buscar'],['resumen','General'],['mapa','Mapa'],['permisos','Permisos'],['instalar','Instalar'],['ayuda','Ayuda']];
+const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[k]}"/></svg>`;
+let FB=null,db=null,ME=null,ROL='v',C=[],PRIV={},PERM=[],editId=null,step=0,fotoData='',vista='g',unsubs=[];
+const isEd=()=>ROL==='a'||ROL==='e',isAd=()=>ROL==='a',canReg=()=>ROL!=='v';
+const NIV={a:'Administrador',e:'Hace de todo',r:'Ve y registra',v:'Solo ver'};
+function toast(t,k=''){const d=document.createElement('div');d.className='toast '+k;d.textContent=t;$('toasts').appendChild(d);setTimeout(()=>{d.style.transition='opacity .4s';d.style.opacity=0;setTimeout(()=>d.remove(),400)},2800)}
+function confirmar(tit,txt,ok='Confirmar',peligro){return new Promise(r=>{$('md').className='md sm';$('md').innerHTML=`<div class="mb"><h2>${esc(tit)}</h2><p>${esc(txt)}</p></div><div class="mf"><button class="btn sec" id="cNo">Cancelar</button><button class="btn ${peligro?'':'blue'}" id="cSi">${esc(ok)}</button></div>`;$('ov').classList.add('on');$('cNo').onclick=()=>{cerrar();r(false)};$('cSi').onclick=()=>{cerrar();r(true)}})}
+function cerrar(){$('ov').classList.remove('on')}
+$('ov').onclick=e=>{if(e.target===$('ov'))cerrar()};document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+const opt=(l,ph)=>(ph?`<option value="">${ph}</option>`:'')+l.map(x=>Array.isArray(x)?`<option value="${x[0]}">${esc(x[1])}</option>`:`<option>${esc(x)}</option>`).join('');
+$('fCargo').innerHTML=opt(CARGOS,'Todos los cargos');$('fDist').innerHTML=opt(DIST,'Todos los distritos');$('fEst').innerHTML=opt(EST.map(e=>[e[0],e[1]]),'Todos los estados');
+$('sCargo').innerHTML=opt(CARGOS,'Elegir…');$('sDep').innerHTML=opt(['Nacional',...DEPS],'Elegir…');$('sDist').innerHTML=opt(DIST,'Elegir…');$('sEst').innerHTML=opt(EST.map(e=>[e[0],e[1]]));$('lMun').innerHTML=MUNG.map(m=>`<option>${m}</option>`).join('');
+$('chk').innerHTML=DOCS.map((d,i)=>`<label><input type="checkbox" name="doc${i}">${esc(d)}</label>`).join('');
+$('estAy').innerHTML=EST.map(e=>`<p style="margin:6px 0"><span class="badge b-${e[0]}">${e[1]}</span> ${e[2]}</p>`).join('');
+function navs(){const vs=VIEWS.filter(v=>(v[0]!=='permisos'||isAd())&&(v[0]!=='nuevo'||canReg()));document.querySelectorAll('.btn[data-go="nuevo"]').forEach(b=>b.hidden=!canReg());$('navD').innerHTML=vs.map(([k,t])=>`<button class="nv" data-go="${k}">${ico(k)}${t}</button>`).join('');$('navM').innerHTML=vs.map(([k,t])=>`<button data-go="${k}">${ico(k)}${t}</button>`).join('')}
+function go(v){if(v==='permisos'&&!isAd())v='panel';if(v==='nuevo'&&!canReg()){toast('Tu usuario es solo para ver');v='panel'}if(v==='nuevo'&&editId===null)resetForm();document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v&&!b.classList.contains('btn')));scrollTo({top:0,behavior:'smooth'});if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(b.dataset.go==='nuevo')editId=null;go(b.dataset.go)}});
+const nom=c=>`${c.nombres||''} ${c.apellidos||''}`.trim(),ini=c=>((c.nombres||'?')[0]+(c.apellidos||'')[0]||'').toUpperCase();
+const avance=c=>Math.round(100*DOCS.filter((_,i)=>c['doc'+i]).length/DOCS.length);
+const estB=c=>{if(c.archivado)return '<span class="badge b-arch">Archivado</span>';const e=EST.find(x=>x[0]===(c.estado||'prop'))||EST[0];return `<span class="badge b-${e[0]}">${e[1]}</span>`};
+const edad=f=>{if(!f)return '';const d=new Date(f),h=new Date();let a=h.getFullYear()-d.getFullYear();if(h<new Date(h.getFullYear(),d.getMonth(),d.getDate()))a--;return a};
+const fch=t=>t?new Date(t).toLocaleDateString('es-GT',{day:'numeric',month:'short',year:'numeric'}):'';
+function lista(){const q=$('fQ').value.trim().toLowerCase(),fc=$('fCargo').value,fd=$('fDist').value,fe=$('fEst').value,ar=$('fArch').checked;
+  let l=C.filter(c=>(ar||!c.archivado)&&(!fc||c.cargo===fc)&&(!fd||c.distrito===fd)&&(!fe||(c.estado||'prop')===fe)&&(!q||[nom(c),c.municipio,c.profesion,c.sector,c.cargo,c.distrito,c.departamento].join(' ').toLowerCase().includes(q)));
+  const o=$('fOrd').value;l.sort((a,b)=>o==='n'?nom(a).localeCompare(nom(b)):o==='c'?(+a.casilla||999)-(+b.casilla||999):o==='a'?avance(b)-avance(a):(b.creado||0)-(a.creado||0));return l}
+function bars(el,obj){const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,8),mx=Math.max(1,...e.map(x=>x[1]));$(el).innerHTML=e.length?e.map(([k,v],i)=>`<div><span title="${esc(k)}">${esc(k)}</span><i style="width:${100*v/mx}%;animation-delay:${i*.06}s"></i><em>${v}</em></div>`).join(''):'<p class="hint">Sin registros todavía.</p>'}
+function countUp(el){el.querySelectorAll('b').forEach(b=>{const t=+b.dataset.v;const st=performance.now();const f=n=>{const k=Math.min(1,(n-st)/1000);b.textContent=Math.round(t*(1-Math.pow(1-k,3)))+(b.dataset.s||'');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+function render(){const v=document.querySelector('.view.on')?.id;if(!v)return;
+  if(v==='v-panel'){const a=C.filter(c=>!c.archivado),m=a.filter(c=>c.sexo==='Mujer').length,j=a.filter(c=>{const e=edad(c.nac);return e&&e<=35}).length,ins=a.filter(c=>c.estado==='ins'||c.estado==='apr').length,pap=a.length?Math.round(a.reduce((s,c)=>s+avance(c),0)/a.length):0;
+    $('kpis').innerHTML=[['k1',a.length,'candidatos registrados',''],['k2',a.length?Math.round(100*m/a.length):0,'son mujeres','%'],['k3',j,'jóvenes de 35 años o menos',''],['k4',ins,'aprobados o inscritos',''],['k5',pap,'de papelería completa (promedio)','%']].map(k=>`<div class="kpi ${k[0]}"><b data-v="${k[1]}" data-s="${k[3]}">0</b><span>${k[2]}</span></div>`).join('');countUp($('kpis'));
+    const g=f=>a.reduce((o,c)=>{const k=f(c)||'Sin dato';o[k]=(o[k]||0)+1;return o},{});bars('bCargo',g(c=>c.cargo));bars('bDist',g(c=>c.distrito));bars('bEst',g(c=>(EST.find(e=>e[0]===(c.estado||'prop'))||EST[0])[1]));
+    const u=[...a].sort((x,y)=>(y.creado||0)-(x.creado||0)).slice(0,6);$('ult').innerHTML=u.length?u.map(c=>`<div class="plist"><div style="cursor:pointer" data-id="${c.id}"><span><b>${esc(nom(c))}</b><br><small class="hint">${esc(c.cargo||'')} · ${esc(c.distrito||'')}</small></span>${estB(c)}</div></div>`).join(''):'<div class="empty" style="padding:10px"><svg class="ill" viewBox="0 0 220 150" fill="none"><rect x="30" y="40" width="160" height="100" rx="14" fill="#e6eefb"/><rect x="60" y="20" width="100" height="70" rx="8" fill="#fff" stroke="#09539f" stroke-width="3"/><path d="M80 45h60M80 58h45M80 71h52" stroke="#09539f" stroke-width="4" stroke-linecap="round"/><rect x="20" y="88" width="180" height="16" rx="8" fill="#09539f"/><circle cx="170" cy="40" r="18" fill="#e30613"/><path d="M162 40l6 6 10-11" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Aún no hay candidatos</b>Registra el primero.</div>'}
+  if(v==='v-catalogo'){const l=lista();$('cCount').textContent=`${l.length} de ${C.filter(c=>!c.archivado).length} candidatos`;$('exp').hidden=!isEd();$('archWrap').hidden=!isEd();
+    if(!db){$('cat').innerHTML='<div class="grid">'+'<div class="sk"></div>'.repeat(6)+'</div>';return}
+    if(!l.length){$('cat').innerHTML='<div class="card empty"><svg class="ill" viewBox="0 0 220 150" fill="none"><rect x="30" y="40" width="160" height="100" rx="14" fill="#e6eefb"/><rect x="60" y="20" width="100" height="70" rx="8" fill="#fff" stroke="#09539f" stroke-width="3"/><path d="M80 45h60M80 58h45M80 71h52" stroke="#09539f" stroke-width="4" stroke-linecap="round"/><rect x="20" y="88" width="180" height="16" rx="8" fill="#09539f"/><circle cx="170" cy="40" r="18" fill="#e30613"/><path d="M162 40l6 6 10-11" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>No hay candidatos con esos filtros</b>Prueba otra búsqueda o registra uno nuevo.</div>';return}
+    $('cat').innerHTML=vista==='g'?'<div class="grid">'+l.map((c,i)=>`<div class="cc" data-id="${c.id}" style="animation-delay:${Math.min(i,12)*.04}s"><div class="ph">${c.foto?`<img src="${c.foto}" alt="" loading="lazy">`:`<span class="ini">${esc(ini(c))}</span>`}<span class="est">${estB(c)}</span>${c.casilla?`<span class="cas">#${esc(c.casilla)}</span>`:''}</div><div class="bd"><b>${esc(nom(c))}</b><small>${esc(c.cargo||'')}</small><small>${esc(c.distrito||'')}${c.municipio?' · '+esc(c.municipio):''}</small></div><div class="ft"><span>Papelería ${avance(c)}%</span><span class="prog"><i style="width:${avance(c)}%"></i></span></div></div>`).join('')+'</div>'
+     :'<div class="scroll"><table><thead><tr><th>#</th><th>Nombre</th><th>Cargo</th><th>Distrito</th><th>Municipio</th><th>Sexo</th><th>Estado</th><th>Papelería</th></tr></thead><tbody>'+l.map(c=>`<tr data-id="${c.id}"><td>${esc(c.casilla||'')}</td><td><b>${esc(nom(c))}</b></td><td>${esc(c.cargo||'')}</td><td>${esc(c.distrito||'')}</td><td>${esc(c.municipio||'')}</td><td>${esc(c.sexo||'')}</td><td>${estB(c)}</td><td>${avance(c)}%</td></tr>`).join('')+'</tbody></table></div>'}
+  if(v==='v-resumen')rRender();
+  if(v==='v-mapa'&&!MAPS.mapa)cargaT().then(()=>mkMap('mapa',null,capasSel()));
+  if(v==='v-permisos'&&isAd()){$('pList').innerHTML=PERM.length?PERM.map(p=>`<div><span>${p.nivel==='ver'?'👁':'⭐'} <b>${esc(p.id.replace(DOM,''))}</b><br><small class="hint">${p.nivel==='ver'?'Solo ver':'Hacer de todo'} · desde ${fch(p.dado)}</small></span><button class="btn sec sm" data-quita="${esc(p.id)}">Quitar</button></div>`).join(''):'<p class="hint">Nadie más tiene permiso todavía.</p>'}}
+['fQ','fCargo','fDist','fEst','fOrd','fArch'].forEach(i=>$(i).addEventListener('input',render));
+$('vista').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;vista=b.dataset.v;$('vista').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t&&!e.target.closest('.md'))ficha(t.dataset.id)});
+function ficha(id){const c=C.find(x=>x.id===id);if(!c)return;const p=PRIV[id]||{};const f=(k,v)=>v?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:'';
+  $('md').className='md';$('md').innerHTML=`<div class="mh">${c.foto?`<img src="${c.foto}" alt="">`:`<div class="ini">${esc(ini(c))}</div>`}<div><h2>${esc(nom(c))}</h2><p>${esc(c.cargo||'')} · ${esc(c.distrito||'')}${c.casilla?' · casilla '+esc(c.casilla):''}</p><p style="margin-top:8px">${estB(c)}</p></div><button class="mx" onclick="cerrar()" aria-label="Cerrar">×</button></div>
+  <div class="mb"><dl class="dl">${f('Departamento',DEP(c))}${f('Municipio',c.municipio)}${f('Sexo',c.sexo)}${f('Edad',edad(c.nac)?edad(c.nac)+' años':'')}${f('Profesión',c.profesion)}${f('Pueblo',c.pueblo)}${f('Sector',c.sector)}${f('Afiliado desde',c.afiliado)}${f('Propuesto por',c.propone)}${f('Registrado por',(c.creadoPor||'').replace(DOM,''))}${f('Fecha de registro',fch(c.creado))}</dl>
+  ${c.trayectoria?`<h3 style="margin-top:16px">Trayectoria</h3><p style="white-space:pre-wrap;margin-top:0">${esc(c.trayectoria)}</p>`:''}
+  <h3 style="margin-top:16px">Contacto</h3>${isEd()?`<dl class="dl">${f('Teléfono',p.tel)}${f('Correo',p.correo)}${f('DPI',p.dpi)}${f('Dirección',p.dir)}${f('Observaciones',p.obs)}</dl>`:'<p class="lock">🔒 Solo el administrador y quienes tienen permiso ven los datos de contacto.</p>'}
+  <h3 style="margin-top:16px">Papelería · ${avance(c)}%</h3><div class="chk">${DOCS.map((d,i)=>`<label style="cursor:default">${c['doc'+i]?'✅':'⬜'} ${esc(d)}</label>`).join('')}</div>
+  ${c.mod?`<div class="hist"><div>Último cambio: ${fch(c.mod)} por ${esc((c.modPor||'').replace(DOM,''))}</div></div>`:''}</div>
+  <div class="mf">${DEP(c)==='Guatemala'&&c.municipio?`<button class="btn sec" data-an="${esc(c.municipio)}">📊 Análisis de ${esc(c.municipio)}</button>`:''}<button class="btn sec" onclick="print()">🖨 Imprimir ficha</button>${isEd()?`<button class="btn dark" id="fArc">${c.archivado?'↩ Restaurar':'🗄 Archivar'}</button><button class="btn blue" id="fEdit">✎ Editar</button>`:'<span class="lock">🔒 Para editar pide permiso al administrador</span>'}${isEd()?'<button class="btn" id="fDel">🗑 Borrar</button>':''}</div>`;
+  $('ov').classList.add('on');
+  if(isEd()){$('fEdit').onclick=()=>{cerrar();editar(id)};$('fArc').onclick=async()=>{const ok=await confirmar(c.archivado?'Restaurar candidato':'Archivar candidato',c.archivado?`${nom(c)} vuelve a la búsqueda.`:`${nom(c)} sale de la búsqueda pero queda guardado. Puedes restaurarlo después.`,c.archivado?'Restaurar':'Archivar');if(!ok)return;await db.doc('candidatos/'+id).update({archivado:!c.archivado,mod:Date.now(),modPor:ME.email});bit(c.archivado?'Restauró':'Archivó',c);toast(c.archivado?'Candidato restaurado':'Candidato archivado','ok')}}
+  if(isEd())$('fDel')&&($('fDel').onclick=async()=>{const ok=await confirmar('Borrar definitivamente',`Se borrará a ${nom(c)} y sus datos. No se puede deshacer. Si solo quieres sacarlo de la búsqueda, usa Archivar.`,'Borrar',true);if(!ok)return;await db.doc('candidatos_priv/'+id).delete().catch(()=>{});await db.doc('candidatos/'+id).delete();bit('Borró',c);toast('Candidato borrado','ok')})}
+/* formulario */
+function autoDist(){const F=$('frm'),c=F.cargo.value,d=F.departamento.value,m=F.municipio.value.trim().toLowerCase();
+  $('mReq').hidden=!MUNI.includes(c);$('iMun').required=MUNI.includes(c);
+  if(/lista nacional|Presidente|Vicepresidente/.test(c)){F.distrito.value='Lista nacional';if(!d)F.departamento.value='Nacional'}else if(/Parlacen/.test(c)){F.distrito.value='Parlacen';if(!d)F.departamento.value='Nacional'}
+  else if(d==='Guatemala')F.distrito.value=m==='guatemala'?'Distrito Central':'Distrito de Guatemala';else if(d&&d!=='Nacional')F.distrito.value=d;
+  $('lMun').innerHTML=(d==='Guatemala'?MUNG:[...new Set(C.filter(x=>x.departamento===d).map(x=>x.municipio).filter(Boolean))]).map(m=>`<option>${esc(m)}</option>`).join('')}
+['sCargo','sDep','iMun'].forEach(i=>$(i).addEventListener('input',autoDist));
+
+function setStep(n){step=n;document.querySelectorAll('.fstep').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));$('stp').querySelectorAll('span').forEach((s,i)=>{s.className=i===n?'on':i<n?'ok':''});$('atras').style.visibility=n?'visible':'hidden';$('sig').hidden=n===3;$('guardar').hidden=n!==3}
+$('stp').onclick=e=>{const i=[...$('stp').children].indexOf(e.target);if(i>=0&&(i<step||valida(step)))setStep(i)};
+function valida(n){let ok=true;document.querySelector(`.fstep[data-s="${n}"]`).querySelectorAll('[required]').forEach(i=>{const b=!i.value.trim();i.classList.toggle('err',b);if(b&&ok){ok=false;i.focus()}});
+  if(n===2){const d=$('frm').dpi.value.replace(/\D/g,'');if(d&&d.length!==13){$('frm').dpi.classList.add('err');toast('El DPI debe tener 13 dígitos','bad');return false}}
+  if(!ok)toast('Completa los campos obligatorios','bad');return ok}
+$('sig').onclick=()=>{if(valida(step))setStep(step+1)};$('atras').onclick=()=>setStep(Math.max(0,step-1));
+$('cancelF').onclick=async()=>{if(await confirmar('Salir sin guardar','Se perderá lo que escribiste en este formulario.','Salir')){editId=null;go('catalogo')}};
+$('frm').addEventListener('input',e=>e.target.classList.remove('err'));
+$('foto').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);fotoData=cv.toDataURL('image/jpeg',.72);$('pv').innerHTML=`<img src="${fotoData}" alt="">`;$('quitaFoto').hidden=false};im.src=r.result};r.readAsDataURL(f)};
+$('quitaFoto').onclick=()=>{fotoData='';$('pv').textContent='📷';$('foto').value='';$('quitaFoto').hidden=true};
+function resetForm(){$('frm').reset();fotoData='';$('pv').textContent='📷';$('quitaFoto').hidden=true;$('fTit').textContent='Registro de candidato';$('estWrap').hidden=true;$('frm').querySelectorAll('.err').forEach(i=>i.classList.remove('err'));setStep(0)}
+function editar(id){if(!isEd())return;const c=C.find(x=>x.id===id),p=PRIV[id]||{};editId=id;go('nuevo');resetForm();editId=id;$('fTit').textContent='Editar: '+nom(c);$('estWrap').hidden=false;
+  const F=$('frm');for(const el of F.elements){if(!el.name)continue;const v=el.name in p?p[el.name]:c[el.name];if(el.type==='checkbox')el.checked=!!v;else if(v!=null)el.value=v}
+  if(!F.estado.value)F.estado.value='prop';if(c.foto){fotoData=c.foto;$('pv').innerHTML=`<img src="${c.foto}" alt="">`;$('quitaFoto').hidden=false}}
+const PK=['tel','correo','dpi','dir','obs'];
+$('frm').onsubmit=async e=>{e.preventDefault();for(let i=0;i<3;i++)if(!valida(i)){setStep(i);return}
+  const F=$('frm'),pub={},priv={};for(const el of F.elements){if(!el.name)continue;const v=el.type==='checkbox'?el.checked:el.value.trim();(PK.includes(el.name)?priv:pub)[el.name]=v}
+  priv.dpi=(priv.dpi||'').replace(/\D/g,'');pub.foto=fotoData||'';pub.nombres=pub.nombres.replace(/\s+/g,' ');pub.apellidos=pub.apellidos.replace(/\s+/g,' ');
+  const n=(pub.nombres+' '+pub.apellidos).toLowerCase();const dup=C.find(c=>c.id!==editId&&(nom(c).toLowerCase()===n||(priv.dpi&&PRIV[c.id]?.dpi===priv.dpi)));
+  if(dup&&!(await confirmar('Posible duplicado',`Ya existe ${nom(dup)} (${dup.cargo||''}, ${dup.distrito||''}). ¿Guardar de todos modos?`,'Guardar igual')))return;
+  $('guardar').disabled=true;$('guardar').textContent='Guardando…';
+  try{if(editId){if(!isEd())throw new Error('perm');pub.mod=Date.now();pub.modPor=ME.email;await db.doc('candidatos/'+editId).update(pub);await db.doc('candidatos_priv/'+editId).set(priv,{merge:true});bit('Editó',{id:editId,...pub});toast('Cambios guardados','ok')}
+   else{pub.estado='prop';pub.archivado=false;pub.creado=Date.now();pub.creadoPor=ME.email;const ref=db.collection('candidatos').doc();await ref.set(pub);await db.doc('candidatos_priv/'+ref.id).set({...priv,creadoPor:ME.email});bit('Registró',{id:ref.id,...pub});toast('¡Candidato registrado!','ok')}
+   editId=null;resetForm();go('catalogo')}catch(err){toast(/perm/i.test(err.code||err.message)?'No tienes permiso para hacer este cambio':'No se pudo guardar. Revisa tu internet.','bad')}
+  $('guardar').disabled=false;$('guardar').textContent='✔ Guardar'};
+function bit(acc,c){db.collection('bitacora').add({t:Date.now(),u:ME.email,acc,cand:nom(c),cid:c.id||''}).catch(()=>{})}
+
+const DEP=c=>c.departamento||(c.distrito==='Distrito Central'||c.distrito==='Distrito de Guatemala'?'Guatemala':DEPS.includes(c.distrito)?c.distrito:'Nacional');
+function rFill(){const a=C.filter(c=>!c.archivado),keep=(id,l,ph)=>{const v=$(id).value;$(id).innerHTML=opt(l,ph);if(l.includes(v))$(id).value=v};
+  keep('rCargo',CARGOS,'Todos los cargos');keep('rDep',['Nacional',...DEPS],'Todos los departamentos');const d=$('rDep').value;
+  keep('rMun',[...new Set([...(d==='Guatemala'?MUNG:[]),...a.filter(c=>!d||DEP(c)===d).map(c=>c.municipio).filter(Boolean)])].sort(),'Todos los municipios');
+  if(!$('rEst').options.length)$('rEst').innerHTML=opt(EST.map(e=>[e[0],e[1]]),'Todos los estados');
+  if(!$('rQuick').innerHTML)$('rQuick').innerHTML='<span class="hint" style="align-self:center">Rápido:</span>'+[['','General'],['Alcalde','Alcaldes'],['Diputado distrital','Diputados distritales'],['Diputado por lista nacional','Lista nacional'],['Concejal','Concejales'],['Síndico','Síndicos']].map(q=>`<button data-q="${q[0]}">${q[1]}</button>`).join('')}
+function rLista(){const f={c:$('rCargo').value,d:$('rDep').value,m:$('rMun').value,e:$('rEst').value,s:$('rSexo').value};return C.filter(c=>!c.archivado&&(!f.c||c.cargo===f.c)&&(!f.d||DEP(c)===f.d)&&(!f.m||c.municipio===f.m)&&(!f.e||(c.estado||'prop')===f.e)&&(!f.s||c.sexo===f.s))}
+function rRender(){rFill();const l=rLista(),n=l.length,m=l.filter(c=>c.sexo==='Mujer').length,j=l.filter(c=>{const e=edad(c.nac);return e&&e<=35}).length,ok=l.filter(c=>['apr','ins'].includes(c.estado)).length,pap=n?Math.round(l.reduce((s,c)=>s+avance(c),0)/n):0,mun=new Set(l.map(c=>c.municipio).filter(Boolean)).size;
+  const t=[$('rCargo').value||'Todos los cargos',$('rDep').value,$('rMun').value].filter(Boolean).join(' · ');$('rSub').textContent=t;$('lTit').textContent='Listado consolidado · '+n+' candidato'+(n===1?'':'s');
+  $('rK').innerHTML=[['k1',n,'candidatos',''],['k2',n?Math.round(100*m/n):0,'mujeres','%'],['k3',j,'jóvenes (35 o menos)',''],['k4',ok,'aprobados o inscritos',''],['k5',pap,'papelería promedio','%'],['k1',mun,'municipios cubiertos','']].map(k=>`<div class="kpi ${k[0]}"><b data-v="${k[1]}" data-s="${k[3]}">0</b><span>${k[2]}</span></div>`).join('');countUp($('rK'));
+  const cs=CARGOS.filter(c=>l.some(x=>x.cargo===c));const cnt=(f)=>l.filter(f).length;
+  $('tCE').innerHTML=`<thead><tr><th>Cargo</th>${EST.map(e=>`<th class="num">${e[1]}</th>`).join('')}<th class="num">Total</th></tr></thead><tbody>${cs.map(c=>`<tr data-rq="${esc(c)}"><td><b>${esc(c)}</b></td>${EST.map(e=>`<td class="num">${cnt(x=>x.cargo===c&&(x.estado||'prop')===e[0])||''}</td>`).join('')}<td class="num"><b>${cnt(x=>x.cargo===c)}</b></td></tr>`).join('')||`<tr><td colspan="${EST.length+2}">Sin candidatos con estos filtros.</td></tr>`}</tbody><tfoot><tr><td>Total</td>${EST.map(e=>`<td class="num">${cnt(x=>(x.estado||'prop')===e[0])}</td>`).join('')}<td class="num">${n}</td></tr></tfoot>`;
+  const G=[['Diputados',x=>/Diputado/.test(x.cargo)],['Alcaldes',x=>x.cargo==='Alcalde'],['Síndicos',x=>/Síndico/.test(x.cargo)],['Concejales',x=>/Concejal/.test(x.cargo)]];const ds=[...new Set(l.map(DEP))].sort((a,b)=>cnt(x=>DEP(x)===b)-cnt(x=>DEP(x)===a));
+  $('tDep').innerHTML=`<thead><tr><th>Departamento</th>${G.map(g=>`<th class="num">${g[0]}</th>`).join('')}<th class="num">Total</th></tr></thead><tbody>${ds.map(d=>`<tr data-rd="${esc(d)}"><td><b>${esc(d)}</b></td>${G.map(g=>`<td class="num">${cnt(x=>DEP(x)===d&&g[1](x))||''}</td>`).join('')}<td class="num"><b>${cnt(x=>DEP(x)===d)}</b></td></tr>`).join('')||'<tr><td colspan="6">Sin datos.</td></tr>'}</tbody>`;
+  const showCob=!$('rDep').value||$('rDep').value==='Guatemala';$('rAn').hidden=!showCob;$('rAn').dataset.an=$('rMun').value||'';$('rAn').textContent='📊 Análisis de '+($('rMun').value||'Distrito de Guatemala');$('cobW').hidden=!showCob;
+  if(showCob){const al=C.filter(c=>!c.archivado&&c.cargo==='Alcalde'&&DEP(c)==='Guatemala');const si=MUNG.filter(m=>al.some(a=>a.municipio===m)).length;
+    $('cob').innerHTML=`<div class="si" style="grid-column:1/-1;justify-content:center">${si} de ${MUNG.length} municipios con candidato a alcalde</div>`+MUNG.map((m,i)=>{const a=al.filter(x=>x.municipio===m);return `<div class="${a.length?'si':'no'}" data-an="${esc(m)}" title="Ver análisis" style="cursor:pointer;animation-delay:${i*.03}s"><span>${esc(m)}</span><span>${a.length?'✔ '+esc(nom(a[0]).split(' ')[0]):'Falta'}</span></div>`}).join('')}
+  const gr={};l.forEach(c=>{const k=DEP(c)+(c.municipio?' · '+c.municipio:'');(gr[k]=gr[k]||[]).push(c)});
+  $('rList').innerHTML=Object.keys(gr).sort().map(k=>`<div class="grp"><h4><span>${esc(k)}</span><span>${gr[k].length}</span></h4><div class="scroll" style="max-height:none"><table><thead><tr><th>Cargo</th><th>Casilla</th><th>Nombre</th><th>Sexo</th><th>Estado</th><th class="num">Papelería</th></tr></thead><tbody>${gr[k].sort((a,b)=>CARGOS.indexOf(a.cargo)-CARGOS.indexOf(b.cargo)||(+a.casilla||99)-(+b.casilla||99)).map(c=>`<tr data-id="${c.id}"><td>${esc(c.cargo)}</td><td>${esc(c.casilla||'')}</td><td><b>${esc(nom(c))}</b></td><td>${esc(c.sexo||'')}</td><td>${estB(c)}</td><td class="num">${avance(c)}%</td></tr>`).join('')}</tbody></table></div></div>`).join('')||'<div class="empty"><b>Sin candidatos con estos filtros</b></div>';
+  $('rQuick').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.q===$('rCargo').value))}
+['rCargo','rDep','rMun','rEst','rSexo'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='rDep')$('rMun').value='';rRender()}));
+$('rQuick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;$('rCargo').value=b.dataset.q;if(!b.dataset.q){$('rDep').value='';$('rMun').value='';$('rEst').value='';$('rSexo').value=''}rRender()};
+document.addEventListener('click',e=>{const r=e.target.closest('[data-rq]');if(r){$('rCargo').value=r.dataset.rq;rRender()}const d=e.target.closest('[data-rd]');if(d){$('rDep').value=d.dataset.rd;$('rMun').value='';rRender()}});
+$('rPrint').onclick=()=>print();
+$('rExp').onclick=()=>expCSV(rLista(),'Resumen_Candidatos_Vamos.csv');
+
+/* MAPA */
+/* ===== Mapa ===== */
+let GEO=null,SEC=null,MAPS={};
+async function cargaG(){await cargaT();if(GEO)return;try{[GEO,SEC]=await Promise.all([fetch('../geo.json').then(r=>r.json()),fetch('../sectores.json').then(r=>r.json())])}catch(e){GEO={features:[]};SEC={}}}
+const nMun=f=>f.properties.n;
+function colorC(n){return n>=5?'#062e63':n>=3?'#09539f':n>=1?'#2f8fe0':'#94a3b8'}
+async function mkMap(el,focus,capas){if(!window.L)return;await cargaG();if(MAPS[el]){MAPS[el].remove();delete MAPS[el]}const box=$(el);if(!box)return;if(box._leaflet_id){box._leaflet_id=null;box.innerHTML=''}
+  const mp=L.map(el,{zoomControl:true,attributionControl:false,scrollWheelZoom:el==='mapa'}).setView([14.62,-90.52],10);MAPS[el]=mp;
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18}).addTo(mp);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,opacity:.8}).addTo(mp);
+  const cap=capas||{cand:1,opo:1,pro:1};const cnt=m=>C.filter(c=>!c.archivado&&DEP(c)==='Guatemala'&&normM(c.municipio)===normM(m)).length;
+  const feats=GEO.features.filter(f=>!focus||normM(nMun(f))===normM(focus));
+  const poly=L.geoJSON({type:'FeatureCollection',features:GEO.features},{style:f=>{const n=cnt(nMun(f)),foc=!focus||normM(nMun(f))===normM(focus);return{color:'#fff',weight:foc?2:1,fillColor:cap.cand?colorC(n):'#000',fillOpacity:foc?(cap.cand?.5:.08):.03,opacity:foc?1:.4}},
+    onEachFeature:(f,l)=>{const m=nMun(f),d=(TD.mun||[]).find(x=>normM(x.n)===normM(m))||{},n=cnt(m);
+      l.bindTooltip(`<b>${esc(m)}</b><br>${n} candidato${n===1?'':'s'} registrado${n===1?'':'s'}`,{sticky:true});
+      l.on('click',()=>{if(el==='mapa')analisis(m)});
+      if(el==='mapa'||!focus)L.marker(l.getBounds().getCenter(),{icon:L.divIcon({className:'mlbl',html:esc(m.replace(' (capital)','')),iconSize:null})}).addTo(mp)}}).addTo(mp);
+  // sectores
+  const mxMeta=Math.max(1,...(TD.mun||[]).flatMap(m=>m.sec||[]).map(s=>s.meta||0));
+  (TD.mun||[]).forEach(m=>{if(focus&&normM(m.n)!==normM(focus))return;(m.sec||[]).forEach(s=>{const ll=SEC[m.n+'|'+s.n];if(!ll)return;const p=[ll[1],ll[0]],prob=(s.agua||0)>=10||(s.dren||0)>=10;
+    const info=`<b>${esc(s.n)}</b><br>${esc(m.n)}<br>Empadronados: ${N(s.pad)}<br>Meta de votos: <b>${N(s.meta)}</b>${s.agua!=null?`<br>Sin agua entubada: ${s.agua}%`:''}${s.dren!=null?`<br>Sin drenaje: ${s.dren}%`:''}`;
+    if(cap.opo)L.circleMarker(p,{radius:5+14*Math.sqrt((s.meta||0)/mxMeta),color:'#fff',weight:1.5,fillColor:'#16a34a',fillOpacity:.85}).bindPopup(info).addTo(mp);
+    if(cap.pro&&prob)L.circleMarker(p,{radius:6+12*Math.sqrt((s.meta||0)/mxMeta)+4,color:'#e30613',weight:3,fill:false,className:'pulse'}).bindPopup(info).addTo(mp)});
+    if(cap.pro&&m.seg){const f=GEO.features.find(f=>normM(nMun(f))===normM(m.n));if(f){const c=L.geoJSON(f).getBounds().getCenter();L.marker([c.lat-.012,c.lng],{icon:L.divIcon({className:'',html:'<div class="pulse" style="background:#e30613;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:12px;box-shadow:0 0 0 3px #fff8">⚠</div>',iconSize:[22,22]})}).bindPopup(`<b>${esc(m.n)}</b><br><b>Seguridad:</b> ${esc(m.seg)}${m.tema?`<br><b>Tema:</b> ${esc(m.tema)}`:''}`).addTo(mp)}}});
+  const b=L.geoJSON({type:'FeatureCollection',features:feats.length?feats:GEO.features}).getBounds();if(b.isValid())mp.fitBounds(b,{padding:[10,10]});
+  setTimeout(()=>mp.invalidateSize(),250)}
+function capasSel(){const o={};$('capas').querySelectorAll('button').forEach(b=>{if(b.classList.contains('on'))o[b.dataset.l]=1});return o}
+$('capas').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;b.classList.toggle('on');mkMap('mapa',null,capasSel())};
+$('mleg').innerHTML='<b>Candidatos registrados</b><br><i style="background:#94a3b8"></i>0 <i style="background:#2f8fe0"></i>1-2 <i style="background:#09539f"></i>3-4 <i style="background:#062e63"></i>5+';
+
+/* ===== Análisis del territorio (ventana emergente) ===== */
+let TD=null,TH=null;
+async function cargaT(){if(TD)return;try{[TD,TH]=await Promise.all([fetch('../datos.json').then(r=>r.json()),fetch('../historia.json').then(r=>r.json())])}catch(e){TD={mun:[],DG:{}};TH={muni:[]}}}
+const N=v=>v==null||v===''?'—':Number(v).toLocaleString('es-GT');
+const normM=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s*\(.*\)/,'').trim();
+async function analisis(mun){await cargaT();const isD=!mun;const m=isD?null:TD.mun.find(x=>normM(x.n)===normM(mun));const h=(TH.muni||[]).find(x=>normM(x[0])===normM(isD?'':mun));const G=TD.DG||{};
+  const regs=C.filter(c=>!c.archivado&&DEP(c)==='Guatemala'&&(isD||normM(c.municipio)===normM(mun)));
+  if(!isD&&!m&&!h){toast('Todavía no hay análisis de '+mun);return}
+  const d=isD?{pad:G.pad,muj:G.muj,hom:G.hom,vot:G.vot,novot:G.novot,part:G.part,meta1:G.meta1}:m||{};
+  const tile=(c,v,t)=>`<div class="kpi ${c}"><b>${v}</b><span>${t}</span></div>`;
+  const pm=d.pad&&d.muj?Math.round(100*d.muj/d.pad):null;
+  const row=(k,v)=>v?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:'';
+  const vam=h?`<table><thead><tr><th>Elección municipal</th><th class="num">Votos de Vamos</th><th class="num">%</th><th class="num">Lugar</th><th>Ganó</th></tr></thead><tbody><tr><td>2019</td><td class="num">${N(h[1])}</td><td class="num">${h[2]}%</td><td class="num">${h[3]}°</td><td>${esc(h[4])} (${esc(h[5])})</td></tr><tr><td>2023</td><td class="num">${N(h[6])}</td><td class="num">${h[7]}%</td><td class="num">${h[8]}°</td><td>${esc(h[9])} (${esc(h[10])})</td></tr></tbody></table><p class="hint">Cargos municipales electos con Vamos: ${h[11]||0} en 2019 y ${h[12]||0} en 2023.</p>`:'';
+  const bars2=(isD?(TD.mun||[]).slice().sort((a,b)=>b.pad-a.pad).slice(0,8):[]);const mx=Math.max(1,...bars2.map(x=>x.pad));
+  $('md').className='md';$('md').innerHTML=`<div class="mh"><img src="../logo.png" alt="" style="padding:8px;object-fit:contain"><div><h2>${isD?'Distrito de Guatemala':esc(mun)}</h2><p>Análisis del territorio · padrón y elecciones 2023 (TSE)</p></div><button class="mx" onclick="cerrar()" aria-label="Cerrar">×</button></div>
+  <div class="mb"><div id="amap" class="map sm"></div><div class="kpis" style="margin-top:12px">${tile('k1',N(d.pad),'empadronados')}${tile('k2',pm!=null?pm+'%':'—','mujeres en el padrón')}${tile('k3',d.part!=null?d.part+'%':'—','participación 2023')}${tile('k5',N(d.novot),'no votaron en 2023')}${tile('k4',N(d.meta1),'meta de votos de búsqueda')}${tile('k1',regs.length,'candidatos registrados aquí')}</div>
+  ${isD?`<h3>Padrón por municipio</h3><div class="bars">${bars2.map((x,i)=>`<div><span>${esc(x.n)}</span><i style="width:${100*x.pad/mx}%;animation-delay:${i*.05}s"></i><em>${Math.round(x.pad/1000)}k</em></div>`).join('')}</div>
+    ${G.edades?`<h3 style="margin-top:14px">Padrón por edad</h3><div class="bars">${G.edades.map((e,i)=>`<div><span>${esc(e[0])} años</span><i style="width:${e[2]*3}%;animation-delay:${i*.05}s;background:linear-gradient(90deg,#e30613,#ff6b72)"></i><em>${e[2]}%</em></div>`).join('')}</div>`:''}
+    <dl class="dl" style="margin-top:14px">${row('Diputados en juego',G.curules)}${row('Votos de Vamos en 2023 (diputados)',G.vamos2023?N(G.vamos2023):'')}${row('Votos para ganar cada diputado (aprox.)',G.corte?N(G.corte):'')}</dl>`
+   :`<dl class="dl">${row('Quién gobierna',d.alcalde)}${row('Seguridad',d.seg)}${row('Agua',d.agua)}${row('Drenajes',d.dren)}${row('Tema principal',d.tema)}${row('Oportunidad',d.opo)}</dl>`}
+  ${vam?`<h3 style="margin-top:16px">Cómo le fue a Vamos aquí</h3>${vam}`:''}
+  <h3 style="margin-top:16px">Candidatos de Vamos registrados</h3>${regs.length?`<div class="plist">${regs.map(c=>`<div data-id="${c.id}" style="cursor:pointer"><span><b>${esc(nom(c))}</b><br><small class="hint">${esc(c.cargo)}${c.municipio&&isD?' · '+esc(c.municipio):''}</small></span>${estB(c)}</div>`).join('')}</div>`:'<p class="hint">Todavía no hay candidatos registrados aquí.</p>'}
+  <p class="hint" style="margin-top:14px">Fuente: análisis de la app del equipo del Distrito de Guatemala (TSE 2023, padrón y PDF del equipo).</p></div>
+  <div class="mf"><button class="btn sec" onclick="print()">🖨 Imprimir</button><button class="btn blue" onclick="cerrar()">Cerrar</button></div>`;
+  $('ov').classList.add('on');setTimeout(()=>mkMap('amap',isD?null:mun),120)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-an]');if(b){e.stopPropagation();analisis(b.dataset.an||'')}},true);
+/* permisos */
+$('pAdd').onclick=async()=>{let u=$('pU').value.trim().toLowerCase();if(!u)return;if(!u.includes('@'))u+=DOM;if(u===ADMIN)return toast('El administrador ya tiene todos los permisos');try{const nv=$('pN').value;await db.doc('permisos/'+u).set({nivel:nv,dado:Date.now(),por:ME.email});$('pU').value='';toast((nv==='ver'?'Solo ver: ':'Hacer de todo: ')+u.replace(DOM,''),'ok');bit((nv==='ver'?'Dio solo ver a ':'Dio hacer de todo a ')+u.replace(DOM,''),{})}catch(e){toast('No se pudo dar el permiso','bad')}};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-quita]');if(!b)return;const u=b.dataset.quita;if(!(await confirmar('Quitar permiso',`${u.replace(DOM,'')} vuelve al nivel normal: ve y registra.`,'Quitar',true)))return;await db.doc('permisos/'+u).delete();toast('Permiso quitado','ok');bit('Quitó permiso a '+u.replace(DOM,''),{})});
+/* exportar */
+function expCSV(l,fn){const cols=['Casilla','Nombres','Apellidos','Sexo','Edad','Cargo','Departamento','Distrito','Municipio','Profesión','Sector','Estado','Papelería %','Teléfono','Correo','DPI','Registrado por','Fecha de registro'];
+  const rows=l.map(c=>{const p=PRIV[c.id]||{};return [c.casilla,c.nombres,c.apellidos,c.sexo,edad(c.nac),c.cargo,DEP(c),c.distrito,c.municipio,c.profesion,c.sector,(EST.find(e=>e[0]===(c.estado||'prop'))||EST[0])[1]+(c.archivado?' (archivado)':''),avance(c),isEd()?p.tel:'',isEd()?p.correo:'',isEd()&&p.dpi?"'"+p.dpi:'',(c.creadoPor||'').replace(DOM,''),fch(c.creado)]});
+  const csv='\ufeff'+[cols,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=fn;a.click();toast('Archivo descargado','ok')}
+$('exp').onclick=()=>expCSV(lista(),'Candidatos_Vamos_2027.csv');
+
+const URLR='https://mariosigsa-art.github.io/quipo-2027-marca-Public/registro/';
+const STEPS={and:[['Escanea el código QR','Abre la cámara del teléfono y apunta al código. Toca el enlace que aparece. También puedes abrir el enlace que te mandaron por WhatsApp.','img/m1.jpg'],['Ábrelo en Chrome','Si se abre en otra app, toca los tres puntos y elige "Abrir en Chrome".','img/m2.jpg'],['Toca el menú ⋮','Arriba a la derecha, toca los tres puntos.','img/m3.jpg'],['Elige "Agregar a la pantalla principal"','También puede decir "Instalar app". Confirma con "Instalar".','img/m4.jpg'],['Entra con tu usuario','Busca el ícono de Vamos en tu teléfono, ábrelo y escribe tu usuario y contraseña.','img/m5.jpg']],
+ ios:[['Escanea el código QR','Abre la cámara y apunta al código. Toca el enlace amarillo.','img/m1.jpg'],['Ábrelo en Safari','En iPhone la instalación se hace desde Safari.','img/m2.jpg'],['Toca Compartir','Es el cuadro con la flecha hacia arriba, abajo en el centro.','img/i3.jpg'],['Elige "Agregar a inicio"','Baja en la lista, toca "Agregar a inicio" y luego "Agregar".','img/i4.jpg'],['Entra con tu usuario','Abre el ícono de Vamos y escribe tu usuario y contraseña.','img/m5.jpg']],
+ pc:[['Abre el enlace en Chrome','Copia el enlace o escanea el QR con el teléfono y envíatelo.','img/p1.jpg'],['Toca el ícono de instalar','En la barra de direcciones, a la derecha, aparece un monitor con una flecha. Tócalo y elige "Instalar".','img/p2.jpg'],['Úsala como programa','Queda en el escritorio y en el menú de inicio con el logo de Vamos.','img/p3.jpg']]};
+function pasos(t){$('iTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('iSteps').innerHTML=STEPS[t].map((p,i)=>`<div class="istep" style="animation:pop .45s ${i*.08}s both"><div><h3><span class="n">${i+1}</span>${esc(p[0])}</h3><p style="margin:0">${esc(p[1])}</p></div><img src="${p[2]}" alt="${esc(p[0])}" loading="lazy"></div>`).join('')}
+$('iTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)pasos(b.dataset.t)};pasos(/iphone|ipad/i.test(navigator.userAgent)?'ios':/android/i.test(navigator.userAgent)?'and':'pc');
+$('shr').onclick=()=>{const t='App de Registro de Candidatos de Vamos 2027. Ábrela e instálala: '+URLR;if(navigator.share)navigator.share({title:'Registro de Candidatos Vamos',text:t,url:URLR}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+/* ingreso */
+$('lgEye').onclick=()=>{const p=$('lgP');p.type=p.type==='password'?'text':'password'};
+$('lgForm').onsubmit=async e=>{e.preventDefault();let u=$('lgU').value.trim().toLowerCase();if(!u.includes('@'))u+=DOM;$('lgBtn').textContent='Entrando…';$('lgErr').textContent='';
+  try{await firebase.auth().signInWithEmailAndPassword(u,$('lgP').value)}catch(err){$('lgBtn').textContent='Entrar';$('lgErr').textContent=/network/.test(err.code||'')?'Sin internet: revisa tu conexión.':'Usuario o contraseña incorrectos.';const f=$('lgForm');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}};
+function escuchar(){unsubs.forEach(u=>u());unsubs=[];
+  unsubs.push(db.collection('candidatos').onSnapshot(s=>{C=s.docs.map(d=>({id:d.id,...d.data()}));if(MAPS.mapa&&$('v-mapa').classList.contains('on'))mkMap('mapa',null,capasSel());render()},e=>toast('Sin acceso a los candidatos. Avisa al administrador.','bad')));
+  if(isEd())unsubs.push(db.collection('candidatos_priv').onSnapshot(s=>{PRIV={};s.docs.forEach(d=>PRIV[d.id]=d.data())},()=>{}));
+  if(isAd()){unsubs.push(db.collection('permisos').onSnapshot(s=>{PERM=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
+    unsubs.push(db.collection('bitacora').orderBy('t','desc').limit(200).onSnapshot(s=>{$('bit').innerHTML=s.docs.map(d=>{const b=d.data();return `<tr><td>${new Date(b.t).toLocaleString('es-GT',{dateStyle:'short',timeStyle:'short'})}</td><td>${esc((b.u||'').replace(DOM,''))}</td><td>${esc(b.acc)}</td><td>${esc(b.cand||'')}</td></tr>`}).join('')||'<tr><td colspan="4">Sin cambios todavía.</td></tr>'}))}}
+if(window.firebase){FB=firebase.initializeApp({apiKey:"AIzaSyDo1hX7O4JcqW7GeABMKMQP5cQ7pH87UVo",authDomain:"equipo-2027-distrito-gua-4f335.firebaseapp.com",projectId:"equipo-2027-distrito-gua-4f335",storageBucket:"equipo-2027-distrito-gua-4f335.firebasestorage.app",messagingSenderId:"564351414957",appId:"1:564351414957:web:49cba14f831c5598708c24"});
+  firebase.auth().onAuthStateChanged(async us=>{if(!us){ME=null;$('login').classList.remove('out');unsubs.forEach(u=>u());return}
+    ME=us;db=firebase.firestore();ROL=us.email===ADMIN?'a':'r';if(ROL!=='a'){try{const p=await db.doc('permisos/'+us.email).get();if(p.exists)ROL=p.data().nivel==='ver'?'v':'e'}catch(e){}}
+    $('login').classList.add('out');$('lgP').value='';$('lgBtn').textContent='Entrar';
+    $('who').innerHTML=`<span>👤 <b>${esc(us.email.replace(DOM,''))}</b> <span class="rol ${ROL==='a'?'':ROL}">${NIV[ROL]}</span></span><button id="salir">Salir</button>`;$('salir').onclick=()=>firebase.auth().signOut();
+    navs();escuchar();go((location.hash||'#panel').slice(1))})}
+else{$('lgErr').textContent='Sin conexión. Abre la app con internet la primera vez.'}
+navs();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

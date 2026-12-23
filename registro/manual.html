@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de instalación · Registro de Candidatos Vamos</title><meta name="robots" content="noindex">
+<link rel="icon" href="../icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font:15px/1.55 Inter,Arial,sans-serif;background:#eef3fa;color:#0c1f3f}
+.st{height:5px;background:linear-gradient(90deg,#09539f 0 70%,#fff 70% 78%,#e30613 78%)}
+header{background:linear-gradient(120deg,#041f45,#09539f 60%,#0b6bc7);color:#fff;padding:28px 20px;display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:left}
+header img{width:84px;height:84px;background:#fff;border-radius:20px;padding:6px;object-fit:contain}
+h1,h2,h3{font-family:Outfit,Arial,sans-serif;margin:0}header h1{font-size:28px}header p{margin:4px 0 0;opacity:.85}
+main{max-width:900px;margin:0 auto;padding:20px 16px 40px}
+.card{background:#fff;border:1px solid #dde6f2;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 10px 30px #062e6314}
+.qr{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.qr img{width:190px;border-radius:14px}
+.url{font-weight:700;color:#09539f;word-break:break-all}
+h2{font-size:22px;margin:26px 0 12px;display:flex;align-items:center;gap:10px}h2 span{background:#e30613;color:#fff;border-radius:10px;padding:3px 12px;font-size:15px}
+.s{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px;align-items:center;page-break-inside:avoid}
+.s h3{font-size:17px;display:flex;gap:10px;align-items:center}.s h3 b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#09539f;color:#fff}
+.s img{width:100%;border-radius:14px;border:1px solid #dde6f2}
+.tip{background:#fef3c7;border-radius:12px;padding:12px 14px}
+footer{text-align:center;font-size:12px;color:#5a6b88;padding:10px}
+.pb{display:inline-block;background:#e30613;color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;text-decoration:none}
+@media(max-width:640px){.s{grid-template-columns:1fr}}
+@media print{.pb{display:none}body{background:#fff}.card{box-shadow:none}h2{page-break-before:auto}}
+</style></head><body><div class="st"></div>
+<header><img src="../logo.png" alt="Vamos"><div><h1>Manual de instalación</h1><p>App de Registro de Candidatos · Partido Vamos 2027</p></div></header>
+<main>
+<div class="card qr"><img src="qr-registro.png" alt="QR de la app"><div style="flex:1;min-width:230px"><h3>Escanea o abre este enlace</h3><p class="url">mariosigsa-art.github.io/quipo-2027-marca-Public/registro/</p><p>Es gratis y no se descarga de ninguna tienda. Funciona en Android, iPhone y computadora.</p><button class="pb" onclick="print()">🖨 Imprimir o guardar en PDF</button></div></div>
+<div class="card tip">🔑 <b>Antes de empezar:</b> pide tu <b>usuario y contraseña</b> al administrador. Es el mismo usuario de la app del equipo. No lo compartas: cada cambio queda registrado con tu nombre.</div>
+<div id="out"></div>
+<div class="card"><h3>¿Qué puedo hacer en la app?</h3><ul><li><b>Registro:</b> inscribir un candidato nuevo en 4 pasos.</li><li><b>Buscar:</b> encontrar candidatos por nombre, cargo, departamento o estado.</li><li><b>General:</b> ver el consolidado y las estadísticas (por ejemplo, todos los alcaldes de un departamento).</li><li><b>Mapa:</b> ver candidatos, oportunidades y problemas por municipio.</li></ul><p>Solo el administrador o quien tenga permiso puede editar o archivar candidatos.</p></div>
+</main>
+<footer>Realizado por MSc. Mario Pacheco<br>© 2026 MSc. Mario Pacheco. Todos los derechos reservados.</footer>
+<script>
+const S=[['📱 Android (Chrome)',[['Escanea el código QR','Abre la cámara del teléfono, apunta al código y toca el enlace. También puedes abrir el enlace que te mandaron por WhatsApp.','img/m1.jpg'],['Ábrelo en Chrome','Si se abre en otra aplicación, toca los tres puntos y elige "Abrir en Chrome".','img/m2.jpg'],['Toca el menú ⋮','Arriba a la derecha, toca los tres puntos.','img/m3.jpg'],['Elige "Agregar a la pantalla principal"','También puede decir "Instalar app". Confirma con "Instalar".','img/m4.jpg'],['Entra con tu usuario','Busca el ícono de Vamos en tu teléfono, ábrelo y escribe tu usuario y contraseña.','img/m5.jpg']]],
+['🍎 iPhone (Safari)',[['Escanea el código QR','Abre la cámara, apunta al código y toca el enlace amarillo.','img/m1.jpg'],['Ábrelo en Safari','En iPhone la instalación se hace desde Safari.','img/m2.jpg'],['Toca Compartir','Es el cuadro con la flecha hacia arriba, en la barra de abajo.','img/i3.jpg'],['Elige "Agregar a inicio"','Baja en la lista, toca "Agregar a inicio" y luego "Agregar".','img/i4.jpg'],['Entra con tu usuario','Abre el ícono de Vamos y escribe tu usuario y contraseña.','img/m5.jpg']]],
+['💻 Computadora (Chrome o Edge)',[['Abre el enlace','Escribe o pega el enlace en Chrome o Edge.','img/p1.jpg'],['Toca el ícono de instalar','En la barra de direcciones, a la derecha, toca el ícono ⊕ y elige "Instalar".','img/p2.jpg'],['Úsala como programa','Queda en el escritorio y en el menú de inicio con el logo de Vamos.','img/p3.jpg']]]];
+document.getElementById('out').innerHTML=S.map(([t,l])=>`<h2><span>${t}</span></h2>`+l.map((p,i)=>`<div class="card s"><div><h3><b>${i+1}</b>${p[0]}</h3><p>${p[1]}</p></div><img src="${p[2]}" alt="${p[0]}"></div>`).join('')).join('');
+</script></body></html>
