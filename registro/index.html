@@ -225,7 +225,7 @@ tr.r-er td{background:light-dark(#fff1f2,#3b1520)!important}tr.r-du td{backgroun
   <section class="view" id="v-permisos">
     <div class="top"><div><h1>Permisos</h1><p>Solo el administrador ve esta ventana.</p></div></div>
     <div class="two"><div class="card"><h3>Dar permiso a un usuario</h3>
-      <div class="plist" style="margin-bottom:10px"><div><span><b>✍ Registrar y ver</b><br><small class="hint">Entra, registra candidatos, busca y ve fichas, General y Mapa. No edita ni borra. Es el permiso normal: todo usuario nuevo lo tiene.</small></span></div><div><span><b>⭐ Hacer de todo</b><br><small class="hint">Además edita, cambia estado, archiva, borra, ve teléfono y DPI y descarga con datos de contacto.</small></span></div></div>
+      <div class="plist" style="margin-bottom:10px"><div><span><b>✍ Registrar y ver</b><br><small class="hint">Entra, registra candidatos, busca y ve fichas, General y Mapa. No edita ni borra. Es el permiso normal: todo usuario nuevo lo tiene.</small></span></div><div><span><b>⭐ Hacer de todo</b><br><small class="hint">Además edita, cambia estado, archiva, borra, ve teléfono y DPI y descarga con datos de contacto. La carga masiva queda solo para el administrador.</small></span></div></div>
       <label>Usuario</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pU" placeholder="ej.: juan" style="flex:1;min-width:140px"><select id="pN" style="width:auto"><option value="todo">⭐ Hacer de todo</option><option value="registra">✍ Registrar y ver</option></select><button class="btn" id="pAdd">Guardar</button></div>
       <p class="hint">Primero crea el usuario en Firebase: desde ese momento ya puede registrar y ver. Aquí solo le das "Hacer de todo".</p></div>
       <div class="card"><h3>Usuarios con permiso asignado</h3><div class="plist" id="pList"></div></div></div>
@@ -242,7 +242,7 @@ tr.r-er td{background:light-dark(#fff1f2,#3b1520)!important}tr.r-du td{backgroun
     <div class="top"><div><h1>Cómo funciona</h1><p>Permisos y buenas prácticas</p></div></div>
     <div class="two">
       <div class="card"><h3>Quién puede hacer qué</h3><table><thead><tr><th>Acción</th><th>Registrar y ver</th><th>Hacer de todo</th><th>Administrador</th></tr></thead><tbody>
-        <tr><td>Buscar, ver fichas, General y Mapa</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Registrar candidatos</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Carga masiva desde Excel</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Descargar Excel y PDF</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Ver teléfono, DPI y dirección</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Editar, cambiar estado y archivar</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Borrar</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Dar permisos y ver bitácora</td><td>—</td><td>—</td><td>✔</td></tr></tbody></table></div>
+        <tr><td>Buscar, ver fichas, General y Mapa</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Registrar candidatos</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Carga masiva desde Excel</td><td>—</td><td>—</td><td>✔</td></tr><tr><td>Descargar Excel y PDF</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Ver teléfono, DPI y dirección</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Editar, cambiar estado y archivar</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Borrar</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Dar permisos y ver bitácora</td><td>—</td><td>—</td><td>✔</td></tr></tbody></table></div>
       <div class="card"><h3>Estados del candidato</h3><div id="estAy"></div><h3 style="margin-top:14px">Recomendaciones</h3><ul style="margin:0;padding-left:18px"><li>Revisa duplicados: la app avisa si ya existe alguien con el mismo nombre o DPI.</li><li>Pide la foto de frente, fondo claro.</li><li>Usa "Archivar" en lugar de borrar: así queda historial.</li><li>No compartas tu usuario: cada cambio queda en la bitácora con tu nombre.</li></ul></div>
     </div>
   </section>
@@ -507,7 +507,7 @@ function mPreview(){const ok=MROWS.filter(r=>!r.err.length&&!r.dup),er=MROWS.fil
   <div class="pbar" id="mBar" hidden><i></i></div>
   <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn ghost" id="mCan" type="button">Cancelar</button><button class="btn" id="mGo" type="button" ${ok.length||du.length?'':'disabled'}>✔ Subir candidatos</button></div>`;
   $('mCan').onclick=()=>{MROWS=[];$('mPrev').innerHTML=''};
-  $('mGo').onclick=async()=>{const sub=MROWS.filter(r=>!r.err.length&&(!r.dup||$('mDup')?.checked));if(!sub.length)return toast('No hay filas para subir','bad');
+  $('mGo').onclick=async()=>{if(!isAd())return toast('Solo el administrador puede hacer carga masiva','bad');const sub=MROWS.filter(r=>!r.err.length&&(!r.dup||$('mDup')?.checked));if(!sub.length)return toast('No hay filas para subir','bad');
     if(!(await confirmar('Subir candidatos',`Se registrarán ${sub.length} candidato${sub.length>1?'s':''}. ¿Continuar?`,'Subir')))return;
     $('mGo').disabled=true;$('mBar').hidden=false;const bar=$('mBar').firstElementChild;let hechos=0;const t=Date.now();
     try{for(let i=0;i<sub.length;i+=200){const b=db.batch();sub.slice(i,i+200).forEach((r,j)=>{const o=r.o,ref=db.collection('candidatos').doc();
@@ -562,7 +562,7 @@ if(window.firebase){FB=firebase.initializeApp({apiKey:"AIzaSyDo1hX7O4JcqW7GeABMK
     ME=us;db=firebase.firestore();ROL=ADMINS.includes(us.email)?'a':'r';if(ROL!=='a'){try{const p=await db.doc('permisos/'+us.email).get();if(p.exists&&p.data().nivel==='todo')ROL='e'}catch(e){}}
     $('login').classList.add('out');$('lgP').value='';$('lgBtn').textContent='Entrar';
     $('who').innerHTML=`<span>👤 <b>${esc(us.email.replace(DOM,''))}</b> <span class="rol ${ROL==='a'?'':ROL}">${NIV[ROL]}</span></span><button id="salir">Salir</button>`;$('salir').onclick=()=>firebase.auth().signOut();
-    navs();$('masivo').hidden=!isEd();escuchar();go((location.hash||'#panel').slice(1))})}
+    navs();$('masivo').hidden=!isAd();escuchar();go((location.hash||'#panel').slice(1))})}
 else{$('lgErr').textContent='Sin conexión. Abre la app con internet la primera vez.'}
 navs();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
