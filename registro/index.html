@@ -251,7 +251,7 @@ td.num,th.num{text-align:center}tfoot td{font-weight:800;background:light-dark(#
 <script>
 'use strict';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ADMIN='admin@equipo2027.gt',DOM='@equipo2027.gt';
+const ADMINS=['admin@equipo2027.gt','mario.sigsa@gmail.com'],ADMIN=ADMINS[0],DOM='@equipo2027.gt';
 const CARGOS=['Presidente','Vicepresidente','Diputado por lista nacional','Diputado distrital','Diputado al Parlacen','Alcalde','Síndico','Concejal','Síndico suplente','Concejal suplente'];
 const DIST=['Lista nacional','Parlacen','Distrito Central','Distrito de Guatemala','Alta Verapaz','Baja Verapaz','Chimaltenango','Chiquimula','El Progreso','Escuintla','Huehuetenango','Izabal','Jalapa','Jutiapa','Petén','Quetzaltenango','Quiché','Retalhuleu','Sacatepéquez','San Marcos','Santa Rosa','Sololá','Suchitepéquez','Totonicapán','Zacapa'];
 const DEPS=['Guatemala','Alta Verapaz','Baja Verapaz','Chimaltenango','Chiquimula','El Progreso','Escuintla','Huehuetenango','Izabal','Jalapa','Jutiapa','Petén','Quetzaltenango','Quiché','Retalhuleu','Sacatepéquez','San Marcos','Santa Rosa','Sololá','Suchitepéquez','Totonicapán','Zacapa'];
@@ -432,7 +432,7 @@ async function analisis(mun){await cargaT();const isD=!mun;const m=isD?null:TD.m
   $('ov').classList.add('on');setTimeout(()=>mkMap('amap',isD?null:mun),120)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-an]');if(b){e.stopPropagation();analisis(b.dataset.an||'')}},true);
 /* permisos */
-$('pAdd').onclick=async()=>{let u=$('pU').value.trim().toLowerCase();if(!u)return;if(!u.includes('@'))u+=DOM;if(u===ADMIN)return toast('El administrador ya tiene todos los permisos');try{const nv=$('pN').value;await db.doc('permisos/'+u).set({nivel:nv,dado:Date.now(),por:ME.email});$('pU').value='';toast((nv==='todo'?'Hacer de todo: ':'Registrar y ver: ')+u.replace(DOM,''),'ok');bit((nv==='todo'?'Dio hacer de todo a ':'Dejó en registrar y ver a ')+u.replace(DOM,''),{})}catch(e){toast('No se pudo dar el permiso','bad')}};
+$('pAdd').onclick=async()=>{let u=$('pU').value.trim().toLowerCase();if(!u)return;if(!u.includes('@'))u+=DOM;if(ADMINS.includes(u))return toast('El administrador ya tiene todos los permisos');try{const nv=$('pN').value;await db.doc('permisos/'+u).set({nivel:nv,dado:Date.now(),por:ME.email});$('pU').value='';toast((nv==='todo'?'Hacer de todo: ':'Registrar y ver: ')+u.replace(DOM,''),'ok');bit((nv==='todo'?'Dio hacer de todo a ':'Dejó en registrar y ver a ')+u.replace(DOM,''),{})}catch(e){toast('No se pudo dar el permiso','bad')}};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-quita]');if(!b)return;const u=b.dataset.quita;if(!(await confirmar('Quitar permiso',`${u.replace(DOM,'')} vuelve al permiso normal: registrar y ver.`,'Quitar',true)))return;await db.doc('permisos/'+u).delete();toast('Permiso quitado','ok');bit('Quitó permiso a '+u.replace(DOM,''),{})});
 /* exportar */
 function filas(l){const con=isEd();const cols=['Casilla','Nombres','Apellidos','Sexo','Edad','Cargo','Departamento','Distrito','Municipio','Profesión','Sector','Estado','Papelería %'].concat(con?['Teléfono','Correo','DPI']:[]).concat(['Registrado por','Fecha de registro']);
@@ -474,7 +474,7 @@ function escuchar(){unsubs.forEach(u=>u());unsubs=[];
     unsubs.push(db.collection('bitacora').orderBy('t','desc').limit(200).onSnapshot(s=>{$('bit').innerHTML=s.docs.map(d=>{const b=d.data();return `<tr><td>${new Date(b.t).toLocaleString('es-GT',{dateStyle:'short',timeStyle:'short'})}</td><td>${esc((b.u||'').replace(DOM,''))}</td><td>${esc(b.acc)}</td><td>${esc(b.cand||'')}</td></tr>`}).join('')||'<tr><td colspan="4">Sin cambios todavía.</td></tr>'}))}}
 if(window.firebase){FB=firebase.initializeApp({apiKey:"AIzaSyDo1hX7O4JcqW7GeABMKMQP5cQ7pH87UVo",authDomain:"equipo-2027-distrito-gua-4f335.firebaseapp.com",projectId:"equipo-2027-distrito-gua-4f335",storageBucket:"equipo-2027-distrito-gua-4f335.firebasestorage.app",messagingSenderId:"564351414957",appId:"1:564351414957:web:49cba14f831c5598708c24"});
   firebase.auth().onAuthStateChanged(async us=>{if(!us){ME=null;$('login').classList.remove('out');unsubs.forEach(u=>u());return}
-    ME=us;db=firebase.firestore();ROL=us.email===ADMIN?'a':'r';if(ROL!=='a'){try{const p=await db.doc('permisos/'+us.email).get();if(p.exists&&p.data().nivel==='todo')ROL='e'}catch(e){}}
+    ME=us;db=firebase.firestore();ROL=ADMINS.includes(us.email)?'a':'r';if(ROL!=='a'){try{const p=await db.doc('permisos/'+us.email).get();if(p.exists&&p.data().nivel==='todo')ROL='e'}catch(e){}}
     $('login').classList.add('out');$('lgP').value='';$('lgBtn').textContent='Entrar';
     $('who').innerHTML=`<span>👤 <b>${esc(us.email.replace(DOM,''))}</b> <span class="rol ${ROL==='a'?'':ROL}">${NIV[ROL]}</span></span><button id="salir">Salir</button>`;$('salir').onclick=()=>firebase.auth().signOut();
     navs();escuchar();go((location.hash||'#panel').slice(1))})}
