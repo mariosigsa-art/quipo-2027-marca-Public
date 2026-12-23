@@ -15,6 +15,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -149,14 +152,14 @@ td.num,th.num{text-align:center}tfoot td{font-weight:800;background:light-dark(#
   </section>
 
   <section class="view" id="v-catalogo">
-    <div class="top"><div><h1>Buscar candidatos</h1><p id="cCount"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" id="vista"><button class="on" data-v="g">Tarjetas</button><button data-v="t">Tabla</button></div><button class="btn sec" id="exp" hidden>⬇ Excel</button><button class="btn" data-go="nuevo">＋ Registrar</button></div></div>
+    <div class="top"><div><h1>Buscar candidatos</h1><p id="cCount"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" id="vista"><button class="on" data-v="g">Tarjetas</button><button data-v="t">Tabla</button></div><button class="btn sec" id="exp">⬇ Excel</button><button class="btn sec" id="expP">⬇ PDF</button><button class="btn" data-go="nuevo">＋ Registrar</button></div></div>
     <div class="filters"><input class="q" id="fQ" placeholder="Buscar por nombre, municipio, profesión…" type="search"><select id="fCargo"></select><select id="fDist"></select><select id="fEst"></select><select id="fOrd"><option value="r">Más recientes</option><option value="n">Nombre A-Z</option><option value="c">Casilla</option><option value="a">Avance de papelería</option></select></div>
     <label class="lock" id="archWrap" hidden><input type="checkbox" id="fArch" style="width:auto"> Mostrar archivados</label>
     <div id="cat"></div>
   </section>
 
   <section class="view" id="v-resumen">
-    <div class="top"><div><h1>General de registros</h1><p id="rSub">Filtra por cargo, departamento y municipio</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn blue" id="rAn" data-an="">📊 Análisis del territorio</button><button class="btn sec" id="rPrint">🖨 Imprimir</button><button class="btn sec" id="rExp">⬇ Excel</button></div></div>
+    <div class="top"><div><h1>General de registros</h1><p id="rSub">Filtra por cargo, departamento y municipio</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn blue" id="rAn" data-an="">📊 Análisis del territorio</button><button class="btn sec" id="rExp">⬇ Excel</button><button class="btn sec" id="rPdf">⬇ PDF</button></div></div>
     <div class="card"><div class="filters" style="grid-template-columns:repeat(5,minmax(0,1fr));margin:0"><select id="rCargo"></select><select id="rDep"></select><select id="rMun"></select><select id="rEst"></select><select id="rSexo"><option value="">Mujeres y hombres</option><option>Mujer</option><option>Hombre</option></select></div>
       <div class="chips2" id="rQuick"></div></div>
     <div class="kpis" id="rK"></div>
@@ -216,9 +219,9 @@ td.num,th.num{text-align:center}tfoot td{font-weight:800;background:light-dark(#
   <section class="view" id="v-permisos">
     <div class="top"><div><h1>Permisos</h1><p>Solo el administrador ve esta ventana.</p></div></div>
     <div class="two"><div class="card"><h3>Dar permiso a un usuario</h3>
-      <div class="plist" style="margin-bottom:10px"><div><span><b>👁 Solo ver</b><br><small class="hint">Entra, busca y ve fichas y el General. No registra ni cambia nada.</small></span></div><div><span><b>⭐ Hacer de todo</b><br><small class="hint">Registra, edita, cambia estado, archiva, borra y ve teléfono y DPI.</small></span></div><div><span><b>✍ Ve y registra</b> (sin permiso asignado)<br><small class="hint">Lo normal para el equipo: ve y registra, pero no edita ni borra.</small></span></div></div>
-      <label>Usuario</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pU" placeholder="ej.: juan" style="flex:1;min-width:140px"><select id="pN" style="width:auto"><option value="ver">👁 Solo ver</option><option value="todo">⭐ Hacer de todo</option></select><button class="btn" id="pAdd">Guardar</button></div>
-      <p class="hint">Primero crea el usuario en Firebase; aquí solo le das el permiso.</p></div>
+      <div class="plist" style="margin-bottom:10px"><div><span><b>✍ Registrar y ver</b><br><small class="hint">Entra, registra candidatos, busca y ve fichas, General y Mapa. No edita ni borra. Es el permiso normal: todo usuario nuevo lo tiene.</small></span></div><div><span><b>⭐ Hacer de todo</b><br><small class="hint">Además edita, cambia estado, archiva, borra, ve teléfono y DPI y descarga con datos de contacto.</small></span></div></div>
+      <label>Usuario</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pU" placeholder="ej.: juan" style="flex:1;min-width:140px"><select id="pN" style="width:auto"><option value="todo">⭐ Hacer de todo</option><option value="registra">✍ Registrar y ver</option></select><button class="btn" id="pAdd">Guardar</button></div>
+      <p class="hint">Primero crea el usuario en Firebase: desde ese momento ya puede registrar y ver. Aquí solo le das "Hacer de todo".</p></div>
       <div class="card"><h3>Usuarios con permiso asignado</h3><div class="plist" id="pList"></div></div></div>
     <div class="card"><h3>Bitácora de cambios</h3><div class="scroll" style="max-height:45vh"><table><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Candidato</th></tr></thead><tbody id="bit"></tbody></table></div></div>
   </section>
@@ -232,8 +235,8 @@ td.num,th.num{text-align:center}tfoot td{font-weight:800;background:light-dark(#
   <section class="view" id="v-ayuda">
     <div class="top"><div><h1>Cómo funciona</h1><p>Permisos y buenas prácticas</p></div></div>
     <div class="two">
-      <div class="card"><h3>Quién puede hacer qué</h3><table><thead><tr><th>Acción</th><th>Solo ver</th><th>Ve y registra</th><th>Hace de todo</th><th>Administrador</th></tr></thead><tbody>
-        <tr><td>Buscar, ver fichas, General y Mapa</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Registrar candidatos</td><td>—</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Ver teléfono, DPI y dirección</td><td>—</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Editar, cambiar estado y archivar</td><td>—</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Borrar</td><td>—</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Dar permisos y ver bitácora</td><td>—</td><td>—</td><td>—</td><td>✔</td></tr></tbody></table></div>
+      <div class="card"><h3>Quién puede hacer qué</h3><table><thead><tr><th>Acción</th><th>Registrar y ver</th><th>Hacer de todo</th><th>Administrador</th></tr></thead><tbody>
+        <tr><td>Buscar, ver fichas, General y Mapa</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Registrar candidatos</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Descargar Excel y PDF</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Ver teléfono, DPI y dirección</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Editar, cambiar estado y archivar</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Borrar</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Dar permisos y ver bitácora</td><td>—</td><td>—</td><td>✔</td></tr></tbody></table></div>
       <div class="card"><h3>Estados del candidato</h3><div id="estAy"></div><h3 style="margin-top:14px">Recomendaciones</h3><ul style="margin:0;padding-left:18px"><li>Revisa duplicados: la app avisa si ya existe alguien con el mismo nombre o DPI.</li><li>Pide la foto de frente, fondo claro.</li><li>Usa "Archivar" en lugar de borrar: así queda historial.</li><li>No compartas tu usuario: cada cambio queda en la bitácora con tu nombre.</li></ul></div>
     </div>
   </section>
@@ -260,8 +263,8 @@ const ICON={panel:'M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z',catalo
 const VIEWS=[['panel','Inicio'],['nuevo','Registro'],['catalogo','Buscar'],['resumen','General'],['mapa','Mapa'],['permisos','Permisos'],['instalar','Instalar'],['ayuda','Ayuda']];
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[k]}"/></svg>`;
 let FB=null,db=null,ME=null,ROL='v',C=[],PRIV={},PERM=[],editId=null,step=0,fotoData='',vista='g',unsubs=[];
-const isEd=()=>ROL==='a'||ROL==='e',isAd=()=>ROL==='a',canReg=()=>ROL!=='v';
-const NIV={a:'Administrador',e:'Hace de todo',r:'Ve y registra',v:'Solo ver'};
+const isEd=()=>ROL==='a'||ROL==='e',isAd=()=>ROL==='a',canReg=()=>true;
+const NIV={a:'Administrador',e:'Hace de todo',r:'Registra y ve',v:'Registra y ve'};
 function toast(t,k=''){const d=document.createElement('div');d.className='toast '+k;d.textContent=t;$('toasts').appendChild(d);setTimeout(()=>{d.style.transition='opacity .4s';d.style.opacity=0;setTimeout(()=>d.remove(),400)},2800)}
 function confirmar(tit,txt,ok='Confirmar',peligro){return new Promise(r=>{$('md').className='md sm';$('md').innerHTML=`<div class="mb"><h2>${esc(tit)}</h2><p>${esc(txt)}</p></div><div class="mf"><button class="btn sec" id="cNo">Cancelar</button><button class="btn ${peligro?'':'blue'}" id="cSi">${esc(ok)}</button></div>`;$('ov').classList.add('on');$('cNo').onclick=()=>{cerrar();r(false)};$('cSi').onclick=()=>{cerrar();r(true)}})}
 function cerrar(){$('ov').classList.remove('on')}
@@ -289,14 +292,14 @@ function render(){const v=document.querySelector('.view.on')?.id;if(!v)return;
     $('kpis').innerHTML=[['k1',a.length,'candidatos registrados',''],['k2',a.length?Math.round(100*m/a.length):0,'son mujeres','%'],['k3',j,'jóvenes de 35 años o menos',''],['k4',ins,'aprobados o inscritos',''],['k5',pap,'de papelería completa (promedio)','%']].map(k=>`<div class="kpi ${k[0]}"><b data-v="${k[1]}" data-s="${k[3]}">0</b><span>${k[2]}</span></div>`).join('');countUp($('kpis'));
     const g=f=>a.reduce((o,c)=>{const k=f(c)||'Sin dato';o[k]=(o[k]||0)+1;return o},{});bars('bCargo',g(c=>c.cargo));bars('bDist',g(c=>c.distrito));bars('bEst',g(c=>(EST.find(e=>e[0]===(c.estado||'prop'))||EST[0])[1]));
     const u=[...a].sort((x,y)=>(y.creado||0)-(x.creado||0)).slice(0,6);$('ult').innerHTML=u.length?u.map(c=>`<div class="plist"><div style="cursor:pointer" data-id="${c.id}"><span><b>${esc(nom(c))}</b><br><small class="hint">${esc(c.cargo||'')} · ${esc(c.distrito||'')}</small></span>${estB(c)}</div></div>`).join(''):'<div class="empty" style="padding:10px"><svg class="ill" viewBox="0 0 220 150" fill="none"><rect x="30" y="40" width="160" height="100" rx="14" fill="#e6eefb"/><rect x="60" y="20" width="100" height="70" rx="8" fill="#fff" stroke="#09539f" stroke-width="3"/><path d="M80 45h60M80 58h45M80 71h52" stroke="#09539f" stroke-width="4" stroke-linecap="round"/><rect x="20" y="88" width="180" height="16" rx="8" fill="#09539f"/><circle cx="170" cy="40" r="18" fill="#e30613"/><path d="M162 40l6 6 10-11" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Aún no hay candidatos</b>Registra el primero.</div>'}
-  if(v==='v-catalogo'){const l=lista();$('cCount').textContent=`${l.length} de ${C.filter(c=>!c.archivado).length} candidatos`;$('exp').hidden=!isEd();$('archWrap').hidden=!isEd();
+  if(v==='v-catalogo'){const l=lista();$('cCount').textContent=`${l.length} de ${C.filter(c=>!c.archivado).length} candidatos`;$('archWrap').hidden=!isEd();
     if(!db){$('cat').innerHTML='<div class="grid">'+'<div class="sk"></div>'.repeat(6)+'</div>';return}
     if(!l.length){$('cat').innerHTML='<div class="card empty"><svg class="ill" viewBox="0 0 220 150" fill="none"><rect x="30" y="40" width="160" height="100" rx="14" fill="#e6eefb"/><rect x="60" y="20" width="100" height="70" rx="8" fill="#fff" stroke="#09539f" stroke-width="3"/><path d="M80 45h60M80 58h45M80 71h52" stroke="#09539f" stroke-width="4" stroke-linecap="round"/><rect x="20" y="88" width="180" height="16" rx="8" fill="#09539f"/><circle cx="170" cy="40" r="18" fill="#e30613"/><path d="M162 40l6 6 10-11" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>No hay candidatos con esos filtros</b>Prueba otra búsqueda o registra uno nuevo.</div>';return}
     $('cat').innerHTML=vista==='g'?'<div class="grid">'+l.map((c,i)=>`<div class="cc" data-id="${c.id}" style="animation-delay:${Math.min(i,12)*.04}s"><div class="ph">${c.foto?`<img src="${c.foto}" alt="" loading="lazy">`:`<span class="ini">${esc(ini(c))}</span>`}<span class="est">${estB(c)}</span>${c.casilla?`<span class="cas">#${esc(c.casilla)}</span>`:''}</div><div class="bd"><b>${esc(nom(c))}</b><small>${esc(c.cargo||'')}</small><small>${esc(c.distrito||'')}${c.municipio?' · '+esc(c.municipio):''}</small></div><div class="ft"><span>Papelería ${avance(c)}%</span><span class="prog"><i style="width:${avance(c)}%"></i></span></div></div>`).join('')+'</div>'
      :'<div class="scroll"><table><thead><tr><th>#</th><th>Nombre</th><th>Cargo</th><th>Distrito</th><th>Municipio</th><th>Sexo</th><th>Estado</th><th>Papelería</th></tr></thead><tbody>'+l.map(c=>`<tr data-id="${c.id}"><td>${esc(c.casilla||'')}</td><td><b>${esc(nom(c))}</b></td><td>${esc(c.cargo||'')}</td><td>${esc(c.distrito||'')}</td><td>${esc(c.municipio||'')}</td><td>${esc(c.sexo||'')}</td><td>${estB(c)}</td><td>${avance(c)}%</td></tr>`).join('')+'</tbody></table></div>'}
   if(v==='v-resumen')rRender();
   if(v==='v-mapa'&&!MAPS.mapa)cargaT().then(()=>mkMap('mapa',null,capasSel()));
-  if(v==='v-permisos'&&isAd()){$('pList').innerHTML=PERM.length?PERM.map(p=>`<div><span>${p.nivel==='ver'?'👁':'⭐'} <b>${esc(p.id.replace(DOM,''))}</b><br><small class="hint">${p.nivel==='ver'?'Solo ver':'Hacer de todo'} · desde ${fch(p.dado)}</small></span><button class="btn sec sm" data-quita="${esc(p.id)}">Quitar</button></div>`).join(''):'<p class="hint">Nadie más tiene permiso todavía.</p>'}}
+  if(v==='v-permisos'&&isAd()){$('pList').innerHTML=PERM.length?PERM.map(p=>`<div><span>${p.nivel==='todo'?'⭐':'✍'} <b>${esc(p.id.replace(DOM,''))}</b><br><small class="hint">${p.nivel==='todo'?'Hacer de todo':'Registrar y ver'} · desde ${fch(p.dado)}</small></span><button class="btn sec sm" data-quita="${esc(p.id)}">Quitar</button></div>`).join(''):'<p class="hint">Nadie más tiene permiso todavía.</p>'}}
 ['fQ','fCargo','fDist','fEst','fOrd','fArch'].forEach(i=>$(i).addEventListener('input',render));
 $('vista').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;vista=b.dataset.v;$('vista').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t&&!e.target.closest('.md'))ficha(t.dataset.id)});
@@ -369,7 +372,7 @@ function rRender(){rFill();const l=rLista(),n=l.length,m=l.filter(c=>c.sexo==='M
 ['rCargo','rDep','rMun','rEst','rSexo'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='rDep')$('rMun').value='';rRender()}));
 $('rQuick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;$('rCargo').value=b.dataset.q;if(!b.dataset.q){$('rDep').value='';$('rMun').value='';$('rEst').value='';$('rSexo').value=''}rRender()};
 document.addEventListener('click',e=>{const r=e.target.closest('[data-rq]');if(r){$('rCargo').value=r.dataset.rq;rRender()}const d=e.target.closest('[data-rd]');if(d){$('rDep').value=d.dataset.rd;$('rMun').value='';rRender()}});
-$('rPrint').onclick=()=>print();
+$('rPdf').onclick=()=>expPDF(rLista(),'General de candidatos',[$('rCargo').value||'Todos los cargos',$('rDep').value,$('rMun').value].filter(Boolean).join(' · '));
 $('rExp').onclick=()=>expCSV(rLista(),'Resumen_Candidatos_Vamos.csv');
 
 /* MAPA */
@@ -429,13 +432,29 @@ async function analisis(mun){await cargaT();const isD=!mun;const m=isD?null:TD.m
   $('ov').classList.add('on');setTimeout(()=>mkMap('amap',isD?null:mun),120)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-an]');if(b){e.stopPropagation();analisis(b.dataset.an||'')}},true);
 /* permisos */
-$('pAdd').onclick=async()=>{let u=$('pU').value.trim().toLowerCase();if(!u)return;if(!u.includes('@'))u+=DOM;if(u===ADMIN)return toast('El administrador ya tiene todos los permisos');try{const nv=$('pN').value;await db.doc('permisos/'+u).set({nivel:nv,dado:Date.now(),por:ME.email});$('pU').value='';toast((nv==='ver'?'Solo ver: ':'Hacer de todo: ')+u.replace(DOM,''),'ok');bit((nv==='ver'?'Dio solo ver a ':'Dio hacer de todo a ')+u.replace(DOM,''),{})}catch(e){toast('No se pudo dar el permiso','bad')}};
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-quita]');if(!b)return;const u=b.dataset.quita;if(!(await confirmar('Quitar permiso',`${u.replace(DOM,'')} vuelve al nivel normal: ve y registra.`,'Quitar',true)))return;await db.doc('permisos/'+u).delete();toast('Permiso quitado','ok');bit('Quitó permiso a '+u.replace(DOM,''),{})});
+$('pAdd').onclick=async()=>{let u=$('pU').value.trim().toLowerCase();if(!u)return;if(!u.includes('@'))u+=DOM;if(u===ADMIN)return toast('El administrador ya tiene todos los permisos');try{const nv=$('pN').value;await db.doc('permisos/'+u).set({nivel:nv,dado:Date.now(),por:ME.email});$('pU').value='';toast((nv==='todo'?'Hacer de todo: ':'Registrar y ver: ')+u.replace(DOM,''),'ok');bit((nv==='todo'?'Dio hacer de todo a ':'Dejó en registrar y ver a ')+u.replace(DOM,''),{})}catch(e){toast('No se pudo dar el permiso','bad')}};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-quita]');if(!b)return;const u=b.dataset.quita;if(!(await confirmar('Quitar permiso',`${u.replace(DOM,'')} vuelve al permiso normal: registrar y ver.`,'Quitar',true)))return;await db.doc('permisos/'+u).delete();toast('Permiso quitado','ok');bit('Quitó permiso a '+u.replace(DOM,''),{})});
 /* exportar */
-function expCSV(l,fn){const cols=['Casilla','Nombres','Apellidos','Sexo','Edad','Cargo','Departamento','Distrito','Municipio','Profesión','Sector','Estado','Papelería %','Teléfono','Correo','DPI','Registrado por','Fecha de registro'];
-  const rows=l.map(c=>{const p=PRIV[c.id]||{};return [c.casilla,c.nombres,c.apellidos,c.sexo,edad(c.nac),c.cargo,DEP(c),c.distrito,c.municipio,c.profesion,c.sector,(EST.find(e=>e[0]===(c.estado||'prop'))||EST[0])[1]+(c.archivado?' (archivado)':''),avance(c),isEd()?p.tel:'',isEd()?p.correo:'',isEd()&&p.dpi?"'"+p.dpi:'',(c.creadoPor||'').replace(DOM,''),fch(c.creado)]});
-  const csv='\ufeff'+[cols,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=fn;a.click();toast('Archivo descargado','ok')}
+function filas(l){const con=isEd();const cols=['Casilla','Nombres','Apellidos','Sexo','Edad','Cargo','Departamento','Distrito','Municipio','Profesión','Sector','Estado','Papelería %'].concat(con?['Teléfono','Correo','DPI']:[]).concat(['Registrado por','Fecha de registro']);
+  const rows=l.map(c=>{const p=PRIV[c.id]||{};return [c.casilla?+c.casilla:'',c.nombres,c.apellidos,c.sexo,edad(c.nac),c.cargo,DEP(c),c.distrito,c.municipio,c.profesion,c.sector,(EST.find(e=>e[0]===(c.estado||'prop'))||EST[0])[1]+(c.archivado?' (archivado)':''),avance(c)].concat(con?[p.tel||'',p.correo||'',p.dpi||'']:[]).concat([(c.creadoPor||'').replace(DOM,''),fch(c.creado)])});return {cols,rows}}
+function expCSV(l,fn){if(!window.XLSX)return toast('Cargando… intenta de nuevo en un momento');const {cols,rows}=filas(l);const ws=XLSX.utils.aoa_to_sheet([cols,...rows]);ws['!cols']=cols.map(c=>({wch:Math.max(10,c.length+2)}));ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:rows.length,c:cols.length-1}})};
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Candidatos');
+  const g=f=>l.reduce((o,c)=>{const k=f(c)||'Sin dato';o[k]=(o[k]||0)+1;return o},{});const res=[['Resumen','Cantidad'],['Total de candidatos',l.length],['Mujeres',l.filter(c=>c.sexo==='Mujer').length],['Hombres',l.filter(c=>c.sexo==='Hombre').length],[],['Por cargo',''],...Object.entries(g(c=>c.cargo)),[],['Por departamento',''],...Object.entries(g(DEP)),[],['Por estado',''],...Object.entries(g(c=>(EST.find(e=>e[0]===(c.estado||'prop'))||EST[0])[1]))];
+  const ws2=XLSX.utils.aoa_to_sheet(res);ws2['!cols']=[{wch:34},{wch:12}];XLSX.utils.book_append_sheet(wb,ws2,'Resumen');XLSX.writeFile(wb,fn.replace(/\.csv$/,'.xlsx'));toast('Excel descargado','ok')}
+async function expPDF(l,tit,sub){if(!window.jspdf)return toast('Cargando… intenta de nuevo en un momento');const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'landscape',unit:'pt',format:'letter'});const W=doc.internal.pageSize.getWidth();
+  let logo=null;try{logo=await new Promise((r,j)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);r(c.toDataURL('image/png'))};im.onerror=j;im.src='../logo.png'})}catch(e){}
+  doc.setFillColor(6,46,99);doc.rect(0,0,W,70,'F');doc.setFillColor(227,6,19);doc.rect(W-14,0,14,70,'F');if(logo){doc.setFillColor(255,255,255);doc.roundedRect(24,10,50,50,8,8,'F');doc.addImage(logo,'PNG',28,12,42,46)}
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text(tit,88,34);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text((sub||'Partido Vamos · Elecciones 2027')+' · '+new Date().toLocaleDateString('es-GT',{day:'numeric',month:'long',year:'numeric'}),88,52);
+  const m=l.filter(c=>c.sexo==='Mujer').length,ok=l.filter(c=>['apr','ins'].includes(c.estado)).length,pap=l.length?Math.round(l.reduce((s,c)=>s+avance(c),0)/l.length):0;
+  const K=[[l.length,'candidatos'],[l.length?Math.round(100*m/l.length)+'%':'0%','mujeres'],[ok,'aprobados o inscritos'],[pap+'%','papelería promedio']];const kw=(W-48-30)/4;
+  K.forEach((k,i)=>{const x=24+i*(kw+10);doc.setFillColor(...[[9,83,159],[11,107,199],[15,138,95],[227,6,19]][i]);doc.roundedRect(x,84,kw,46,8,8,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text(String(k[0]),x+12,108);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(k[1],x+12,122)});
+  const con=isEd();const head=[['#','Nombre','Cargo','Departamento','Municipio','Sexo','Estado','Papel.'].concat(con?['Teléfono']:[])];
+  const body=l.map(c=>[c.casilla||'',nom(c),c.cargo||'',DEP(c),c.municipio||'',c.sexo||'',(EST.find(e=>e[0]===(c.estado||'prop'))||EST[0])[1],avance(c)+'%'].concat(con?[(PRIV[c.id]||{}).tel||'']:[]));
+  doc.autoTable({head,body,startY:144,theme:'grid',styles:{fontSize:8.5,cellPadding:4,lineColor:[200,210,225],lineWidth:.6,textColor:[12,31,63]},headStyles:{fillColor:[9,83,159],textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:[244,248,253]},margin:{left:24,right:24},
+    didDrawPage:d=>{const H=doc.internal.pageSize.getHeight();doc.setFontSize(7.5);doc.setTextColor(110,120,140);doc.text('Elaborado por MP',24,H-14);doc.text('Página '+doc.internal.getNumberOfPages(),W-24,H-14,{align:'right'})}});
+  doc.save(tit.replace(/[^\wáéíóúñÁÉÍÓÚÑ ]/g,'').replace(/\s+/g,'_')+'.pdf');toast('PDF descargado','ok')}
 $('exp').onclick=()=>expCSV(lista(),'Candidatos_Vamos_2027.csv');
+$('expP').onclick=()=>expPDF(lista(),'Candidatos de Vamos','Búsqueda actual');
 
 const URLR='https://mariosigsa-art.github.io/quipo-2027-marca-Public/registro/';
 const STEPS={and:[['Escanea el código QR','Abre la cámara del teléfono y apunta al código. Toca el enlace que aparece. También puedes abrir el enlace que te mandaron por WhatsApp.','img/m1.jpg'],['Ábrelo en Chrome','Si se abre en otra app, toca los tres puntos y elige "Abrir en Chrome".','img/m2.jpg'],['Toca el menú ⋮','Arriba a la derecha, toca los tres puntos.','img/m3.jpg'],['Elige "Agregar a la pantalla principal"','También puede decir "Instalar app". Confirma con "Instalar".','img/m4.jpg'],['Entra con tu usuario','Busca el ícono de Vamos en tu teléfono, ábrelo y escribe tu usuario y contraseña.','img/m5.jpg']],
@@ -455,7 +474,7 @@ function escuchar(){unsubs.forEach(u=>u());unsubs=[];
     unsubs.push(db.collection('bitacora').orderBy('t','desc').limit(200).onSnapshot(s=>{$('bit').innerHTML=s.docs.map(d=>{const b=d.data();return `<tr><td>${new Date(b.t).toLocaleString('es-GT',{dateStyle:'short',timeStyle:'short'})}</td><td>${esc((b.u||'').replace(DOM,''))}</td><td>${esc(b.acc)}</td><td>${esc(b.cand||'')}</td></tr>`}).join('')||'<tr><td colspan="4">Sin cambios todavía.</td></tr>'}))}}
 if(window.firebase){FB=firebase.initializeApp({apiKey:"AIzaSyDo1hX7O4JcqW7GeABMKMQP5cQ7pH87UVo",authDomain:"equipo-2027-distrito-gua-4f335.firebaseapp.com",projectId:"equipo-2027-distrito-gua-4f335",storageBucket:"equipo-2027-distrito-gua-4f335.firebasestorage.app",messagingSenderId:"564351414957",appId:"1:564351414957:web:49cba14f831c5598708c24"});
   firebase.auth().onAuthStateChanged(async us=>{if(!us){ME=null;$('login').classList.remove('out');unsubs.forEach(u=>u());return}
-    ME=us;db=firebase.firestore();ROL=us.email===ADMIN?'a':'r';if(ROL!=='a'){try{const p=await db.doc('permisos/'+us.email).get();if(p.exists)ROL=p.data().nivel==='ver'?'v':'e'}catch(e){}}
+    ME=us;db=firebase.firestore();ROL=us.email===ADMIN?'a':'r';if(ROL!=='a'){try{const p=await db.doc('permisos/'+us.email).get();if(p.exists&&p.data().nivel==='todo')ROL='e'}catch(e){}}
     $('login').classList.add('out');$('lgP').value='';$('lgBtn').textContent='Entrar';
     $('who').innerHTML=`<span>👤 <b>${esc(us.email.replace(DOM,''))}</b> <span class="rol ${ROL==='a'?'':ROL}">${NIV[ROL]}</span></span><button id="salir">Salir</button>`;$('salir').onclick=()=>firebase.auth().signOut();
     navs();escuchar();go((location.hash||'#panel').slice(1))})}
