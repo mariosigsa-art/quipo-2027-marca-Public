@@ -91,6 +91,8 @@ td.num,th.num{text-align:center}tfoot td{font-weight:800;background:light-dark(#
 .mlbl{color:#fff;font:700 11px Inter;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap;background:none;border:0;box-shadow:none}.mlbl::before{display:none}
 .pulse{animation:pls 2s infinite}@keyframes pls{50%{opacity:.45}}
 .leaflet-popup-content{font:13px/1.45 Inter;margin:12px 14px}.leaflet-popup-content b{font-size:14px}
+.mstat{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}.mstat span{border-radius:10px;padding:7px 12px;font-weight:700;font-size:13.5px}.ms-ok{background:#dcfce7;color:#166534}.ms-er{background:#fee2e2;color:#991b1b}.ms-du{background:#fef3c7;color:#92400e}
+tr.r-er td{background:light-dark(#fff1f2,#3b1520)!important}tr.r-du td{background:light-dark(#fffbeb,#3a2c10)!important}.pbar{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;margin:10px 0}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#09539f,#14a06a);transition:width .3s}
 /* modal */
 .ov{position:fixed;inset:0;background:#06183acc;backdrop-filter:blur(4px);z-index:500;display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s}.ov.on{opacity:1;pointer-events:auto}
 .md{background:var(--card);border-radius:22px;width:min(100%,820px);max-height:92vh;overflow:auto;box-shadow:0 30px 80px #0008;transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.ov.on .md{transform:none}.md.sm{width:min(100%,430px)}
@@ -175,6 +177,8 @@ td.num,th.num{text-align:center}tfoot td{font-weight:800;background:light-dark(#
   </section>
   <section class="view" id="v-nuevo">
     <div class="top"><div><h1 id="fTit">Registro de candidato</h1><p>Los campos con <span class="req">*</span> son obligatorios.</p></div></div>
+    <div class="card" id="masivo" hidden><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h3 style="margin:0">📥 Carga masiva desde Excel</h3><p class="hint" style="margin:4px 0 0">Sube muchos candidatos a la vez. Descarga la plantilla, llénala y súbela.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" id="mPlant" type="button">⬇ Plantilla Excel</button><label class="btn blue" style="margin:0;color:#fff">📤 Subir archivo<input type="file" id="mFile" accept=".xlsx,.xls,.csv" hidden></label></div></div>
+      <div id="mPrev"></div></div>
     <div class="card">
       <div class="steps" id="stp"><span class="on">1. Datos personales</span><span>2. Candidatura</span><span>3. Contacto</span><span>4. Papelería</span></div>
       <form id="frm" novalidate>
@@ -236,7 +240,7 @@ td.num,th.num{text-align:center}tfoot td{font-weight:800;background:light-dark(#
     <div class="top"><div><h1>Cómo funciona</h1><p>Permisos y buenas prácticas</p></div></div>
     <div class="two">
       <div class="card"><h3>Quién puede hacer qué</h3><table><thead><tr><th>Acción</th><th>Registrar y ver</th><th>Hacer de todo</th><th>Administrador</th></tr></thead><tbody>
-        <tr><td>Buscar, ver fichas, General y Mapa</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Registrar candidatos</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Descargar Excel y PDF</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Ver teléfono, DPI y dirección</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Editar, cambiar estado y archivar</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Borrar</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Dar permisos y ver bitácora</td><td>—</td><td>—</td><td>✔</td></tr></tbody></table></div>
+        <tr><td>Buscar, ver fichas, General y Mapa</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Registrar candidatos</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Carga masiva desde Excel</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Descargar Excel y PDF</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Ver teléfono, DPI y dirección</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Editar, cambiar estado y archivar</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Borrar</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Dar permisos y ver bitácora</td><td>—</td><td>—</td><td>✔</td></tr></tbody></table></div>
       <div class="card"><h3>Estados del candidato</h3><div id="estAy"></div><h3 style="margin-top:14px">Recomendaciones</h3><ul style="margin:0;padding-left:18px"><li>Revisa duplicados: la app avisa si ya existe alguien con el mismo nombre o DPI.</li><li>Pide la foto de frente, fondo claro.</li><li>Usa "Archivar" en lugar de borrar: así queda historial.</li><li>No compartas tu usuario: cada cambio queda en la bitácora con tu nombre.</li></ul></div>
     </div>
   </section>
@@ -431,6 +435,52 @@ async function analisis(mun){await cargaT();const isD=!mun;const m=isD?null:TD.m
   <div class="mf"><button class="btn sec" onclick="print()">🖨 Imprimir</button><button class="btn blue" onclick="cerrar()">Cerrar</button></div>`;
   $('ov').classList.add('on');setTimeout(()=>mkMap('amap',isD?null:mun),120)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-an]');if(b){e.stopPropagation();analisis(b.dataset.an||'')}},true);
+
+/* ===== Carga masiva ===== */
+const MCOLS=[['Nombres','nombres',1],['Apellidos','apellidos',1],['Sexo','sexo',1],['Fecha de nacimiento','nac'],['Cargo','cargo',1],['Departamento','departamento',1],['Municipio','municipio'],['Distrito electoral','distrito'],['Casilla','casilla'],['Profesión','profesion'],['Pueblo','pueblo'],['Sector','sector'],['Propuesto por','propone'],['Teléfono','tel'],['Correo','correo'],['DPI','dpi'],['Dirección','dir'],['Observaciones','obs']];
+const sinT=x=>String(x??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+let MROWS=[];
+$('mPlant').onclick=()=>{const a=document.createElement('a');a.href='Plantilla_Carga_Candidatos_Vamos.xlsx';a.download='Plantilla_Carga_Candidatos_Vamos.xlsx';a.click();toast('Plantilla descargada','ok')};
+function fechaISO(v){if(!v)return '';if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);const m=String(v).trim().match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);if(m){let y=+m[3];if(y<100)y+=y>30?1900:2000;return `${y}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`}const d=new Date(v);return isNaN(d)?'':d.toISOString().slice(0,10)}
+$('mFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!window.XLSX)return toast('Cargando… intenta de nuevo');
+  const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true});const ws=wb.Sheets['Candidatos']||wb.Sheets[wb.SheetNames[0]];const aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:true});const hi=aoa.findIndex(r=>r.some(c=>sinT(c).replace(/\s*\*$/,'')==='nombres'));if(hi<0){toast('No encontré la columna Nombres. Usa la plantilla.','bad');return}const hd=aoa[hi];const raw=aoa.slice(hi+1).map((r,k)=>({r,f:hi+2+k})).filter(x=>!/^ej\.?:/i.test(String(x.r[hd.findIndex(c=>sinT(c).startsWith('nombres'))]||''))).map(x=>Object.assign(Object.fromEntries(hd.map((h,i)=>[h,x.r[i]])),{__fila:x.f}));
+  const H={};MCOLS.forEach(c=>H[sinT(c[0])]=c[1]);
+  const cMap={};CARGOS.forEach(c=>cMap[sinT(c)]=c);Object.assign(cMap,{'diputado lista nacional':'Diputado por lista nacional','diputado nacional':'Diputado por lista nacional','diputado parlacen':'Diputado al Parlacen','parlacen':'Diputado al Parlacen','diputado':'Diputado distrital','diputado por distrito':'Diputado distrital'});
+  const dMap={};['Nacional',...DEPS].forEach(d=>dMap[sinT(d)]=d);
+  const seen=new Set();
+  MROWS=raw.map((r,i)=>{const o={};for(const k in r){const key=H[sinT(k).replace(/\s*\*$/,'')];if(key)o[key]=r[k]}
+    for(const k in o)if(typeof o[k]==='string')o[k]=o[k].trim();const err=[];
+    if(!o.nombres)err.push('falta nombres');if(!o.apellidos)err.push('falta apellidos');
+    const sx=sinT(o.sexo);o.sexo=/^(m|mujer|f|femenino)$/.test(sx)?'Mujer':/^(h|hombre|masculino)$/.test(sx)?'Hombre':'';if(!o.sexo)err.push('sexo');
+    o.cargo=cMap[sinT(o.cargo)]||'';if(!o.cargo)err.push('cargo no válido');
+    o.departamento=dMap[sinT(o.departamento)]||'';if(!o.departamento&&/nacional|Parlacen|Presidente|Vicepresidente/.test(o.cargo))o.departamento='Nacional';if(!o.departamento)err.push('departamento no válido');
+    if(MUNI.includes(o.cargo)&&!o.municipio)err.push('falta municipio');
+    if(o.departamento==='Guatemala'&&o.municipio){const mm=MUNG.find(m=>sinT(m)===sinT(o.municipio));if(mm)o.municipio=mm}
+    if(!o.distrito||!DIST.includes(o.distrito)){o.distrito=/lista nacional|Presidente|Vicepresidente/.test(o.cargo)?'Lista nacional':/Parlacen/.test(o.cargo)?'Parlacen':o.departamento==='Guatemala'?(sinT(o.municipio)==='guatemala'?'Distrito Central':'Distrito de Guatemala'):DEPS.includes(o.departamento)?o.departamento:''}
+    o.nac=fechaISO(o.nac);o.dpi=String(o.dpi||'').replace(/\D/g,'');if(o.dpi&&o.dpi.length!==13)err.push('DPI no tiene 13 dígitos');
+    o.casilla=o.casilla?String(parseInt(o.casilla)||''):'';o.tel=String(o.tel||'');
+    if(sinT(o.obs).includes('borrar esta fila'))err.push('fila de ejemplo');
+    const n=sinT((o.nombres||'')+' '+(o.apellidos||''));let dup='';
+    if(C.some(c=>sinT(nom(c))===n)||(o.dpi&&Object.values(PRIV).some(p=>p.dpi===o.dpi)))dup='ya existe en la app';else if(seen.has(n+'|'+o.cargo))dup='repetido en el archivo';seen.add(n+'|'+o.cargo);
+    return {o,err,dup,fila:r.__fila}}).filter(r=>Object.values(r.o).some(v=>v));
+  mPreview()};
+function mPreview(){const ok=MROWS.filter(r=>!r.err.length&&!r.dup),er=MROWS.filter(r=>r.err.length),du=MROWS.filter(r=>!r.err.length&&r.dup);
+  if(!MROWS.length){$('mPrev').innerHTML='<p class="hint" style="margin-top:12px">El archivo no tiene filas con datos.</p>';return}
+  $('mPrev').innerHTML=`<div class="mstat"><span class="ms-ok">✔ ${ok.length} listos</span>${du.length?`<span class="ms-du">⚠ ${du.length} posibles duplicados</span>`:''}${er.length?`<span class="ms-er">✖ ${er.length} con errores (no se suben)</span>`:''}</div>
+  <div class="scroll" style="max-height:340px"><table><thead><tr><th>Fila</th><th>Nombre</th><th>Cargo</th><th>Departamento</th><th>Municipio</th><th>Revisión</th></tr></thead><tbody>${MROWS.map(r=>`<tr class="${r.err.length?'r-er':r.dup?'r-du':''}"><td>${r.fila}</td><td><b>${esc((r.o.nombres||'')+' '+(r.o.apellidos||''))}</b></td><td>${esc(r.o.cargo||'—')}</td><td>${esc(r.o.departamento||'—')}</td><td>${esc(r.o.municipio||'')}</td><td>${r.err.length?'✖ '+esc(r.err.join(', ')):r.dup?'⚠ '+esc(r.dup):'✔ Listo'}</td></tr>`).join('')}</tbody></table></div>
+  ${du.length?`<label class="lock" style="margin-top:10px"><input type="checkbox" id="mDup" style="width:auto"> Subir también los posibles duplicados</label>`:''}
+  <div class="pbar" id="mBar" hidden><i></i></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn ghost" id="mCan" type="button">Cancelar</button><button class="btn" id="mGo" type="button" ${ok.length||du.length?'':'disabled'}>✔ Subir candidatos</button></div>`;
+  $('mCan').onclick=()=>{MROWS=[];$('mPrev').innerHTML=''};
+  $('mGo').onclick=async()=>{const sub=MROWS.filter(r=>!r.err.length&&(!r.dup||$('mDup')?.checked));if(!sub.length)return toast('No hay filas para subir','bad');
+    if(!(await confirmar('Subir candidatos',`Se registrarán ${sub.length} candidato${sub.length>1?'s':''}. ¿Continuar?`,'Subir')))return;
+    $('mGo').disabled=true;$('mBar').hidden=false;const bar=$('mBar').firstElementChild;let hechos=0;const t=Date.now();
+    try{for(let i=0;i<sub.length;i+=200){const b=db.batch();sub.slice(i,i+200).forEach((r,j)=>{const o=r.o,ref=db.collection('candidatos').doc();
+        const pub={nombres:o.nombres,apellidos:o.apellidos,sexo:o.sexo,nac:o.nac||'',cargo:o.cargo,departamento:o.departamento,municipio:o.municipio||'',distrito:o.distrito||'',casilla:o.casilla||'',profesion:o.profesion||'',pueblo:o.pueblo||'',sector:o.sector||'',propone:o.propone||'',trayectoria:'',afiliado:'',foto:'',estado:'prop',archivado:false,creado:t+i+j,creadoPor:ME.email,carga:'masiva'};
+        b.set(ref,pub);b.set(db.doc('candidatos_priv/'+ref.id),{tel:o.tel||'',correo:o.correo||'',dpi:o.dpi||'',dir:o.dir||'',obs:o.obs||'',creadoPor:ME.email})});
+      await b.commit();hechos=Math.min(sub.length,i+200);bar.style.width=(100*hechos/sub.length)+'%'}
+      bit(`Carga masiva: ${hechos} candidatos`,{});toast(`¡${hechos} candidatos subidos!`,'ok');MROWS=[];$('mPrev').innerHTML='';go('catalogo')}
+    catch(err){toast((/perm/i.test(err.code||err.message)?'Sin permiso para la carga masiva':'Se cortó la carga')+`. Se subieron ${hechos}.`,'bad');$('mGo').disabled=false}}}
 /* permisos */
 $('pAdd').onclick=async()=>{let u=$('pU').value.trim().toLowerCase();if(!u)return;if(!u.includes('@'))u+=DOM;if(ADMINS.includes(u))return toast('El administrador ya tiene todos los permisos');try{const nv=$('pN').value;await db.doc('permisos/'+u).set({nivel:nv,dado:Date.now(),por:ME.email});$('pU').value='';toast((nv==='todo'?'Hacer de todo: ':'Registrar y ver: ')+u.replace(DOM,''),'ok');bit((nv==='todo'?'Dio hacer de todo a ':'Dejó en registrar y ver a ')+u.replace(DOM,''),{})}catch(e){toast('No se pudo dar el permiso','bad')}};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-quita]');if(!b)return;const u=b.dataset.quita;if(!(await confirmar('Quitar permiso',`${u.replace(DOM,'')} vuelve al permiso normal: registrar y ver.`,'Quitar',true)))return;await db.doc('permisos/'+u).delete();toast('Permiso quitado','ok');bit('Quitó permiso a '+u.replace(DOM,''),{})});
@@ -477,7 +527,7 @@ if(window.firebase){FB=firebase.initializeApp({apiKey:"AIzaSyDo1hX7O4JcqW7GeABMK
     ME=us;db=firebase.firestore();ROL=ADMINS.includes(us.email)?'a':'r';if(ROL!=='a'){try{const p=await db.doc('permisos/'+us.email).get();if(p.exists&&p.data().nivel==='todo')ROL='e'}catch(e){}}
     $('login').classList.add('out');$('lgP').value='';$('lgBtn').textContent='Entrar';
     $('who').innerHTML=`<span>👤 <b>${esc(us.email.replace(DOM,''))}</b> <span class="rol ${ROL==='a'?'':ROL}">${NIV[ROL]}</span></span><button id="salir">Salir</button>`;$('salir').onclick=()=>firebase.auth().signOut();
-    navs();escuchar();go((location.hash||'#panel').slice(1))})}
+    navs();$('masivo').hidden=!isEd();escuchar();go((location.hash||'#panel').slice(1))})}
 else{$('lgErr').textContent='Sin conexión. Abre la app con internet la primera vez.'}
 navs();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
