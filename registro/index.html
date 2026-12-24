@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Registro de Candidatos · Vamos 2027</title>
+<title>Registro VAMOS</title>
 <meta name="theme-color" content="#062e63">
 <meta name="author" content="MSc. Mario Pacheco">
 <meta name="copyright" content="© 2026 MSc. Mario Pacheco. Todos los derechos reservados.">
@@ -220,7 +220,7 @@ html,body{background-color:var(--vt,#eef3fa)}.view .top h1,.view .top p{color:#f
 </head>
 <body>
 <div id="login" class="login"><form id="lgForm" class="lgbox">
-  <img src="../logo.png" alt="Vamos" class="lglogo"><h1>Registro de Candidatos</h1><p>Partido Vamos · Elecciones 2027</p>
+  <img src="../logo.png" alt="Vamos" class="lglogo"><h1>Registro VAMOS</h1><p>Registro de candidatos · Elecciones 2027</p>
   <label for="lgU">Usuario</label><input id="lgU" autocomplete="username" required placeholder="usuario" autocapitalize="none">
   <label for="lgP">Contraseña</label><div class="lgpw"><input id="lgP" type="password" autocomplete="current-password" required><button type="button" id="lgEye" aria-label="Mostrar contraseña">👁</button></div>
   <button class="btn" type="submit" id="lgBtn">Entrar</button><p class="lgerr" id="lgErr"></p><button type="button" id="lgOlv" style="border:0;background:none;color:#09539f;font-weight:700;cursor:pointer;font-size:13.5px">🔑 ¿Olvidaste tu contraseña?</button>
@@ -230,7 +230,7 @@ html,body{background-color:var(--vt,#eef3fa)}.view .top h1,.view .top p{color:#f
 <div class="vstripe"></div><img class="mlogo" src="../logo.png" alt="Vamos">
 <div class="app">
 <aside class="side" id="side">
-  <div class="brand"><img src="../logo.png" alt=""><div><b>Registro de Candidatos</b><small>Vamos · Elecciones 2027</small></div></div>
+  <div class="brand"><img src="../logo.png" alt=""><div><b>Registro VAMOS</b><small>Candidatos · Elecciones 2027</small></div></div>
   <div id="navD"></div><div class="sp"></div>
   <div class="who" id="who"></div>
   <div class="cp">Realizado por MSc. Mario Pacheco<br>© 2026 MSc. Mario Pacheco. Todos los derechos reservados.</div>
@@ -693,7 +693,7 @@ const STEPS={and:[['Escanea el código QR','Abre la cámara del teléfono y apun
  pc:[['Abre el enlace en Chrome','Copia el enlace o escanea el QR con el teléfono y envíatelo.','img/p1.jpg'],['Toca el ícono de instalar','En la barra de direcciones, a la derecha, aparece un monitor con una flecha. Tócalo y elige "Instalar".','img/p2.jpg'],['Úsala como programa','Queda en el escritorio y en el menú de inicio con el logo de Vamos.','img/p3.jpg']]};
 function pasos(t){$('iTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('iSteps').innerHTML=STEPS[t].map((p,i)=>`<div class="istep" style="animation:pop .45s ${i*.08}s both"><div><h3><span class="n">${i+1}</span>${esc(p[0])}</h3><p style="margin:0">${esc(p[1])}</p></div><img src="${p[2]}" alt="${esc(p[0])}" loading="lazy"></div>`).join('')}
 $('iTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)pasos(b.dataset.t)};pasos(/iphone|ipad/i.test(navigator.userAgent)?'ios':/android/i.test(navigator.userAgent)?'and':'pc');
-$('shr').onclick=()=>{const t='App de Registro de Candidatos de Vamos 2027. Ábrela e instálala: '+URLR;if(navigator.share)navigator.share({title:'Registro de Candidatos Vamos',text:t,url:URLR}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+$('shr').onclick=()=>{const t='Registro VAMOS: app de registro de candidatos. Ábrela e instálala: '+URLR;if(navigator.share)navigator.share({title:'Registro VAMOS',text:t,url:URLR}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
 /* ingreso */
 $('lgOlv').onclick=async()=>{let u=$('lgU').value.trim().toLowerCase();if(!u){$('lgErr').textContent='Escribe tu usuario o correo arriba y vuelve a tocar aquí.';$('lgU').focus();return}
   if(!u.includes('@')){$('lgErr').textContent='Tu usuario no tiene correo real: pide al administrador que te cambie la contraseña.';return}
