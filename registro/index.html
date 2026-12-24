@@ -216,6 +216,63 @@ body.vw-nuevo .side .nv.on{background:#e30613}
 .k4{background:#062e63}
 .view .top .btn:not(.sec):not(.ghost){background:#fff!important;color:var(--vc)!important}.view .top .btn.sec{background:#ffffff26!important;color:#fff!important;border-color:#ffffff40!important}
 html,body{background-color:var(--vt,#eef3fa)}.view .top h1,.view .top p{color:#fff}#v-nuevo .top h1{color:#062e63}#v-nuevo .top p{color:#5a6b88}
+
+/* ======== IDENTIDAD VAMOS CON PERSONALIDAD ======== */
+:root{--az:#09539f;--mar:#062e63;--roj:#e30613;--cel:#2f8fe0}
+#v-panel,body.vw-panel{--vc:#062e63;--vc2:#09539f}#v-resumen,body.vw-resumen{--vc:#09539f;--vc2:#2f8fe0}#v-permisos,body.vw-permisos{--vc:#e30613;--vc2:#a8040e}
+#v-instalar,body.vw-instalar{--vc:#2f8fe0;--vc2:#09539f}#v-ayuda,body.vw-ayuda{--vc:#a8040e;--vc2:#e30613}#v-masiva,body.vw-masiva{--vc:#09539f;--vc2:#062e63}#v-nuevo,body.vw-nuevo{--vc:#e30613;--vc2:#09539f}
+body[class*="vw-"]{background:#f3f6fb;background-image:radial-gradient(#09539f14 1px,transparent 1.5px);background-size:22px 22px}
+/* menú lateral */
+.side{background:linear-gradient(170deg,#062e63 0%,#041f45 100%);border-right:5px solid #e30613;overflow:hidden}
+.side::before{content:"";position:absolute;inset:auto -60px -40px auto;width:220px;height:220px;background:repeating-linear-gradient(135deg,#ffffff0d 0 14px,transparent 14px 28px);border-radius:50%}
+body[class*="vw-"] .side .nv.on{background:#fff;color:#062e63;box-shadow:inset 5px 0 0 #e30613,0 6px 16px #0004}
+.side .nv{border-radius:14px}.brand b{letter-spacing:.3px}
+/* encabezados con franjas */
+.view .top,.hello{background:linear-gradient(120deg,var(--vc) 0%,var(--vc2) 100%)!important;position:relative;overflow:hidden;border:0;border-radius:24px;padding:20px 24px;box-shadow:0 16px 34px color-mix(in srgb,var(--vc) 35%,transparent)}
+.view .top::before,.hello::before{content:"";position:absolute;right:-30px;top:-20px;bottom:-20px;width:240px;background:linear-gradient(110deg,transparent 0 30%,#e30613 30% 42%,transparent 42% 50%,#ffffff40 50% 58%,transparent 58% 66%,#2f8fe0 66% 78%,transparent 78%);transform:skewX(-12deg);opacity:.85;pointer-events:none}
+#v-permisos .top::before,#v-ayuda .top::before{background:linear-gradient(110deg,transparent 0 30%,#062e63 30% 42%,transparent 42% 50%,#ffffff55 50% 58%,transparent 58% 66%,#09539f 66% 78%,transparent 78%)}
+.view .top::after,.hello::after{content:"";position:absolute;right:150px;top:50%;width:120px;height:120px;transform:translateY(-50%) rotate(-12deg);background:url(../logo.png) center/contain no-repeat;opacity:.12;filter:brightness(0) invert(1);pointer-events:none;animation:none}
+.view .top>*,.hello>*{position:relative;z-index:1}
+.view .top h1,.hello h1{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.3px;text-shadow:0 2px 10px #0003}
+/* Registro: blanco con franjas suaves */
+#v-nuevo .top{background:#fff!important;box-shadow:0 12px 30px #062e6314;border:1px solid #e6ecf5}
+#v-nuevo .top::before{background:linear-gradient(110deg,transparent 0 30%,#e30613 30% 40%,transparent 40% 50%,#09539f 50% 60%,transparent 60%);opacity:.9}
+#v-nuevo .top::after{filter:none;opacity:.10}
+/* tarjetas */
+.view .card{background:#fff;border:1px solid #e3eaf4;border-top:0;border-radius:22px;position:relative;overflow:hidden}
+.view .card::before{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,#062e63 0 40%,#09539f 40% 75%,#e30613 75%)}
+.view .card h3{color:#062e63;display:flex;align-items:center;gap:8px}
+/* botones */
+.view .btn:not(.sec):not(.ghost):not(.dark){background:#e30613;border-radius:999px;box-shadow:0 8px 18px #e3061340}
+.view .btn:not(.sec):not(.ghost):not(.dark):hover{background:#c40510}
+.view .btn.sec{background:#fff;color:#09539f;border:2px solid #cfe0f3;border-radius:999px}.view .btn.sec:hover{border-color:#09539f}
+.view .top .btn:not(.sec):not(.ghost){background:#fff!important;color:#e30613!important}
+#v-nuevo #sig{background:#09539f!important;box-shadow:0 8px 18px #09539f40}
+/* tarjetas de números */
+.chipsK div{background:#fff;border:1px solid #e3eaf4;border-radius:18px;position:relative;overflow:hidden}
+.chipsK div::after{content:"";position:absolute;right:-18px;bottom:-18px;width:60px;height:60px;border-radius:50%;background:#09539f10}
+.chipsK div:nth-child(odd) i{background:#e6f0fb}.chipsK div:nth-child(even) i{background:#fdeaec}
+.chipsK b{color:#062e63!important;font-size:24px}
+.view .kpi{border-radius:20px;background:linear-gradient(135deg,#062e63,#09539f)!important;position:relative}
+.view .kpi:nth-child(2){background:linear-gradient(135deg,#e30613,#a8040e)!important}.view .kpi:nth-child(3){background:linear-gradient(135deg,#09539f,#2f8fe0)!important}.view .kpi:nth-child(4){background:linear-gradient(135deg,#041f45,#062e63)!important}.view .kpi:nth-child(5){background:linear-gradient(135deg,#a8040e,#e30613)!important}.view .kpi:nth-child(6){background:linear-gradient(135deg,#2f8fe0,#09539f)!important}
+/* botones de tipo */
+.tipos button{border-radius:999px;border:2px solid #d6e3f3;background:#fff;color:#062e63}
+.tipos button.on{background:#062e63!important;border-color:#062e63!important;color:#fff;box-shadow:0 6px 14px #062e6340}
+.tipos button em{background:#fdeaec;color:#e30613;font-weight:800}.tipos button.on em{background:#e30613;color:#fff}
+/* tabla tipo Excel */
+.view th{background:#062e63!important;border-bottom:3px solid #e30613}
+.view tbody tr:nth-child(even) td{background:#f4f8fd}
+.xl{border:2px solid #e3eaf4;border-radius:16px}
+.bars i{background:linear-gradient(90deg,#062e63,#09539f)!important;height:14px}
+.bars div:nth-child(even) i{background:linear-gradient(90deg,#a8040e,#e30613)!important}
+/* pasos del registro */
+#v-nuevo .steps span{border-radius:999px}#v-nuevo .steps span.on{background:#e30613;color:#fff;border-color:#e30613;box-shadow:0 6px 14px #e3061340}
+/* franja superior */
+body[class*="vw-"] .vstripe{background:linear-gradient(90deg,#062e63 0 45%,#09539f 45% 70%,#fff 70% 76%,#e30613 76%)}
+/* menú del celular */
+.navm{background:linear-gradient(90deg,#062e63,#09539f);border-top:3px solid #e30613}
+body[class*="vw-"] .navm button.on{background:#fff;color:#062e63}
+@media (max-width:860px){.view .top::before,.hello::before{width:150px;right:-40px}.view .top::after,.hello::after{display:none}}
 </style>
 </head>
 <body>
