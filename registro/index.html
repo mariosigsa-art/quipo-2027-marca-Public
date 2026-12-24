@@ -98,7 +98,7 @@ tr.r-er td{background:light-dark(#fff1f2,#3b1520)!important}tr.r-du td{backgroun
 .hello img{width:58px;height:58px;border-radius:16px;background:#fff;padding:5px;object-fit:contain;animation:float 3.5s ease-in-out infinite alternate}.hello h1{color:#fff;font-size:24px;margin:0}.hello p{margin:2px 0 0;opacity:.85}.hello>div{flex:1}
 .sth{margin:22px 0 12px;font-size:21px}.chipsK{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.chipsK div{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:var(--sh);animation:pop .45s both}
 .chipsK i{font-style:normal;font-size:26px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft)}.chipsK b{display:block;font:800 22px Outfit}.chipsK span{font-size:12.5px;color:var(--mut)}
-.tcard{padding:14px}.tipos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tipos button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:9px 14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .2s;color:var(--ink)}.tipos button em{font-style:normal;background:var(--soft);border-radius:99px;padding:1px 9px;font-size:12.5px}.tipos button.on{background:#09539f;border-color:#09539f;color:#fff}.tipos button.on em{background:#ffffff30}.tipos button:hover{transform:translateY(-2px)}.tbar{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:8px;margin-bottom:12px}.tact{display:flex;gap:6px}
+.tcard{padding:14px}.tipos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tipos button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:9px 14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .2s;color:var(--ink)}.tipos button em{font-style:normal;background:var(--soft);border-radius:99px;padding:1px 9px;font-size:12.5px}.tipos button.on{background:#09539f;border-color:#09539f;color:#fff}.tipos button.on em{background:#ffffff30}.tipos button:hover{transform:translateY(-2px)}.tbar{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:12px}.tact{display:flex;gap:6px}
 .xl{overflow:auto;max-height:68vh;border-radius:12px;border:1px solid var(--line)}
 .xl table{font-size:14px}.xl th{background:#09539f;position:sticky;top:0;z-index:2;white-space:nowrap}.xl td{white-space:nowrap;vertical-align:middle}.xl td.nm>span.w{display:flex;align-items:center;gap:10px}
 .xl tbody tr:hover td{background:light-dark(#e0f2fe,#173563)}
@@ -276,6 +276,23 @@ body[class*="vw-"] .navm button.on{background:#fff;color:#062e63}
 .verb{border:0;border-radius:999px;padding:7px 14px;font:700 13px Inter;cursor:pointer;background:#e30613;color:#fff;box-shadow:0 4px 10px #e3061333;transition:transform .15s,background .2s;white-space:nowrap}.verb:hover{background:#062e63;transform:scale(1.06)}
 .xl th:last-child,.xl td:last-child{position:sticky;right:0;box-shadow:-6px 0 10px #062e6314;text-align:center}.xl td:last-child{background:#fff!important}.xl th:last-child{z-index:3}.verb{padding:6px 11px}
 .mh{background:linear-gradient(120deg,#062e63,#09539f 65%,#2f8fe0)!important;padding-right:56px}.mh::after{content:'';position:absolute;right:0;top:0;bottom:0;width:8px;background:#e30613}
+
+/* ===== Acceso rápido: botones grandes ===== */
+.tipos{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr));gap:10px;margin-bottom:16px}
+.tipos button{display:flex!important;align-items:center;gap:10px;text-align:left;padding:12px 14px!important;border-radius:18px!important;border:2px solid #dbe6f3!important;background:#fff!important;color:#062e63!important;box-shadow:0 6px 16px #062e6312;animation:pop .45s both;min-height:66px}
+.tipos button i{font-style:normal;font-size:24px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#e6f0fb;flex:none}
+.tipos button:nth-child(even) i{background:#fdeaec}
+.tipos button span{display:flex;flex-direction:column;line-height:1.15;font-size:13px;font-weight:700}.tipos button b{font:800 22px Outfit;color:#e30613}
+.tipos button:hover{transform:translateY(-3px);border-color:#09539f!important;box-shadow:0 12px 24px #062e6322}
+.tipos button.on{background:linear-gradient(135deg,#062e63,#09539f)!important;border-color:#062e63!important;color:#fff!important}.tipos button.on b{color:#fff}.tipos button.on i{background:#ffffff26}
+@media (max-width:860px){.tipos{grid-template-columns:repeat(2,1fr)!important;overflow:visible!important}.tipos button{min-height:58px}}
+#v-descargas,body.vw-descargas{--vc:#062e63;--vc2:#e30613;--vt:#eef2f8}
+.dbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:8px}
+.dbtn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:2px solid #dbe6f3;background:#fff;border-radius:20px;padding:18px;cursor:pointer;transition:all .2s;box-shadow:0 6px 16px #062e6312}
+.dbtn i{font-style:normal;font-size:34px}.dbtn b{font:800 22px Outfit;color:#062e63}.dbtn span{color:var(--mut);font-size:13.5px}
+.dbtn:hover{transform:translateY(-3px);border-color:#e30613;box-shadow:0 14px 26px #e3061322}
+.dcount{margin:14px 0 0;font:700 16px Outfit;color:#062e63;background:#eef4fb;border-radius:12px;padding:10px 14px;display:inline-block}
+@media (max-width:860px){.tbar{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -298,8 +315,9 @@ body[class*="vw-"] .navm button.on{background:#fff;color:#062e63}
 <main>
   <section class="view" id="v-panel">
     <div class="hello"><img src="../logo.png" alt="Vamos"><div><h1 id="hola">¡Hola! 👋</h1><p>Aquí están todos los candidatos registrados de Vamos.</p></div><button class="btn" data-go="nuevo">➕ Registrar</button></div>
-    <div class="card tcard">
-      <div class="tipos" id="tTipo"></div><div class="fchips" id="fch"></div><div class="tbar"><input id="tQ" type="search" placeholder="🔎 Buscar por nombre…"><select id="tDep"></select><select id="tMun"></select><select id="tCar"></select><div class="tact"><button class="btn sec sm" id="tX" title="Descargar Excel">📗 Excel</button><button class="btn sec sm" id="tP" title="Descargar PDF">📕 PDF</button></div></div>
+    <h2 class="sth" style="margin-top:4px">🚀 Acceso rápido</h2>
+    <div class="tipos" id="tTipo"></div>
+    <div class="card tcard"><div class="fchips" id="fch"></div><div class="tbar"><input id="tQ" type="search" placeholder="🔎 Buscar por nombre, departamento o municipio…"><select id="tDep" hidden></select><select id="tMun" hidden></select><select id="tCar" hidden></select></div>
       <div class="xl"><table id="tabla"></table></div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px"><p class="hint" id="tCount" style="margin:0 2px"></p><div id="pruebasW" hidden style="display:flex;gap:6px"><button class="btn sec sm" id="addPru">🧪 Agregar 4 de prueba</button><button class="btn ghost sm" id="delPru">🧹 Quitar pruebas</button></div></div>
     </div>
@@ -317,7 +335,7 @@ body[class*="vw-"] .navm button.on{background:#fff;color:#062e63}
   </section>
 
   <section class="view" id="v-resumen">
-    <div class="top"><div><h1>General de registros</h1><p id="rSub">Filtra por cargo, departamento y municipio</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn blue" id="rAn" data-an="">📊 Análisis del territorio</button><button class="btn sec" id="rExp">⬇ Excel</button><button class="btn sec" id="rPdf">⬇ PDF</button></div></div>
+    <div class="top"><div><h1>General de registros</h1><p id="rSub">Filtra por cargo, departamento y municipio</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn blue" id="rAn" data-an="">📊 Análisis del territorio</button></div></div>
     <div class="card"><div class="filters" style="grid-template-columns:repeat(5,minmax(0,1fr));margin:0"><select id="rCargo"></select><select id="rDep"></select><select id="rMun"></select><select id="rEst"></select><select id="rSexo"><option value="">Todos (sexo)</option><option>Mujer</option><option>Hombre</option><option>Otro</option></select></div>
       <div class="chips2" id="rQuick"></div></div>
     <div class="kpis" id="rK"></div>
@@ -378,6 +396,15 @@ body[class*="vw-"] .navm button.on{background:#fff;color:#062e63}
     <div class="card"><h3>Bitácora de cambios</h3><div class="scroll" style="max-height:45vh"><table><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Candidato</th></tr></thead><tbody id="bit"></tbody></table></div></div>
   </section>
 
+  <section class="view" id="v-descargas">
+    <div class="top"><div><h1>📥 Descargas</h1><p>Baja la información en Excel o PDF</p></div></div>
+    <div class="card"><h3>1️⃣ ¿Qué quieres descargar?</h3>
+      <div class="form" style="margin-top:8px"><div><label>📍 Departamento</label><select id="dDep"></select></div><div><label>🏘️ Municipio</label><select id="dMun"></select></div><div><label>🏛️ Cargo</label><select id="dCar"></select></div><div><label>🚦 Estado</label><select id="dEst"></select></div></div>
+      <p class="dcount" id="dCount"></p></div>
+    <div class="card"><h3>2️⃣ Elige el formato</h3>
+      <div class="dbtns"><button class="dbtn" id="dX"><i>📗</i><b>Excel</b><span>Lista completa y hoja de resumen, para trabajar los datos</span></button><button class="dbtn" id="dP"><i>📕</i><b>PDF</b><span>Reporte con logo de VAMOS, listo para imprimir o enviar</span></button></div>
+      <p class="hint" id="dNota"></p></div>
+  </section>
   <section class="view" id="v-instalar">
     <div class="top"><div><h1>Instalar y compartir</h1><p>Gratis, en el teléfono o la computadora</p></div></div>
     <div class="card"><div class="qrw"><img src="qr-registro.png" alt="Código QR para abrir la app de registro de candidatos"><div style="flex:1;min-width:220px"><h3>Comparte la app con el equipo</h3><p>Muestra este código: lo escanean con la cámara y se abre la app. Cada persona entra con el usuario que le da el administrador.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="qr-registro.png" download="QR-Registro-Candidatos-Vamos.png" style="text-decoration:none">⬇ Descargar QR</a><button class="btn sec" id="shr">Compartir enlace</button></div></div></div></div>
@@ -417,8 +444,8 @@ const MUNI=['Alcalde','Síndico','Concejal','Síndico suplente','Concejal suplen
 const MUNG=['Guatemala','Villa Canales','Mixco','Villa Nueva','San Juan Sacatepéquez','San Miguel Petapa','Chinautla','Amatitlán','Santa Catarina Pinula','San José Pinula','Palencia','San Pedro Ayampuc','Fraijanes','San Pedro Sacatepéquez','San Raymundo','Chuarrancho','San José del Golfo'];
 const EST=[['prop','🆕 Propuesto','Registrado, falta revisar'],['rev','🔍 En revisión','Revisando perfil y papelería'],['apr','👍 Aprobado','Aprobado por el partido'],['ins','✅ Inscrito en el TSE','Inscripción confirmada'],['rec','⛔ No aprobado','No continúa']];
 const DOCS=['Constancia de afiliación a Vamos','Copia de DPI','Certificado de nacimiento (RENAP)','Antecedentes penales','Antecedentes policíacos','Constancia de ciudadanía del TSE','Finiquito de la Contraloría (si manejó fondos públicos)','Fotografía reciente','Hoja de vida','Declaración jurada'];
-const ICON={panel:'M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z',catalogo:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',nuevo:'M12 5v14M5 12h14',permisos:'M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',instalar:'M12 3v12M7 10l5 5 5-5M5 21h14',resumen:'M4 20V10M10 20V4M16 20v-8M22 20H2',mapa:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',masiva:'M12 16V4M7 9l5-5 5 5M4 20h16',ayuda:'M12 22a10 10 0 110-20 10 10 0 010 20zM9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 4M12 17h.01'};
-const VIEWS=[['panel','Inicio'],['nuevo','Registro'],['resumen','General'],['permisos','Permisos'],['instalar','Instalar'],['ayuda','Ayuda'],['masiva','Carga masiva']];
+const ICON={panel:'M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z',catalogo:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',nuevo:'M12 5v14M5 12h14',permisos:'M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',descargas:'M4 4h10l6 6v10H4zM14 4v6h6M12 12v6M9 15l3 3 3-3',instalar:'M12 3v12M7 10l5 5 5-5M5 21h14',resumen:'M4 20V10M10 20V4M16 20v-8M22 20H2',mapa:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',masiva:'M12 16V4M7 9l5-5 5 5M4 20h16',ayuda:'M12 22a10 10 0 110-20 10 10 0 010 20zM9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 4M12 17h.01'};
+const VIEWS=[['panel','Inicio'],['nuevo','Registro'],['resumen','General'],['permisos','Permisos'],['descargas','Descargas'],['instalar','Instalar'],['ayuda','Ayuda'],['masiva','Carga masiva']];
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[k]}"/></svg>`;
 let FB=null,db=null,ME=null,ROL='v',C=[],PRIV={},PERM=[],editId=null,step=0,fotoData='',vista='g',unsubs=[];
 const isEd=()=>ROL==='a'||ROL==='e',isAd=()=>ROL==='a',canReg=()=>true;
@@ -451,9 +478,9 @@ function render(){const v=document.querySelector('.view.on')?.id;if(!v)return;
     const m=a.filter(c=>c.sexo==='Mujer').length,dep=new Set(a.map(DEP)).size;
     $('kpis').innerHTML=[['🗳️',a.length,'candidatos',{}],['👩',m,'mujeres',{sexo:'Mujer'}],['👨',a.filter(c=>c.sexo==='Hombre').length,'hombres',{sexo:'Hombre'}],['🏛️',a.filter(c=>/Diputado/.test(c.cargo)).length,'diputados',{tipo:'dip'}],['🏠',a.filter(c=>c.cargo==='Alcalde').length,'alcaldes',{tipo:'alc'}],['✅',a.filter(c=>['apr','ins'].includes(c.estado)).length,'aprobados',{est:'apr,ins'}]].map((k,i)=>`<div class="clk" ${ver(k[3])} title="Ver en la tabla" style="animation-delay:${i*.06}s"><i>${k[0]}</i><span><b>${k[1]}</b>${k[2]}</span></div>`).join('');
     const keep=(id,l,ph)=>{const v=$(id).value;$(id).innerHTML=opt(l,ph);if(l.includes(v))$(id).value=v};
-    const TIP=[['','🗳️ Todos',x=>true],['dip','🏛️ Diputados',x=>/Diputado/.test(x.cargo)],['alc','🏠 Alcaldes',x=>x.cargo==='Alcalde'],['sin','📋 Síndicos',x=>/Síndico/.test(x.cargo)],['con','👥 Concejales',x=>/Concejal/.test(x.cargo)],['pre','⭐ Presidencia',x=>/Presidente/.test(x.cargo)]];
-    window._tipo=window._tipo||'';$('tTipo').innerHTML=TIP.filter(t=>!t[0]||a.some(t[2])||t[0]===window._tipo).map(t=>`<button data-tipo="${t[0]}" class="${t[0]===window._tipo?'on':''}">${t[1]} <em>${a.filter(t[2]).length}</em></button>`).join('');
-    const tf=(TIP.find(t=>t[0]===window._tipo)||TIP[0])[2];
+    const TIP=[['','🗳️','Todos',x=>true],['dist','🏛️','Diputados distritales',x=>x.cargo==='Diputado distrital'],['nac','🇬🇹','Diputados lista nacional',x=>x.cargo==='Diputado por lista nacional'],['par','🌎','Parlacen',x=>x.cargo==='Diputado al Parlacen'],['alc','🏠','Alcaldes',x=>x.cargo==='Alcalde'],['sin','📋','Síndicos',x=>/Síndico/.test(x.cargo)],['con','👥','Concejales',x=>/Concejal/.test(x.cargo)],['pre','⭐','Presidencia',x=>/Presidente/.test(x.cargo)],['dip','🏛️','Diputados (todos)',x=>/Diputado/.test(x.cargo)]];
+    window._tipo=window._tipo||'';$('tTipo').innerHTML=TIP.filter(t=>t[0]!=='dip'||window._tipo==='dip').map((t,i)=>`<button data-tipo="${t[0]}" class="${t[0]===window._tipo?'on':''}" style="animation-delay:${i*.04}s"><i>${t[1]}</i><span><b>${a.filter(t[3]).length}</b>${t[2]}</span></button>`).join('');
+    const tf=(TIP.find(t=>t[0]===window._tipo)||TIP[0])[3];
     keep('tDep',[...new Set(a.map(DEP))].sort(),'📍 Departamento');const fd=$('tDep').value;
     keep('tMun',[...new Set(a.filter(c=>!fd||DEP(c)===fd).map(c=>c.municipio).filter(Boolean))].sort(),fd?'🏘️ Municipio':'🏘️ Municipio (elige depto.)');const fm=$('tMun').value;
     keep('tCar',CARGOS.filter(c=>a.some(x=>x.cargo===c&&tf(x))),'🏛️ Cargo');
@@ -471,10 +498,11 @@ function render(){const v=document.querySelector('.view.on')?.id;if(!v)return;
     $('cat').innerHTML=vista==='g'?'<div class="grid">'+l.map((c,i)=>`<div class="cc" data-id="${c.id}" style="animation-delay:${Math.min(i,12)*.04}s"><div class="ph">${c.foto?`<img src="${c.foto}" alt="" loading="lazy">`:`<span class="ini">${esc(ini(c))}</span>`}<span class="est">${estB(c)}</span>${c.casilla?`<span class="cas">#${esc(c.casilla)}</span>`:''}</div><div class="bd"><b>${esc(nom(c))}</b><small>${esc(c.cargo||'')}</small><small>${esc(c.distrito||'')}${c.municipio?' · '+esc(c.municipio):''}</small></div><div class="ft"><span>Papelería ${avance(c)}%</span><span class="prog"><i style="width:${avance(c)}%"></i></span></div></div>`).join('')+'</div>'
      :'<div class="scroll"><table><thead><tr><th>#</th><th>Nombre</th><th>Cargo</th><th>Distrito</th><th>Municipio</th><th>Sexo</th><th>Estado</th><th>Papelería</th></tr></thead><tbody>'+l.map(c=>`<tr data-id="${c.id}"><td>${esc(c.casilla||'')}</td><td><b>${esc(nom(c))}</b></td><td>${esc(c.cargo||'')}</td><td>${esc(c.distrito||'')}</td><td>${esc(c.municipio||'')}</td><td>${esc(c.sexo||'')}</td><td>${estB(c)}</td><td>${avance(c)}%</td></tr>`).join('')+'</tbody></table></div>'}
   if(v==='v-resumen')rRender();
+  if(v==='v-descargas')dRender();
   if(v==='v-permisos'&&isAd()){$('pList').innerHTML=PERM.length?PERM.map(p=>`<div><span>${p.nivel==='todo'?'⭐':'✍'} <b>${esc(p.id.replace(DOM,''))}</b><br><small class="hint">${p.nivel==='todo'?'Hacer de todo':'Registrar y ver'} · desde ${fch(p.dado)}</small></span><button class="btn sec sm" data-quita="${esc(p.id)}">Quitar</button></div>`).join(''):'<p class="hint">Nadie más tiene permiso todavía.</p>'}}
 ['fQ','fCargo','fDist','fEst','fOrd','fArch','tQ','tMun','tCar'].forEach(i=>$(i)&&$(i).addEventListener('input',render));$('tDep').addEventListener('input',()=>{$('tMun').value='';render()});
 $('tTipo').onclick=e=>{const b=e.target.closest('[data-tipo]');if(!b)return;window._tipo=b.dataset.tipo;$('tCar').value='';render()};
-$('tX').onclick=()=>expCSV(window._tl||[],'Candidatos_Vamos_2027.csv');$('tP').onclick=()=>expPDF(window._tl||[],'Candidatos de Vamos',[$('tDep').value,$('tMun').value,$('tCar').value].filter(Boolean).join(' · ')||'Todos los candidatos');
+
 $('vista').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;vista=b.dataset.v;$('vista').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t&&!e.target.closest('.md'))ficha(t.dataset.id)});
 function ficha(id){const c=C.find(x=>x.id===id);if(!c)return;const p=PRIV[id]||{};const f=(k,v)=>v?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:'';
@@ -563,8 +591,8 @@ function rRender(){rFill();const l=rLista(),n=l.length,m=l.filter(c=>c.sexo==='M
 ['rCargo','rDep','rMun','rEst','rSexo'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='rDep')$('rMun').value='';rRender()}));
 $('rQuick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;$('rCargo').value=b.dataset.q;if(!b.dataset.q){$('rDep').value='';$('rMun').value='';$('rEst').value='';$('rSexo').value=''}rRender()};
 
-$('rPdf').onclick=()=>expPDF(rLista(),'General de candidatos',[$('rCargo').value||'Todos los cargos',$('rDep').value,$('rMun').value].filter(Boolean).join(' · '));
-$('rExp').onclick=()=>expCSV(rLista(),'Resumen_Candidatos_Vamos.csv');
+
+
 
 /* MAPA */
 /* ===== Mapa ===== */
@@ -722,6 +750,17 @@ function verTabla(f={}){window._tipo=f.tipo||'';window._est=f.est||'';window._se
 document.addEventListener('click',e=>{const x=e.target.closest('[data-fx]');if(x){window['_'+x.dataset.fx]='';render();return}
   const v=e.target.closest('[data-ver]');if(!v)return;e.preventDefault();try{verTabla(JSON.parse(v.dataset.ver))}catch(_){}});
 const ver=o=>`data-ver='${JSON.stringify(o).replace(/'/g,"&#39;")}'`;
+
+/* ===== Descargas ===== */
+function dLista(){const d=$('dDep').value,m=$('dMun').value,c=$('dCar').value,e=$('dEst').value;return C.filter(x=>!x.archivado&&(!d||DEP(x)===d)&&(!m||x.municipio===m)&&(!c||x.cargo===c)&&(!e||(x.estado||'prop')===e)).sort((x,y)=>DEP(x).localeCompare(DEP(y))||String(x.municipio||'').localeCompare(String(y.municipio||''))||CARGOS.indexOf(x.cargo)-CARGOS.indexOf(y.cargo))}
+function dRender(){const a=C.filter(c=>!c.archivado),keep=(id,l,ph)=>{const v=$(id).value;$(id).innerHTML=opt(l,ph);if(l.includes(v))$(id).value=v};
+  keep('dDep',[...new Set(a.map(DEP))].sort(),'Todos');const d=$('dDep').value;keep('dMun',[...new Set(a.filter(c=>!d||DEP(c)===d).map(c=>c.municipio).filter(Boolean))].sort(),'Todos');keep('dCar',CARGOS.filter(c=>a.some(x=>x.cargo===c)),'Todos');
+  if(!$('dEst').options.length)$('dEst').innerHTML=opt(EST.map(e=>[e[0],e[1]]),'Todos');
+  const n=dLista().length;$('dCount').textContent=`📄 ${n} candidato${n===1?'':'s'} en la descarga`;$('dNota').textContent=isEd()?'Incluye teléfono, correo y DPI porque tienes permiso para verlos.':'Sin teléfono ni DPI: solo los ve quien tiene "Hacer de todo".'}
+['dDep','dMun','dCar','dEst'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='dDep')$('dMun').value='';dRender()}));
+const dTit=()=>[$('dDep').value,$('dMun').value,$('dCar').value].filter(Boolean).join(' · ')||'Todos los candidatos';
+$('dX').onclick=()=>{const l=dLista();if(!l.length)return toast('No hay candidatos con esos filtros','bad');expCSV(l,'Candidatos_VAMOS_'+dTit().replace(/[^\wáéíóúñÁÉÍÓÚÑ ]/g,'').replace(/\s+/g,'_')+'.csv')};
+$('dP').onclick=()=>{const l=dLista();if(!l.length)return toast('No hay candidatos con esos filtros','bad');expPDF(l,'Candidatos de VAMOS',dTit())};
 /* permisos */
 $('pAdd').onclick=async()=>{let u=$('pU').value.trim().toLowerCase();if(!u)return;if(!u.includes('@'))u+=DOM;if(ADMINS.includes(u))return toast('El administrador ya tiene todos los permisos');try{const nv=$('pN').value;await db.doc('permisos/'+u).set({nivel:nv,dado:Date.now(),por:ME.email});$('pU').value='';toast((nv==='todo'?'Hacer de todo: ':'Registrar y ver: ')+u.replace(DOM,''),'ok');bit((nv==='todo'?'Dio hacer de todo a ':'Dejó en registrar y ver a ')+u.replace(DOM,''),{})}catch(e){toast('No se pudo dar el permiso','bad')}};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-quita]');if(!b)return;const u=b.dataset.quita;if(!(await confirmar('Quitar permiso',`${u.replace(DOM,'')} vuelve al permiso normal: registrar y ver.`,'Quitar',true)))return;await db.doc('permisos/'+u).delete();toast('Permiso quitado','ok');bit('Quitó permiso a '+u.replace(DOM,''),{})});
