@@ -13,8 +13,6 @@
 <link rel="apple-touch-icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
@@ -93,6 +91,22 @@ td.num,th.num{text-align:center}tfoot td{font-weight:800;background:light-dark(#
 .leaflet-popup-content{font:13px/1.45 Inter;margin:12px 14px}.leaflet-popup-content b{font-size:14px}
 .mstat{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}.mstat span{border-radius:10px;padding:7px 12px;font-weight:700;font-size:13.5px}.ms-ok{background:#dcfce7;color:#166534}.ms-er{background:#fee2e2;color:#991b1b}.ms-du{background:#fef3c7;color:#92400e}
 tr.r-er td{background:light-dark(#fff1f2,#3b1520)!important}tr.r-du td{background:light-dark(#fffbeb,#3a2c10)!important}.pbar{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;margin:10px 0}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#09539f,#14a06a);transition:width .3s}
+
+/* ===== Inicio amigable ===== */
+.hello{display:flex;align-items:center;gap:14px;margin-bottom:14px;background:linear-gradient(120deg,#041f45,#09539f 65%,#0b6bc7);color:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 14px 30px #062e6333;position:relative;overflow:hidden}
+.hello::after{content:"⭐";position:absolute;right:110px;top:-6px;font-size:60px;opacity:.12;animation:float 4s ease-in-out infinite alternate}
+.hello img{width:58px;height:58px;border-radius:16px;background:#fff;padding:5px;object-fit:contain;animation:float 3.5s ease-in-out infinite alternate}.hello h1{color:#fff;font-size:24px;margin:0}.hello p{margin:2px 0 0;opacity:.85}.hello>div{flex:1}
+.chipsK{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.chipsK div{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:var(--sh);animation:pop .45s both}
+.chipsK i{font-style:normal;font-size:26px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft)}.chipsK b{display:block;font:800 22px Outfit}.chipsK span{font-size:12.5px;color:var(--mut)}
+.tcard{padding:14px}.tbar{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:8px;margin-bottom:12px}.tact{display:flex;gap:6px}
+.xl{overflow:auto;max-height:68vh;border-radius:12px;border:1px solid var(--line)}
+.xl table{font-size:14px}.xl th{background:#09539f;position:sticky;top:0;z-index:2;white-space:nowrap}.xl td{white-space:nowrap;vertical-align:middle}.xl td.nm>span.w{display:flex;align-items:center;gap:10px}
+.xl tbody tr:hover td{background:light-dark(#e0f2fe,#173563)}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12.5px Outfit;flex:none;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
+.rown{color:var(--mut);font-size:12px;text-align:center}
+.otro{margin-top:6px}
+.confe{position:fixed;inset:0;pointer-events:none;z-index:950;overflow:hidden}.confe i{position:absolute;top:-20px;font-style:normal;font-size:22px;animation:caer 1.6s ease-in forwards}@keyframes caer{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+@media (max-width:860px){.hello{padding-right:60px}.chipsK div{min-width:calc(33% - 8px);padding:9px}.chipsK i{width:34px;height:34px;font-size:20px}.chipsK b{font-size:18px}.xl th:nth-child(6),.xl td:nth-child(6),.xl th:nth-child(7),.xl td:nth-child(7),.xl th:nth-child(1),.xl td:nth-child(1){display:none}.tbar{grid-template-columns:1fr 1fr}.tbar input{grid-column:1/-1}.tact{grid-column:1/-1}.hello .btn{display:none}}
 /* modal */
 .ov{position:fixed;inset:0;background:#06183acc;backdrop-filter:blur(4px);z-index:500;display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s}.ov.on{opacity:1;pointer-events:auto}
 .md{background:var(--card);border-radius:22px;width:min(100%,820px);max-height:92vh;overflow:auto;box-shadow:0 30px 80px #0008;transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.ov.on .md{transform:none}.md.sm{width:min(100%,430px)}
@@ -147,10 +161,13 @@ tr.r-er td{background:light-dark(#fff1f2,#3b1520)!important}tr.r-du td{backgroun
 </aside>
 <main>
   <section class="view" id="v-panel">
-    <div class="hero"><span class="bub b1"></span><span class="bub b2"></span><span class="bub b3"></span><span class="rs"></span><img class="hl" src="../logo.png" alt="Vamos"><div class="tx"><h1>Registro de candidatos</h1><p>Partido Vamos · Elecciones generales del 27 de junio de 2027. Registra, revisa y da seguimiento a cada candidato en un solo lugar.</p><div class="acts"><button class="btn" data-go="nuevo">＋ Registrar candidato</button><button class="btn w" data-go="catalogo">🔍 Buscar candidatos</button><button class="btn w" data-go="resumen">📊 General</button></div></div></div>
-    <div class="kpis" id="kpis"></div>
-    <div class="two"><div class="card"><h3>Por cargo</h3><div class="bars" id="bCargo"></div></div><div class="card"><h3>Por distrito</h3><div class="bars" id="bDist"></div></div></div>
-    <div class="two"><div class="card"><h3>Por estado</h3><div class="bars" id="bEst"></div></div><div class="card"><h3>Últimos registros</h3><div id="ult"></div></div></div>
+    <div class="hello"><img src="../logo.png" alt="Vamos"><div><h1 id="hola">¡Hola! 👋</h1><p>Aquí están todos los candidatos registrados de Vamos.</p></div><button class="btn" data-go="nuevo">➕ Registrar</button></div>
+    <div class="chipsK" id="kpis"></div>
+    <div class="card tcard">
+      <div class="tbar"><input id="tQ" type="search" placeholder="🔎 Buscar nombre, municipio…"><select id="tDep"></select><select id="tCar"></select><select id="tEst"></select><div class="tact"><button class="btn sec sm" id="tX" title="Descargar Excel">📗 Excel</button><button class="btn sec sm" id="tP" title="Descargar PDF">📕 PDF</button></div></div>
+      <div class="xl"><table id="tabla"></table></div>
+      <p class="hint" id="tCount" style="margin:10px 2px 0"></p>
+    </div>
   </section>
 
   <section class="view" id="v-catalogo">
@@ -169,20 +186,12 @@ tr.r-er td{background:light-dark(#fff1f2,#3b1520)!important}tr.r-du td{backgroun
     <div class="card" id="cobW"><h3>Cobertura de alcaldías · departamento de Guatemala</h3><p class="hint">Municipios con candidato a alcalde registrado. Toca un municipio para ver su análisis.</p><div class="cob" id="cob"></div></div>
     <div class="card"><h3 id="lTit">Listado consolidado</h3><div id="rList"></div></div>
   </section>
-  <section class="view" id="v-mapa">
-    <div class="top"><div><h1>Mapa de Guatemala</h1><p id="mSub">Candidatos registrados por departamento</p></div><div class="seg" id="mModo"><button class="on" data-m="pais">🇬🇹 Guatemala</button><button data-m="dist">📍 Distrito de Guatemala</button></div></div>
-    <div class="kpis" id="mK"></div>
-    <div class="card" style="padding:12px"><div class="chips2" id="capas" style="margin:0 0 10px" hidden><button class="on" data-l="cand">🗳 Candidatos por municipio</button><button class="on" data-l="opo">🟢 Oportunidades</button><button class="on" data-l="pro">🔴 Problemas</button></div>
-      <div class="mapw"><div id="mapa" class="map"></div><div class="mleg" id="mleg"></div></div>
-      <p class="hint" id="mHint">Toca un departamento para ver datos del TSE, historia de Vamos y candidatos.</p><p class="hint" style="margin:0">Fuente: TSE, padrón electoral 2023; Ley Electoral (art. 205). Historia: PDF del equipo.</p></div>
-    <div class="card" id="mInfo" hidden></div>
-  </section>
   <section class="view" id="v-nuevo">
     <div class="top"><div><h1 id="fTit">Registro de candidato</h1><p>Los campos con <span class="req">*</span> son obligatorios.</p></div></div>
     <div class="card" id="masivo" hidden><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h3 style="margin:0">📥 Carga masiva desde Excel</h3><p class="hint" style="margin:4px 0 0">Sube muchos candidatos a la vez. Descarga la plantilla, llénala y súbela.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" id="mPlant" type="button">⬇ Plantilla Excel</button><label class="btn blue" style="margin:0;color:#fff">📤 Subir archivo<input type="file" id="mFile" accept=".xlsx,.xls,.csv" hidden></label></div></div>
       <div id="mPrev"></div></div>
     <div class="card">
-      <div class="steps" id="stp"><span class="on">1. Datos personales</span><span>2. Candidatura</span><span>3. Contacto</span><span>4. Papelería</span></div>
+      <div class="steps" id="stp"><span class="on">👤 Datos</span><span>🏛️ Candidatura</span><span>📞 Contacto</span><span>📄 Papelería</span></div>
       <form id="frm" novalidate>
         <div class="fstep on" data-s="0"><div class="form">
           <div class="full photo"><div class="pv" id="pv">📷</div><div><label>Fotografía</label><input type="file" id="foto" accept="image/*" style="max-width:280px"><div class="hint">Se reduce automáticamente para que cargue rápido.</div><button type="button" class="btn ghost sm" id="quitaFoto" hidden>Quitar foto</button></div></div>
@@ -190,17 +199,17 @@ tr.r-er td{background:light-dark(#fff1f2,#3b1520)!important}tr.r-du td{backgroun
           <div><label>Apellidos <span class="req">*</span></label><input name="apellidos" required></div>
           <div><label>Sexo <span class="req">*</span></label><select name="sexo" required><option value="">Elegir…</option><option>Mujer</option><option>Hombre</option></select></div>
           <div><label>Fecha de nacimiento</label><input name="nac" type="date"></div>
-          <div><label>Profesión u oficio</label><input name="profesion" list="lProf"></div>
-          <div><label>Pueblo / comunidad lingüística</label><select name="pueblo"><option value="">Elegir…</option><option>Ladino / mestizo</option><option>Maya</option><option>Garífuna</option><option>Xinka</option><option>Otro</option></select></div>
-          <div><label>Sector que representa</label><input name="sector" list="lSector" placeholder="Ej.: jóvenes, transporte, emprendedores"></div>
+          <div><label>Profesión u oficio</label><select data-cat="profesion"></select><input name="profesion" class="otro" placeholder="Escribe la profesión" hidden></div>
+          <div><label>Pueblo</label><select data-cat="pueblo"></select><input name="pueblo" class="otro" placeholder="Escribe el pueblo" hidden></div>
+          <div><label>Sector que representa</label><select data-cat="sector"></select><input name="sector" class="otro" placeholder="Escribe el sector" hidden></div>
         </div></div>
         <div class="fstep" data-s="1"><div class="form">
           <div><label>Cargo <span class="req">*</span></label><select name="cargo" required id="sCargo"></select></div>
           <div><label>Departamento <span class="req">*</span></label><select name="departamento" required id="sDep"></select></div>
-          <div><label>Municipio <span id="mReq" class="req" hidden>*</span></label><input name="municipio" list="lMun" id="iMun" placeholder="Escribe o elige"></div>
+          <div><label>Municipio <span id="mReq" class="req" hidden>*</span></label><select data-cat="municipio" id="sMun"></select><input name="municipio" id="iMun" class="otro" placeholder="Escribe el municipio" hidden></div>
           <div><label>Distrito electoral <span class="req">*</span></label><select name="distrito" required id="sDist"></select><div class="hint">Se llena solo según el cargo y el lugar.</div></div>
-          <div><label>Casilla propuesta</label><input name="casilla" type="number" min="1" max="160"></div>
-          <div><label>Afiliado a Vamos desde</label><input name="afiliado" type="month"></div>
+          <div><label>Casilla propuesta</label><select data-cat="casilla"></select><input name="casilla" class="otro" inputmode="numeric" placeholder="Escribe el número" hidden></div>
+          <div><label>Afiliado a Vamos desde</label><select data-cat="afiliado"></select><input name="afiliado" class="otro" placeholder="Escribe el año" hidden></div>
           <div><label>Propuesto por</label><input name="propone" placeholder="Nombre de quien lo propone"></div>
           <div class="full"><label>Trayectoria y liderazgo</label><textarea name="trayectoria" placeholder="Cargos, organizaciones, trabajo comunitario…"></textarea></div>
         </div></div>
@@ -242,7 +251,7 @@ tr.r-er td{background:light-dark(#fff1f2,#3b1520)!important}tr.r-du td{backgroun
     <div class="top"><div><h1>Cómo funciona</h1><p>Permisos y buenas prácticas</p></div></div>
     <div class="two">
       <div class="card"><h3>Quién puede hacer qué</h3><table><thead><tr><th>Acción</th><th>Registrar y ver</th><th>Hacer de todo</th><th>Administrador</th></tr></thead><tbody>
-        <tr><td>Buscar, ver fichas, General y Mapa</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Registrar candidatos</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Carga masiva desde Excel</td><td>—</td><td>—</td><td>✔</td></tr><tr><td>Descargar Excel y PDF</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Ver teléfono, DPI y dirección</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Editar, cambiar estado y archivar</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Borrar</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Dar permisos y ver bitácora</td><td>—</td><td>—</td><td>✔</td></tr></tbody></table></div>
+        <tr><td>Ver la tabla, fichas y General</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Registrar candidatos</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Carga masiva desde Excel</td><td>—</td><td>—</td><td>✔</td></tr><tr><td>Descargar Excel y PDF</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Ver teléfono, DPI y dirección</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Editar, cambiar estado y archivar</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Borrar</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Dar permisos y ver bitácora</td><td>—</td><td>—</td><td>✔</td></tr></tbody></table></div>
       <div class="card"><h3>Estados del candidato</h3><div id="estAy"></div><h3 style="margin-top:14px">Recomendaciones</h3><ul style="margin:0;padding-left:18px"><li>Revisa duplicados: la app avisa si ya existe alguien con el mismo nombre o DPI.</li><li>Pide la foto de frente, fondo claro.</li><li>Usa "Archivar" en lugar de borrar: así queda historial.</li><li>No compartas tu usuario: cada cambio queda en la bitácora con tu nombre.</li></ul></div>
     </div>
   </section>
@@ -263,10 +272,10 @@ const DIST=['Lista nacional','Parlacen','Distrito Central','Distrito de Guatemal
 const DEPS=['Guatemala','Alta Verapaz','Baja Verapaz','Chimaltenango','Chiquimula','El Progreso','Escuintla','Huehuetenango','Izabal','Jalapa','Jutiapa','Petén','Quetzaltenango','Quiché','Retalhuleu','Sacatepéquez','San Marcos','Santa Rosa','Sololá','Suchitepéquez','Totonicapán','Zacapa'];
 const MUNI=['Alcalde','Síndico','Concejal','Síndico suplente','Concejal suplente'];
 const MUNG=['Guatemala','Villa Canales','Mixco','Villa Nueva','San Juan Sacatepéquez','San Miguel Petapa','Chinautla','Amatitlán','Santa Catarina Pinula','San José Pinula','Palencia','San Pedro Ayampuc','Fraijanes','San Pedro Sacatepéquez','San Raymundo','Chuarrancho','San José del Golfo'];
-const EST=[['prop','Propuesto','Registrado, falta revisar'],['rev','En revisión','Revisando perfil y papelería'],['apr','Aprobado','Aprobado por el partido'],['ins','Inscrito en el TSE','Inscripción confirmada'],['rec','No aprobado','No continúa']];
+const EST=[['prop','🆕 Propuesto','Registrado, falta revisar'],['rev','🔍 En revisión','Revisando perfil y papelería'],['apr','👍 Aprobado','Aprobado por el partido'],['ins','✅ Inscrito en el TSE','Inscripción confirmada'],['rec','⛔ No aprobado','No continúa']];
 const DOCS=['Constancia de afiliación a Vamos','Copia de DPI','Certificado de nacimiento (RENAP)','Antecedentes penales','Antecedentes policíacos','Constancia de ciudadanía del TSE','Finiquito de la Contraloría (si manejó fondos públicos)','Fotografía reciente','Hoja de vida','Declaración jurada'];
 const ICON={panel:'M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z',catalogo:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',nuevo:'M12 5v14M5 12h14',permisos:'M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',instalar:'M12 3v12M7 10l5 5 5-5M5 21h14',resumen:'M4 20V10M10 20V4M16 20v-8M22 20H2',mapa:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',ayuda:'M12 22a10 10 0 110-20 10 10 0 010 20zM9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 4M12 17h.01'};
-const VIEWS=[['panel','Inicio'],['nuevo','Registro'],['catalogo','Buscar'],['resumen','General'],['mapa','Mapa'],['permisos','Permisos'],['instalar','Instalar'],['ayuda','Ayuda']];
+const VIEWS=[['panel','Inicio'],['nuevo','Registro'],['resumen','General'],['permisos','Permisos'],['instalar','Instalar'],['ayuda','Ayuda']];
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[k]}"/></svg>`;
 let FB=null,db=null,ME=null,ROL='v',C=[],PRIV={},PERM=[],editId=null,step=0,fotoData='',vista='g',unsubs=[];
 const isEd=()=>ROL==='a'||ROL==='e',isAd=()=>ROL==='a',canReg=()=>true;
@@ -294,19 +303,26 @@ function lista(){const q=$('fQ').value.trim().toLowerCase(),fc=$('fCargo').value
 function bars(el,obj){const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,8),mx=Math.max(1,...e.map(x=>x[1]));$(el).innerHTML=e.length?e.map(([k,v],i)=>`<div><span title="${esc(k)}">${esc(k)}</span><i style="width:${100*v/mx}%;animation-delay:${i*.06}s"></i><em>${v}</em></div>`).join(''):'<p class="hint">Sin registros todavía.</p>'}
 function countUp(el){el.querySelectorAll('b').forEach(b=>{const t=+b.dataset.v;const st=performance.now();const f=n=>{const k=Math.min(1,(n-st)/1000);b.textContent=Math.round(t*(1-Math.pow(1-k,3)))+(b.dataset.s||'');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 function render(){const v=document.querySelector('.view.on')?.id;if(!v)return;
-  if(v==='v-panel'){const a=C.filter(c=>!c.archivado),m=a.filter(c=>c.sexo==='Mujer').length,j=a.filter(c=>{const e=edad(c.nac);return e&&e<=35}).length,ins=a.filter(c=>c.estado==='ins'||c.estado==='apr').length,pap=a.length?Math.round(a.reduce((s,c)=>s+avance(c),0)/a.length):0;
-    $('kpis').innerHTML=[['k1',a.length,'candidatos registrados',''],['k2',a.length?Math.round(100*m/a.length):0,'son mujeres','%'],['k3',j,'jóvenes de 35 años o menos',''],['k4',ins,'aprobados o inscritos',''],['k5',pap,'de papelería completa (promedio)','%']].map(k=>`<div class="kpi ${k[0]}"><b data-v="${k[1]}" data-s="${k[3]}">0</b><span>${k[2]}</span></div>`).join('');countUp($('kpis'));
-    const g=f=>a.reduce((o,c)=>{const k=f(c)||'Sin dato';o[k]=(o[k]||0)+1;return o},{});bars('bCargo',g(c=>c.cargo));bars('bDist',g(c=>c.distrito));bars('bEst',g(c=>(EST.find(e=>e[0]===(c.estado||'prop'))||EST[0])[1]));
-    const u=[...a].sort((x,y)=>(y.creado||0)-(x.creado||0)).slice(0,6);$('ult').innerHTML=u.length?u.map(c=>`<div class="plist"><div style="cursor:pointer" data-id="${c.id}"><span><b>${esc(nom(c))}</b><br><small class="hint">${esc(c.cargo||'')} · ${esc(c.distrito||'')}</small></span>${estB(c)}</div></div>`).join(''):'<div class="empty" style="padding:10px"><svg class="ill" viewBox="0 0 220 150" fill="none"><rect x="30" y="40" width="160" height="100" rx="14" fill="#e6eefb"/><rect x="60" y="20" width="100" height="70" rx="8" fill="#fff" stroke="#09539f" stroke-width="3"/><path d="M80 45h60M80 58h45M80 71h52" stroke="#09539f" stroke-width="4" stroke-linecap="round"/><rect x="20" y="88" width="180" height="16" rx="8" fill="#09539f"/><circle cx="170" cy="40" r="18" fill="#e30613"/><path d="M162 40l6 6 10-11" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Aún no hay candidatos</b>Registra el primero.</div>'}
+  if(v==='v-panel'){const a=C.filter(c=>!c.archivado);
+    $('hola').textContent='¡Hola'+(ME?', '+ME.email.replace(DOM,'').split('@')[0]:'')+'! 👋';
+    const m=a.filter(c=>c.sexo==='Mujer').length,dep=new Set(a.map(DEP)).size;
+    $('kpis').innerHTML=[['🗳️',a.length,'candidatos'],['👩',m,'mujeres'],['👨',a.length-m,'hombres'],['📍',dep,'departamentos'],['✅',a.filter(c=>['apr','ins'].includes(c.estado)).length,'aprobados']].map((k,i)=>`<div style="animation-delay:${i*.06}s"><i>${k[0]}</i><span><b>${k[1]}</b>${k[2]}</span></div>`).join('');
+    const keep=(id,l,ph)=>{const v=$(id).value;$(id).innerHTML=opt(l,ph);if(l.includes(v))$(id).value=v};
+    keep('tDep',[...new Set(a.map(DEP))].sort(),'📍 Departamento');keep('tCar',CARGOS.filter(c=>a.some(x=>x.cargo===c)),'🏛️ Cargo');if(!$('tEst').options.length)$('tEst').innerHTML=opt(EST.map(e=>[e[0],e[1]]),'🚦 Estado');
+    const q=sinT($('tQ').value),fd=$('tDep').value,fc=$('tCar').value,fe=$('tEst').value;
+    const l=a.filter(c=>(!fd||DEP(c)===fd)&&(!fc||c.cargo===fc)&&(!fe||(c.estado||'prop')===fe)&&(!q||sinT([nom(c),c.municipio,DEP(c),c.cargo].join(' ')).includes(q))).sort((x,y)=>DEP(x).localeCompare(DEP(y))||String(x.municipio||'').localeCompare(String(y.municipio||''))||CARGOS.indexOf(x.cargo)-CARGOS.indexOf(y.cargo)||nom(x).localeCompare(nom(y)));
+    const col=['#09539f','#e30613','#0f8a5f','#7c3aed','#ea580c','#0b6bc7'];
+    $('tabla').innerHTML='<thead><tr><th>#</th><th>📍 Departamento</th><th>🏘️ Municipio</th><th>👤 Nombre</th><th>🏛️ Cargo</th><th>Casilla</th><th>Sexo</th><th>🚦 Estado</th></tr></thead><tbody>'+(l.length?l.map((c,i)=>`<tr data-id="${c.id}" style="animation-delay:${Math.min(i,15)*.03}s"><td class="rown">${i+1}</td><td>${esc(DEP(c))}</td><td>${esc(c.municipio||'—')}</td><td class="nm"><span class="w"><span class="av" style="background:${col[(nom(c).length)%col.length]}">${c.foto?`<img src="${c.foto}" alt="">`:esc(ini(c))}</span><b>${esc(nom(c))}</b></span></td><td>${esc(c.cargo||'')}</td><td style="text-align:center">${esc(c.casilla||'')}</td><td>${c.sexo==='Mujer'?'👩 Mujer':c.sexo==='Hombre'?'👨 Hombre':''}</td><td>${estB(c)}</td></tr>`).join(''):`<tr><td colspan="8" style="text-align:center;padding:30px;white-space:normal">${db?'🌱 Todavía no hay candidatos con esos filtros. <a href="#" data-go="nuevo" style="color:#09539f;font-weight:700">Registra el primero</a>':'⏳ Cargando…'}</td></tr>`)+'</tbody>';
+    $('tCount').textContent=`Mostrando ${l.length} de ${a.length} candidatos · toca una fila para ver la ficha`;window._tl=l}
   if(v==='v-catalogo'){const l=lista();$('cCount').textContent=`${l.length} de ${C.filter(c=>!c.archivado).length} candidatos`;$('archWrap').hidden=!isEd();
     if(!db){$('cat').innerHTML='<div class="grid">'+'<div class="sk"></div>'.repeat(6)+'</div>';return}
     if(!l.length){$('cat').innerHTML='<div class="card empty"><svg class="ill" viewBox="0 0 220 150" fill="none"><rect x="30" y="40" width="160" height="100" rx="14" fill="#e6eefb"/><rect x="60" y="20" width="100" height="70" rx="8" fill="#fff" stroke="#09539f" stroke-width="3"/><path d="M80 45h60M80 58h45M80 71h52" stroke="#09539f" stroke-width="4" stroke-linecap="round"/><rect x="20" y="88" width="180" height="16" rx="8" fill="#09539f"/><circle cx="170" cy="40" r="18" fill="#e30613"/><path d="M162 40l6 6 10-11" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>No hay candidatos con esos filtros</b>Prueba otra búsqueda o registra uno nuevo.</div>';return}
     $('cat').innerHTML=vista==='g'?'<div class="grid">'+l.map((c,i)=>`<div class="cc" data-id="${c.id}" style="animation-delay:${Math.min(i,12)*.04}s"><div class="ph">${c.foto?`<img src="${c.foto}" alt="" loading="lazy">`:`<span class="ini">${esc(ini(c))}</span>`}<span class="est">${estB(c)}</span>${c.casilla?`<span class="cas">#${esc(c.casilla)}</span>`:''}</div><div class="bd"><b>${esc(nom(c))}</b><small>${esc(c.cargo||'')}</small><small>${esc(c.distrito||'')}${c.municipio?' · '+esc(c.municipio):''}</small></div><div class="ft"><span>Papelería ${avance(c)}%</span><span class="prog"><i style="width:${avance(c)}%"></i></span></div></div>`).join('')+'</div>'
      :'<div class="scroll"><table><thead><tr><th>#</th><th>Nombre</th><th>Cargo</th><th>Distrito</th><th>Municipio</th><th>Sexo</th><th>Estado</th><th>Papelería</th></tr></thead><tbody>'+l.map(c=>`<tr data-id="${c.id}"><td>${esc(c.casilla||'')}</td><td><b>${esc(nom(c))}</b></td><td>${esc(c.cargo||'')}</td><td>${esc(c.distrito||'')}</td><td>${esc(c.municipio||'')}</td><td>${esc(c.sexo||'')}</td><td>${estB(c)}</td><td>${avance(c)}%</td></tr>`).join('')+'</tbody></table></div>'}
   if(v==='v-resumen')rRender();
-  if(v==='v-mapa'&&!MAPS.mapa)modo(MODO);
   if(v==='v-permisos'&&isAd()){$('pList').innerHTML=PERM.length?PERM.map(p=>`<div><span>${p.nivel==='todo'?'⭐':'✍'} <b>${esc(p.id.replace(DOM,''))}</b><br><small class="hint">${p.nivel==='todo'?'Hacer de todo':'Registrar y ver'} · desde ${fch(p.dado)}</small></span><button class="btn sec sm" data-quita="${esc(p.id)}">Quitar</button></div>`).join(''):'<p class="hint">Nadie más tiene permiso todavía.</p>'}}
-['fQ','fCargo','fDist','fEst','fOrd','fArch'].forEach(i=>$(i).addEventListener('input',render));
+['fQ','fCargo','fDist','fEst','fOrd','fArch','tQ','tDep','tCar','tEst'].forEach(i=>$(i)&&$(i).addEventListener('input',render));
+$('tX').onclick=()=>expCSV(window._tl||[],'Candidatos_Vamos_2027.csv');$('tP').onclick=()=>expPDF(window._tl||[],'Candidatos de Vamos',[$('tDep').value,$('tCar').value].filter(Boolean).join(' · ')||'Todos los candidatos');
 $('vista').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;vista=b.dataset.v;$('vista').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t&&!e.target.closest('.md'))ficha(t.dataset.id)});
 function ficha(id){const c=C.find(x=>x.id===id);if(!c)return;const p=PRIV[id]||{};const f=(k,v)=>v?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:'';
@@ -321,26 +337,42 @@ function ficha(id){const c=C.find(x=>x.id===id);if(!c)return;const p=PRIV[id]||{
   if(isEd()){$('fEdit').onclick=()=>{cerrar();editar(id)};$('fArc').onclick=async()=>{const ok=await confirmar(c.archivado?'Restaurar candidato':'Archivar candidato',c.archivado?`${nom(c)} vuelve a la búsqueda.`:`${nom(c)} sale de la búsqueda pero queda guardado. Puedes restaurarlo después.`,c.archivado?'Restaurar':'Archivar');if(!ok)return;await db.doc('candidatos/'+id).update({archivado:!c.archivado,mod:Date.now(),modPor:ME.email});bit(c.archivado?'Restauró':'Archivó',c);toast(c.archivado?'Candidato restaurado':'Candidato archivado','ok')}}
   if(isEd())$('fDel')&&($('fDel').onclick=async()=>{const ok=await confirmar('Borrar definitivamente',`Se borrará a ${nom(c)} y sus datos. No se puede deshacer. Si solo quieres sacarlo de la búsqueda, usa Archivar.`,'Borrar',true);if(!ok)return;await db.doc('candidatos_priv/'+id).delete().catch(()=>{});await db.doc('candidatos/'+id).delete();bit('Borró',c);toast('Candidato borrado','ok')})}
 /* formulario */
+/* ===== Catálogos con "Otro (escribir)" ===== */
+const MUNIS={"Guatemala":["Guatemala","Santa Catarina Pinula","San José Pinula","San José del Golfo","Palencia","Chinautla","San Pedro Ayampuc","Mixco","San Pedro Sacatepéquez","San Juan Sacatepéquez","San Raymundo","Chuarrancho","Fraijanes","Amatitlán","Villa Nueva","Villa Canales","San Miguel Petapa"],"El Progreso":["Guastatoya","Morazán","San Agustín Acasaguastlán","San Cristóbal Acasaguastlán","El Jícaro","Sansare","Sanarate","San Antonio La Paz"],"Sacatepéquez":["Antigua Guatemala","Jocotenango","Pastores","Sumpango","Santo Domingo Xenacoj","Santiago Sacatepéquez","San Bartolomé Milpas Altas","San Lucas Sacatepéquez","Santa Lucía Milpas Altas","Magdalena Milpas Altas","Santa María de Jesús","Ciudad Vieja","San Miguel Dueñas","Alotenango","San Antonio Aguas Calientes","Santa Catarina Barahona"],"Chimaltenango":["Chimaltenango","San José Poaquil","San Martín Jilotepeque","San Juan Comalapa","Santa Apolonia","Tecpán Guatemala","Patzún","San Miguel Pochuta","Patzicía","Santa Cruz Balanyá","Acatenango","San Pedro Yepocapa","San Andrés Itzapa","Parramos","Zaragoza","El Tejar"],"Escuintla":["Escuintla","Santa Lucía Cotzumalguapa","La Democracia","Siquinalá","Masagua","Tiquisate","La Gomera","Guanagazapa","San José","Iztapa","Palín","San Vicente Pacaya","Nueva Concepción","Sipacate"],"Santa Rosa":["Cuilapa","Barberena","Santa Rosa de Lima","Casillas","San Rafael Las Flores","Oratorio","San Juan Tecuaco","Chiquimulilla","Taxisco","Santa María Ixhuatán","Guazacapán","Santa Cruz Naranjo","Pueblo Nuevo Viñas","Nueva Santa Rosa"],"Sololá":["Sololá","San José Chacayá","Santa María Visitación","Santa Lucía Utatlán","Nahualá","Santa Catarina Ixtahuacán","Santa Clara La Laguna","Concepción","San Andrés Semetabaj","Panajachel","Santa Catarina Palopó","San Antonio Palopó","San Lucas Tolimán","Santa Cruz La Laguna","San Pablo La Laguna","San Marcos La Laguna","San Juan La Laguna","San Pedro La Laguna","Santiago Atitlán"],"Totonicapán":["Totonicapán","San Cristóbal Totonicapán","San Francisco El Alto","San Andrés Xecul","Momostenango","Santa María Chiquimula","Santa Lucía La Reforma","San Bartolo"],"Quetzaltenango":["Quetzaltenango","Salcajá","Olintepeque","San Carlos Sija","Sibilia","Cabricán","Cajolá","San Miguel Sigüilá","San Juan Ostuncalco","San Mateo","Concepción Chiquirichapa","San Martín Sacatepéquez","Almolonga","Cantel","Huitán","Zunil","Colomba","San Francisco La Unión","El Palmar","Coatepeque","Génova","Flores Costa Cuca","La Esperanza","Palestina de Los Altos"],"Suchitepéquez":["Mazatenango","Cuyotenango","San Francisco Zapotitlán","San Bernardino","San José El Ídolo","Santo Domingo Suchitepéquez","San Lorenzo","Samayac","San Pablo Jocopilas","San Antonio Suchitepéquez","San Miguel Panán","San Gabriel","Chicacao","Patulul","Santa Bárbara","San Juan Bautista","Santo Tomás La Unión","Zunilito","Pueblo Nuevo","Río Bravo","San José La Máquina"],"Retalhuleu":["Retalhuleu","San Sebastián","Santa Cruz Muluá","San Martín Zapotitlán","San Felipe","San Andrés Villa Seca","Champerico","Nuevo San Carlos","El Asintal"],"San Marcos":["San Marcos","San Pedro Sacatepéquez","San Antonio Sacatepéquez","Comitancillo","San Miguel Ixtahuacán","Concepción Tutuapa","Tacaná","Sibinal","Tajumulco","Tejutla","San Rafael Pie de la Cuesta","Nuevo Progreso","El Tumbador","El Rodeo","Malacatán","Catarina","Ayutla","Ocós","San Pablo","El Quetzal","La Reforma","Pajapita","Ixchiguán","San José Ojetenam","San Cristóbal Cucho","Sipacapa","Esquipulas Palo Gordo","Río Blanco","San Lorenzo","La Blanca"],"Huehuetenango":["Huehuetenango","Chiantla","Malacatancito","Cuilco","Nentón","San Pedro Necta","Jacaltenango","San Pedro Soloma","San Ildefonso Ixtahuacán","Santa Bárbara","La Libertad","La Democracia","San Miguel Acatán","San Rafael La Independencia","Todos Santos Cuchumatán","San Juan Atitán","Santa Eulalia","San Mateo Ixtatán","Colotenango","San Sebastián Huehuetenango","Tectitán","Concepción Huista","San Juan Ixcoy","San Antonio Huista","San Sebastián Coatán","Santa Cruz Barillas","Aguacatán","San Rafael Petzal","San Gaspar Ixchil","Santiago Chimaltenango","Santa Ana Huista","Unión Cantinil","Petatán"],"Quiché":["Santa Cruz del Quiché","Chiché","Chinique","Zacualpa","Chajul","Chichicastenango","Patzité","San Antonio Ilotenango","San Pedro Jocopilas","Cunén","San Juan Cotzal","Joyabaj","Nebaj","San Andrés Sajcabajá","Uspantán","Sacapulas","San Bartolomé Jocotenango","Canillá","Chicamán","Ixcán","Pachalum"],"Baja Verapaz":["Salamá","San Miguel Chicaj","Rabinal","Cubulco","Granados","El Chol","San Jerónimo","Purulhá"],"Alta Verapaz":["Cobán","Santa Cruz Verapaz","San Cristóbal Verapaz","Tactic","Tamahú","Tucurú","Panzós","Senahú","San Pedro Carchá","San Juan Chamelco","Lanquín","Santa María Cahabón","Chisec","Chahal","Fray Bartolomé de las Casas","Santa Catalina La Tinta","Raxruhá"],"Petén":["Flores","San José","San Benito","San Andrés","La Libertad","San Francisco","Santa Ana","Dolores","San Luis","Sayaxché","Melchor de Mencos","Poptún","Las Cruces","El Chal"],"Izabal":["Puerto Barrios","Livingston","El Estor","Morales","Los Amates"],"Zacapa":["Zacapa","Estanzuela","Río Hondo","Gualán","Teculután","Usumatlán","Cabañas","San Diego","La Unión","Huité","San Jorge"],"Chiquimula":["Chiquimula","San José La Arada","San Juan Ermita","Jocotán","Camotán","Olopa","Esquipulas","Concepción Las Minas","Quezaltepeque","San Jacinto","Ipala"],"Jalapa":["Jalapa","San Pedro Pinula","San Luis Jilotepeque","San Manuel Chaparrón","San Carlos Alzatate","Monjas","Mataquescuintla"],"Jutiapa":["Jutiapa","El Progreso","Santa Catarina Mita","Agua Blanca","Asunción Mita","Yupiltepeque","Atescatempa","Jerez","El Adelanto","Zapotitlán","Comapa","Jalpatagua","Conguaco","Moyuta","Pasaco","San José Acatempa","Quesada"]};
+const CAT={profesion:['Abogado(a)','Administrador(a)','Agricultor(a)','Albañil','Comerciante','Contador(a)','Docente','Emprendedor(a)','Enfermero(a)','Estudiante','Ingeniero(a)','Médico(a)','Mecánico','Piloto / transportista','Perito contador','Psicólogo(a)','Trabajador(a) social','Ama de casa','Jubilado(a)'],
+ pueblo:['Ladino / mestizo','Maya','Garífuna','Xinka'],
+ sector:['Jóvenes','Mujeres','Adulto mayor','Transporte','Emprendedores','Comerciantes','Agricultores','Veteranos y ex-PAC','Maquilas','Maestros','Salud','Iglesias','Deportes','Personas con discapacidad','Comunidades indígenas','Líderes comunitarios (COCODE)'],
+ casilla:Array.from({length:40},(_,i)=>String(i+1)),
+ afiliado:Array.from({length:12},(_,i)=>String(2027-i))};
+const OTRO='__otro';
+function catFill(k,list){const sel=document.querySelector(`[data-cat="${k}"]`);if(!sel)return;const cur=$('frm')[k].value;sel.innerHTML='<option value="">Elegir…</option>'+list.map(x=>`<option>${esc(x)}</option>`).join('')+`<option value="${OTRO}">✏️ Otro (escribir)</option>`;catSet(k,cur)}
+function catSet(k,v){const sel=document.querySelector(`[data-cat="${k}"]`),inp=$('frm')[k];if(!sel)return;v=v==null?'':String(v);const has=[...sel.options].some(o=>o.value===v&&v);sel.value=has?v:(v?OTRO:'');inp.value=v;inp.hidden=sel.value!==OTRO}
+document.addEventListener('change',e=>{const sel=e.target.closest('[data-cat]');if(!sel)return;const k=sel.dataset.cat,inp=$('frm')[k];if(sel.value===OTRO){inp.hidden=false;inp.value='';inp.focus()}else{inp.hidden=true;inp.value=sel.value}inp.dispatchEvent(new Event('input',{bubbles:true}))});
+Object.entries(CAT).forEach(([k,l])=>catFill(k,l));
+function munFill(){const d=$('frm').departamento.value;catFill('municipio',MUNIS[d]||[])}
+function confeti(){const c=document.createElement('div');c.className='confe';c.innerHTML=Array.from({length:28},(_,i)=>`<i style="left:${Math.random()*100}%;animation-delay:${Math.random()*.5}s">${['🎉','⭐','💙','❤️','🗳️','✨'][i%6]}</i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),2300)}
+
 function autoDist(){const F=$('frm'),c=F.cargo.value,d=F.departamento.value,m=F.municipio.value.trim().toLowerCase();
-  $('mReq').hidden=!MUNI.includes(c);$('iMun').required=MUNI.includes(c);
+  $('mReq').hidden=!MUNI.includes(c);$('sMun').required=MUNI.includes(c);
   if(/lista nacional|Presidente|Vicepresidente/.test(c)){F.distrito.value='Lista nacional';if(!d)F.departamento.value='Nacional'}else if(/Parlacen/.test(c)){F.distrito.value='Parlacen';if(!d)F.departamento.value='Nacional'}
   else if(d==='Guatemala')F.distrito.value=m==='guatemala'?'Distrito Central':'Distrito de Guatemala';else if(d&&d!=='Nacional')F.distrito.value=d;
-  $('lMun').innerHTML=(d==='Guatemala'?MUNG:[...new Set(C.filter(x=>x.departamento===d).map(x=>x.municipio).filter(Boolean))]).map(m=>`<option>${esc(m)}</option>`).join('')}
-['sCargo','sDep','iMun'].forEach(i=>$(i).addEventListener('input',autoDist));
+}
+$('sDep').addEventListener('input',()=>{munFill();autoDist()});['sCargo','iMun'].forEach(i=>$(i).addEventListener('input',autoDist));
 
 function setStep(n){step=n;document.querySelectorAll('.fstep').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));$('stp').querySelectorAll('span').forEach((s,i)=>{s.className=i===n?'on':i<n?'ok':''});$('atras').style.visibility=n?'visible':'hidden';$('sig').hidden=n===3;$('guardar').hidden=n!==3}
 $('stp').onclick=e=>{const i=[...$('stp').children].indexOf(e.target);if(i>=0&&(i<step||valida(step)))setStep(i)};
-function valida(n){let ok=true;document.querySelector(`.fstep[data-s="${n}"]`).querySelectorAll('[required]').forEach(i=>{const b=!i.value.trim();i.classList.toggle('err',b);if(b&&ok){ok=false;i.focus()}});
+function valida(n){let ok=true;document.querySelector(`.fstep[data-s="${n}"]`).querySelectorAll('[data-cat]').forEach(sel=>{const inp=$('frm')[sel.dataset.cat];if(sel.value===OTRO&&!inp.value.trim()){inp.classList.add('err');ok=false}});document.querySelector(`.fstep[data-s="${n}"]`).querySelectorAll('[required]').forEach(i=>{const b=!i.value.trim();i.classList.toggle('err',b);if(b&&ok){ok=false;i.focus()}});
   if(n===2){const d=$('frm').dpi.value.replace(/\D/g,'');if(d&&d.length!==13){$('frm').dpi.classList.add('err');toast('El DPI debe tener 13 dígitos','bad');return false}}
   if(!ok)toast('Completa los campos obligatorios','bad');return ok}
 $('sig').onclick=()=>{if(valida(step))setStep(step+1)};$('atras').onclick=()=>setStep(Math.max(0,step-1));
-$('cancelF').onclick=async()=>{if(await confirmar('Salir sin guardar','Se perderá lo que escribiste en este formulario.','Salir')){editId=null;go('catalogo')}};
+$('cancelF').onclick=async()=>{if(await confirmar('Salir sin guardar','Se perderá lo que escribiste en este formulario.','Salir')){editId=null;go('panel')}};
 $('frm').addEventListener('input',e=>e.target.classList.remove('err'));
 $('foto').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);fotoData=cv.toDataURL('image/jpeg',.72);$('pv').innerHTML=`<img src="${fotoData}" alt="">`;$('quitaFoto').hidden=false};im.src=r.result};r.readAsDataURL(f)};
 $('quitaFoto').onclick=()=>{fotoData='';$('pv').textContent='📷';$('foto').value='';$('quitaFoto').hidden=true};
-function resetForm(){$('frm').reset();fotoData='';$('pv').textContent='📷';$('quitaFoto').hidden=true;$('fTit').textContent='Registro de candidato';$('estWrap').hidden=true;$('frm').querySelectorAll('.err').forEach(i=>i.classList.remove('err'));setStep(0)}
+function resetForm(){$('frm').reset();setTimeout(()=>{Object.keys(CAT).forEach(k=>catSet(k,''));munFill()},0);fotoData='';$('pv').textContent='📷';$('quitaFoto').hidden=true;$('fTit').textContent='Registro de candidato';$('estWrap').hidden=true;$('frm').querySelectorAll('.err').forEach(i=>i.classList.remove('err'));setStep(0)}
 function editar(id){if(!isEd())return;const c=C.find(x=>x.id===id),p=PRIV[id]||{};editId=id;go('nuevo');resetForm();editId=id;$('fTit').textContent='Editar: '+nom(c);$('estWrap').hidden=false;
   const F=$('frm');for(const el of F.elements){if(!el.name)continue;const v=el.name in p?p[el.name]:c[el.name];if(el.type==='checkbox')el.checked=!!v;else if(v!=null)el.value=v}
+  munFill();['profesion','pueblo','sector','casilla','afiliado','municipio'].forEach(k=>catSet(k,(k in p?p[k]:c[k])||''));
   if(!F.estado.value)F.estado.value='prop';if(c.foto){fotoData=c.foto;$('pv').innerHTML=`<img src="${c.foto}" alt="">`;$('quitaFoto').hidden=false}}
 const PK=['tel','correo','dpi','dir','obs'];
 $('frm').onsubmit=async e=>{e.preventDefault();for(let i=0;i<3;i++)if(!valida(i)){setStep(i);return}
@@ -350,8 +382,8 @@ $('frm').onsubmit=async e=>{e.preventDefault();for(let i=0;i<3;i++)if(!valida(i)
   if(dup&&!(await confirmar('Posible duplicado',`Ya existe ${nom(dup)} (${dup.cargo||''}, ${dup.distrito||''}). ¿Guardar de todos modos?`,'Guardar igual')))return;
   $('guardar').disabled=true;$('guardar').textContent='Guardando…';
   try{if(editId){if(!isEd())throw new Error('perm');pub.mod=Date.now();pub.modPor=ME.email;await db.doc('candidatos/'+editId).update(pub);await db.doc('candidatos_priv/'+editId).set(priv,{merge:true});bit('Editó',{id:editId,...pub});toast('Cambios guardados','ok')}
-   else{pub.estado='prop';pub.archivado=false;pub.creado=Date.now();pub.creadoPor=ME.email;const ref=db.collection('candidatos').doc();await ref.set(pub);await db.doc('candidatos_priv/'+ref.id).set({...priv,creadoPor:ME.email});bit('Registró',{id:ref.id,...pub});toast('¡Candidato registrado!','ok')}
-   editId=null;resetForm();go('catalogo')}catch(err){toast(/perm/i.test(err.code||err.message)?'No tienes permiso para hacer este cambio':'No se pudo guardar. Revisa tu internet.','bad')}
+   else{pub.estado='prop';pub.archivado=false;pub.creado=Date.now();pub.creadoPor=ME.email;const ref=db.collection('candidatos').doc();await ref.set(pub);await db.doc('candidatos_priv/'+ref.id).set({...priv,creadoPor:ME.email});bit('Registró',{id:ref.id,...pub});toast('🎉 ¡Candidato registrado!','ok');confeti()}
+   editId=null;resetForm();go('panel')}catch(err){toast(/perm/i.test(err.code||err.message)?'No tienes permiso para hacer este cambio':'No se pudo guardar. Revisa tu internet.','bad')}
   $('guardar').disabled=false;$('guardar').textContent='✔ Guardar'};
 function bit(acc,c){db.collection('bitacora').add({t:Date.now(),u:ME.email,acc,cand:nom(c),cid:c.id||''}).catch(()=>{})}
 
@@ -408,7 +440,7 @@ async function mkMap(el,focus,capas){if(!window.L)return;await cargaG();if(MAPS[
   const b=L.geoJSON({type:'FeatureCollection',features:feats.length?feats:GEO.features}).getBounds();if(b.isValid())mp.fitBounds(b,{padding:[10,10],animate:false});
   setTimeout(()=>{if(MAPS[el]===mp)mp.invalidateSize()},250)}
 function capasSel(){const o={};$('capas').querySelectorAll('button').forEach(b=>{if(b.classList.contains('on'))o[b.dataset.l]=1});return o}
-$('capas').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;b.classList.toggle('on');mkMap('mapa',null,capasSel())};
+if($('capas'))$('capas').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;b.classList.toggle('on');mkMap('mapa',null,capasSel())};
 
 
 /* ===== Mapa país ===== */
@@ -442,7 +474,7 @@ async function infoDep(d){await cargaT();const a=cntD(d),g=f=>a.filter(f).length
 function modo(m){MODO=m;$('mModo').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('capas').hidden=m!=='dist';$('mInfo').hidden=true;
   $('mSub').textContent=m==='pais'?'Candidatos registrados por departamento':'Candidatos, oportunidades y problemas por municipio';$('mHint').textContent=m==='pais'?'Toca un departamento para ver datos del TSE, historia de Vamos y candidatos.':'Verde: sectores con más votos por buscar. Rojo: falta de agua o drenaje y problemas de seguridad. Toca un municipio para ver su análisis.';
   if(m==='pais')mkPais();else{$('mK').innerHTML='';$('mleg').innerHTML='<b>Candidatos registrados</b><br><i style="background:#94a3b8"></i>0 <i style="background:#2f8fe0"></i>1-2 <i style="background:#09539f"></i>3-4 <i style="background:#062e63"></i>5+';cargaT().then(()=>mkMap('mapa',null,capasSel()))}}
-$('mModo').onclick=e=>{const b=e.target.closest('[data-m]');if(b)modo(b.dataset.m)};
+if($('mModo'))$('mModo').onclick=e=>{const b=e.target.closest('[data-m]');if(b)modo(b.dataset.m)};
 
 /* ===== Análisis del territorio (ventana emergente) ===== */
 let TD=null,TH=null;
@@ -459,7 +491,7 @@ async function analisis(mun){await cargaT();const isD=!mun;const m=isD?null:TD.m
   const vam=h?`<table><thead><tr><th>Elección municipal</th><th class="num">Votos de Vamos</th><th class="num">%</th><th class="num">Lugar</th><th>Ganó</th></tr></thead><tbody><tr><td>2019</td><td class="num">${N(h[1])}</td><td class="num">${h[2]}%</td><td class="num">${h[3]}°</td><td>${esc(h[4])} (${esc(h[5])})</td></tr><tr><td>2023</td><td class="num">${N(h[6])}</td><td class="num">${h[7]}%</td><td class="num">${h[8]}°</td><td>${esc(h[9])} (${esc(h[10])})</td></tr></tbody></table><p class="hint">Cargos municipales electos con Vamos: ${h[11]||0} en 2019 y ${h[12]||0} en 2023.</p>`:'';
   const bars2=(isD?(TD.mun||[]).slice().sort((a,b)=>b.pad-a.pad).slice(0,8):[]);const mx=Math.max(1,...bars2.map(x=>x.pad));
   $('md').className='md';$('md').innerHTML=`<div class="mh"><img src="../logo.png" alt="" style="padding:8px;object-fit:contain"><div><h2>${isD?'Distrito de Guatemala':esc(mun)}</h2><p>Análisis del territorio · padrón y elecciones 2023 (TSE)</p></div><button class="mx" onclick="cerrar()" aria-label="Cerrar">×</button></div>
-  <div class="mb"><div id="amap" class="map sm"></div><div class="kpis" style="margin-top:12px">${tile('k1',N(d.pad),'empadronados')}${tile('k2',pm!=null?pm+'%':'—','mujeres en el padrón')}${tile('k3',d.part!=null?d.part+'%':'—','participación 2023')}${tile('k5',N(d.novot),'no votaron en 2023')}${tile('k4',N(d.meta1),'meta de votos de búsqueda')}${tile('k1',regs.length,'candidatos registrados aquí')}</div>
+  <div class="mb"><div class="kpis">${tile('k1',N(d.pad),'empadronados')}${tile('k2',pm!=null?pm+'%':'—','mujeres en el padrón')}${tile('k3',d.part!=null?d.part+'%':'—','participación 2023')}${tile('k5',N(d.novot),'no votaron en 2023')}${tile('k4',N(d.meta1),'meta de votos de búsqueda')}${tile('k1',regs.length,'candidatos registrados aquí')}</div>
   ${isD?`<h3>Padrón por municipio</h3><div class="bars">${bars2.map((x,i)=>`<div><span>${esc(x.n)}</span><i style="width:${100*x.pad/mx}%;animation-delay:${i*.05}s"></i><em>${Math.round(x.pad/1000)}k</em></div>`).join('')}</div>
     ${G.edades?`<h3 style="margin-top:14px">Padrón por edad</h3><div class="bars">${G.edades.map((e,i)=>`<div><span>${esc(e[0])} años</span><i style="width:${e[2]*3}%;animation-delay:${i*.05}s;background:linear-gradient(90deg,#e30613,#ff6b72)"></i><em>${e[2]}%</em></div>`).join('')}</div>`:''}
     <dl class="dl" style="margin-top:14px">${row('Diputados en juego',G.curules)}${row('Votos de Vamos en 2023 (diputados)',G.vamos2023?N(G.vamos2023):'')}${row('Votos para ganar cada diputado (aprox.)',G.corte?N(G.corte):'')}</dl>`
@@ -468,7 +500,7 @@ async function analisis(mun){await cargaT();const isD=!mun;const m=isD?null:TD.m
   <h3 style="margin-top:16px">Candidatos de Vamos registrados</h3>${regs.length?`<div class="plist">${regs.map(c=>`<div data-id="${c.id}" style="cursor:pointer"><span><b>${esc(nom(c))}</b><br><small class="hint">${esc(c.cargo)}${c.municipio&&isD?' · '+esc(c.municipio):''}</small></span>${estB(c)}</div>`).join('')}</div>`:'<p class="hint">Todavía no hay candidatos registrados aquí.</p>'}
   <p class="hint" style="margin-top:14px">Fuente: análisis de la app del equipo del Distrito de Guatemala (TSE 2023, padrón y PDF del equipo).</p></div>
   <div class="mf"><button class="btn sec" onclick="print()">🖨 Imprimir</button><button class="btn blue" onclick="cerrar()">Cerrar</button></div>`;
-  $('ov').classList.add('on');setTimeout(()=>mkMap('amap',isD?null:mun),120)}
+  $('ov').classList.add('on')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-an]');if(b){e.stopPropagation();analisis(b.dataset.an||'')}},true);
 
 /* ===== Carga masiva ===== */
@@ -490,7 +522,7 @@ $('mFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
     o.cargo=cMap[sinT(o.cargo)]||'';if(!o.cargo)err.push('cargo no válido');
     o.departamento=dMap[sinT(o.departamento)]||'';if(!o.departamento&&/nacional|Parlacen|Presidente|Vicepresidente/.test(o.cargo))o.departamento='Nacional';if(!o.departamento)err.push('departamento no válido');
     if(MUNI.includes(o.cargo)&&!o.municipio)err.push('falta municipio');
-    if(o.departamento==='Guatemala'&&o.municipio){const mm=MUNG.find(m=>sinT(m)===sinT(o.municipio));if(mm)o.municipio=mm}
+    if(o.municipio&&MUNIS[o.departamento]){const mm=MUNIS[o.departamento].find(m=>sinT(m)===sinT(o.municipio));if(mm)o.municipio=mm}
     if(!o.distrito||!DIST.includes(o.distrito)){o.distrito=/lista nacional|Presidente|Vicepresidente/.test(o.cargo)?'Lista nacional':/Parlacen/.test(o.cargo)?'Parlacen':o.departamento==='Guatemala'?(sinT(o.municipio)==='guatemala'?'Distrito Central':'Distrito de Guatemala'):DEPS.includes(o.departamento)?o.departamento:''}
     o.nac=fechaISO(o.nac);o.dpi=String(o.dpi||'').replace(/\D/g,'');if(o.dpi&&o.dpi.length!==13)err.push('DPI no tiene 13 dígitos');
     o.casilla=o.casilla?String(parseInt(o.casilla)||''):'';o.tel=String(o.tel||'');
@@ -514,7 +546,7 @@ function mPreview(){const ok=MROWS.filter(r=>!r.err.length&&!r.dup),er=MROWS.fil
         const pub={nombres:o.nombres,apellidos:o.apellidos,sexo:o.sexo,nac:o.nac||'',cargo:o.cargo,departamento:o.departamento,municipio:o.municipio||'',distrito:o.distrito||'',casilla:o.casilla||'',profesion:o.profesion||'',pueblo:o.pueblo||'',sector:o.sector||'',propone:o.propone||'',trayectoria:'',afiliado:'',foto:'',estado:'prop',archivado:false,creado:t+i+j,creadoPor:ME.email,carga:'masiva'};
         b.set(ref,pub);b.set(db.doc('candidatos_priv/'+ref.id),{tel:o.tel||'',correo:o.correo||'',dpi:o.dpi||'',dir:o.dir||'',obs:o.obs||'',creadoPor:ME.email})});
       await b.commit();hechos=Math.min(sub.length,i+200);bar.style.width=(100*hechos/sub.length)+'%'}
-      bit(`Carga masiva: ${hechos} candidatos`,{});toast(`¡${hechos} candidatos subidos!`,'ok');MROWS=[];$('mPrev').innerHTML='';go('catalogo')}
+      bit(`Carga masiva: ${hechos} candidatos`,{});toast(`🎉 ¡${hechos} candidatos subidos!`,'ok');confeti();MROWS=[];$('mPrev').innerHTML='';go('panel')}
     catch(err){toast((/perm/i.test(err.code||err.message)?'Sin permiso para la carga masiva':'Se cortó la carga')+`. Se subieron ${hechos}.`,'bad');$('mGo').disabled=false}}}
 /* permisos */
 $('pAdd').onclick=async()=>{let u=$('pU').value.trim().toLowerCase();if(!u)return;if(!u.includes('@'))u+=DOM;if(ADMINS.includes(u))return toast('El administrador ya tiene todos los permisos');try{const nv=$('pN').value;await db.doc('permisos/'+u).set({nivel:nv,dado:Date.now(),por:ME.email});$('pU').value='';toast((nv==='todo'?'Hacer de todo: ':'Registrar y ver: ')+u.replace(DOM,''),'ok');bit((nv==='todo'?'Dio hacer de todo a ':'Dejó en registrar y ver a ')+u.replace(DOM,''),{})}catch(e){toast('No se pudo dar el permiso','bad')}};
@@ -553,7 +585,7 @@ $('lgEye').onclick=()=>{const p=$('lgP');p.type=p.type==='password'?'text':'pass
 $('lgForm').onsubmit=async e=>{e.preventDefault();let u=$('lgU').value.trim().toLowerCase();if(!u.includes('@'))u+=DOM;$('lgBtn').textContent='Entrando…';$('lgErr').textContent='';
   try{await firebase.auth().signInWithEmailAndPassword(u,$('lgP').value)}catch(err){$('lgBtn').textContent='Entrar';$('lgErr').textContent=/network/.test(err.code||'')?'Sin internet: revisa tu conexión.':'Usuario o contraseña incorrectos.';const f=$('lgForm');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}};
 function escuchar(){unsubs.forEach(u=>u());unsubs=[];
-  unsubs.push(db.collection('candidatos').onSnapshot(s=>{C=s.docs.map(d=>({id:d.id,...d.data()}));if(MAPS.mapa&&$('v-mapa').classList.contains('on'))modo(MODO);render()},e=>toast('Sin acceso a los candidatos. Avisa al administrador.','bad')));
+  unsubs.push(db.collection('candidatos').onSnapshot(s=>{C=s.docs.map(d=>({id:d.id,...d.data()}));render()},e=>toast('Sin acceso a los candidatos. Avisa al administrador.','bad')));
   if(isEd())unsubs.push(db.collection('candidatos_priv').onSnapshot(s=>{PRIV={};s.docs.forEach(d=>PRIV[d.id]=d.data())},()=>{}));
   if(isAd()){unsubs.push(db.collection('permisos').onSnapshot(s=>{PERM=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
     unsubs.push(db.collection('bitacora').orderBy('t','desc').limit(200).onSnapshot(s=>{$('bit').innerHTML=s.docs.map(d=>{const b=d.data();return `<tr><td>${new Date(b.t).toLocaleString('es-GT',{dateStyle:'short',timeStyle:'short'})}</td><td>${esc((b.u||'').replace(DOM,''))}</td><td>${esc(b.acc)}</td><td>${esc(b.cand||'')}</td></tr>`}).join('')||'<tr><td colspan="4">Sin cambios todavía.</td></tr>'}))}}
