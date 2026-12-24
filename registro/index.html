@@ -115,7 +115,7 @@ tr.r-er td{background:light-dark(#fff1f2,#3b1520)!important}tr.r-du td{backgroun
 .brand img:hover,.hello img:hover{animation-duration:1.2s!important}
 
 /* ===== Color sólido por ventana (colores del partido) ===== */
-#v-panel,body.vw-panel{--vc:#062e63;--vt:#eaf0f8}#v-nuevo,body.vw-nuevo{--vc:#e30613;--vt:#f7f9fc}#v-resumen,body.vw-resumen{--vc:#09539f;--vt:#e9f1fa}#v-permisos,body.vw-permisos{--vc:#e30613;--vt:#fdeeef}#v-instalar,body.vw-instalar{--vc:#2f8fe0;--vt:#ebf4fd}#v-ayuda,body.vw-ayuda{--vc:#a8040e;--vt:#fbeeee}#v-catalogo{--vc:#09539f}
+#v-panel,body.vw-panel{--vc:#062e63;--vt:#eaf0f8}#v-nuevo,body.vw-nuevo{--vc:#e30613;--vt:#f7f9fc}#v-resumen,body.vw-resumen{--vc:#09539f;--vt:#e9f1fa}#v-permisos,body.vw-permisos{--vc:#e30613;--vt:#fdeeef}#v-instalar,body.vw-instalar{--vc:#2f8fe0;--vt:#ebf4fd}#v-ayuda,body.vw-ayuda{--vc:#a8040e;--vt:#fbeeee}#v-masiva,body.vw-masiva{--vc:#1d4f9c;--vt:#eaf0f9}#v-catalogo{--vc:#09539f}
 body[class*="vw-"]{background:light-dark(var(--vt),#08142b);transition:background .5s}
 body[class*="vw-"] .side .nv.on{background:var(--vc);color:#fff}body[class*="vw-"] .navm button.on{color:#fff;background:var(--vc);border-radius:10px}
 body[class*="vw-"] .vstripe{background:var(--vc)}
@@ -267,8 +267,6 @@ html,body{background-color:var(--vt,#eef3fa)}.view .top h1,.view .top p{color:#f
   </section>
   <section class="view" id="v-nuevo">
     <div class="top"><div><h1 id="fTit">Registro de candidato</h1><p>Los campos con <span class="req">*</span> son obligatorios.</p></div></div>
-    <div class="card" id="masivo" hidden><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h3 style="margin:0">📥 Carga masiva desde Excel</h3><p class="hint" style="margin:4px 0 0">Sube muchos candidatos a la vez. Descarga la plantilla, llénala y súbela.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" id="mPlant" type="button">⬇ Plantilla Excel</button><label class="btn blue" style="margin:0;color:#fff">📤 Subir archivo<input type="file" id="mFile" accept=".xlsx,.xls,.csv" hidden></label></div></div>
-      <div id="mPrev"></div></div>
     <div class="card">
       <div class="steps" id="stp"><span class="on">👤 Datos</span><span>🏛️ Candidatura</span><span>📞 Contacto</span><span>📄 Papelería</span></div>
       <form id="frm" novalidate>
@@ -334,6 +332,12 @@ html,body{background-color:var(--vt,#eef3fa)}.view .top h1,.view .top p{color:#f
       <div class="card"><h3>Estados del candidato</h3><div id="estAy"></div><h3 style="margin-top:14px">Recomendaciones</h3><ul style="margin:0;padding-left:18px"><li>Revisa duplicados: la app avisa si ya existe alguien con el mismo nombre o DPI.</li><li>Pide la foto de frente, fondo claro.</li><li>Usa "Archivar" en lugar de borrar: así queda historial.</li><li>No compartas tu usuario: cada cambio queda en la bitácora con tu nombre.</li></ul></div>
     </div>
   </section>
+  <section class="view" id="v-masiva">
+    <div class="top"><div><h1>📥 Carga masiva</h1><p>Solo el administrador · sube muchos candidatos desde Excel</p></div></div>
+    <div class="card" id="masivo"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h3 style="margin:0">📥 Carga masiva desde Excel</h3><p class="hint" style="margin:4px 0 0">Sube muchos candidatos a la vez. Descarga la plantilla, llénala y súbela.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" id="mPlant" type="button">⬇ Plantilla Excel</button><label class="btn blue" style="margin:0;color:#fff">📤 Subir archivo<input type="file" id="mFile" accept=".xlsx,.xls,.csv" hidden></label></div></div>
+      <div id="mPrev"></div></div>
+    <div class="card"><h3>📋 Pasos</h3><ol style="margin:0;padding-left:20px;line-height:1.9"><li>Toca <b>⬇ Plantilla Excel</b> y llénala, una fila por candidato.</li><li>Toca <b>📤 Subir archivo</b>.</li><li>Revisa la lista: ✔ listos, ⚠ posibles duplicados, ✖ con errores.</li><li>Toca <b>Subir candidatos</b>.</li></ol></div>
+  </section>
   <div class="foot">Realizado por MSc. Mario Pacheco<br>© 2026 MSc. Mario Pacheco. Todos los derechos reservados.</div>
 </main>
 </div>
@@ -353,8 +357,8 @@ const MUNI=['Alcalde','Síndico','Concejal','Síndico suplente','Concejal suplen
 const MUNG=['Guatemala','Villa Canales','Mixco','Villa Nueva','San Juan Sacatepéquez','San Miguel Petapa','Chinautla','Amatitlán','Santa Catarina Pinula','San José Pinula','Palencia','San Pedro Ayampuc','Fraijanes','San Pedro Sacatepéquez','San Raymundo','Chuarrancho','San José del Golfo'];
 const EST=[['prop','🆕 Propuesto','Registrado, falta revisar'],['rev','🔍 En revisión','Revisando perfil y papelería'],['apr','👍 Aprobado','Aprobado por el partido'],['ins','✅ Inscrito en el TSE','Inscripción confirmada'],['rec','⛔ No aprobado','No continúa']];
 const DOCS=['Constancia de afiliación a Vamos','Copia de DPI','Certificado de nacimiento (RENAP)','Antecedentes penales','Antecedentes policíacos','Constancia de ciudadanía del TSE','Finiquito de la Contraloría (si manejó fondos públicos)','Fotografía reciente','Hoja de vida','Declaración jurada'];
-const ICON={panel:'M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z',catalogo:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',nuevo:'M12 5v14M5 12h14',permisos:'M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',instalar:'M12 3v12M7 10l5 5 5-5M5 21h14',resumen:'M4 20V10M10 20V4M16 20v-8M22 20H2',mapa:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',ayuda:'M12 22a10 10 0 110-20 10 10 0 010 20zM9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 4M12 17h.01'};
-const VIEWS=[['panel','Inicio'],['nuevo','Registro'],['resumen','General'],['permisos','Permisos'],['instalar','Instalar'],['ayuda','Ayuda']];
+const ICON={panel:'M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z',catalogo:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',nuevo:'M12 5v14M5 12h14',permisos:'M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',instalar:'M12 3v12M7 10l5 5 5-5M5 21h14',resumen:'M4 20V10M10 20V4M16 20v-8M22 20H2',mapa:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',masiva:'M12 16V4M7 9l5-5 5 5M4 20h16',ayuda:'M12 22a10 10 0 110-20 10 10 0 010 20zM9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 4M12 17h.01'};
+const VIEWS=[['panel','Inicio'],['nuevo','Registro'],['resumen','General'],['permisos','Permisos'],['instalar','Instalar'],['ayuda','Ayuda'],['masiva','Carga masiva']];
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[k]}"/></svg>`;
 let FB=null,db=null,ME=null,ROL='v',C=[],PRIV={},PERM=[],editId=null,step=0,fotoData='',vista='g',unsubs=[];
 const isEd=()=>ROL==='a'||ROL==='e',isAd=()=>ROL==='a',canReg=()=>true;
@@ -368,8 +372,8 @@ $('fCargo').innerHTML=opt(CARGOS,'Todos los cargos');$('fDist').innerHTML=opt(DI
 $('sCargo').innerHTML=opt(CARGOS,'Elegir…');$('sDep').innerHTML=opt(['Nacional',...DEPS],'Elegir…');$('sDist').innerHTML=opt(DIST,'Elegir…');$('sEst').innerHTML=opt(EST.map(e=>[e[0],e[1]]));$('lMun').innerHTML=MUNG.map(m=>`<option>${m}</option>`).join('');
 $('chk').innerHTML=DOCS.map((d,i)=>`<label><input type="checkbox" name="doc${i}">${esc(d)}</label>`).join('');
 $('estAy').innerHTML=EST.map(e=>`<p style="margin:6px 0"><span class="badge b-${e[0]}">${e[1]}</span> ${e[2]}</p>`).join('');
-function navs(){const vs=VIEWS.filter(v=>(v[0]!=='permisos'||isAd())&&(v[0]!=='nuevo'||canReg()));document.querySelectorAll('.btn[data-go="nuevo"]').forEach(b=>b.hidden=!canReg());$('navD').innerHTML=vs.map(([k,t])=>`<button class="nv" data-go="${k}">${ico(k)}${t}</button>`).join('');$('navM').innerHTML=vs.map(([k,t])=>`<button data-go="${k}">${ico(k)}${t}</button>`).join('')}
-function go(v){if(v==='permisos'&&!isAd())v='panel';document.body.className=document.body.className.replace(/\bvw-\S+/g,'').trim()+' vw-'+(v==='nuevo'&&!canReg()?'panel':v);if(v==='nuevo'&&!canReg()){toast('Tu usuario es solo para ver');v='panel'}if(v==='nuevo'&&editId===null)resetForm();document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v&&!b.classList.contains('btn')));scrollTo({top:0,behavior:'smooth'});if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render()}
+function navs(){const vs=VIEWS.filter(v=>(!['permisos','masiva'].includes(v[0])||isAd())&&(v[0]!=='nuevo'||canReg()));document.querySelectorAll('.btn[data-go="nuevo"]').forEach(b=>b.hidden=!canReg());$('navD').innerHTML=vs.map(([k,t])=>`<button class="nv" data-go="${k}">${ico(k)}${t}</button>`).join('');$('navM').innerHTML=vs.map(([k,t])=>`<button data-go="${k}">${ico(k)}${t}</button>`).join('')}
+function go(v){if((v==='permisos'||v==='masiva')&&!isAd())v='panel';document.body.className=document.body.className.replace(/\bvw-\S+/g,'').trim()+' vw-'+(v==='nuevo'&&!canReg()?'panel':v);if(v==='nuevo'&&!canReg()){toast('Tu usuario es solo para ver');v='panel'}if(v==='nuevo'&&editId===null)resetForm();document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v&&!b.classList.contains('btn')));scrollTo({top:0,behavior:'smooth'});if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(b.dataset.go==='nuevo')editId=null;go(b.dataset.go)}});
 const nom=c=>`${c.nombres||''} ${c.apellidos||''}`.trim(),ini=c=>((c.nombres||'?')[0]+(c.apellidos||'')[0]||'').toUpperCase();
 const avance=c=>Math.round(100*DOCS.filter((_,i)=>c['doc'+i]).length/DOCS.length);
@@ -707,7 +711,7 @@ if(window.firebase){FB=firebase.initializeApp({apiKey:"AIzaSyDo1hX7O4JcqW7GeABMK
     ME=us;db=firebase.firestore();ROL=ADMINS.includes(us.email)?'a':'r';if(ROL!=='a'){try{const p=await db.doc('permisos/'+us.email).get();if(p.exists&&p.data().nivel==='todo')ROL='e'}catch(e){}}
     $('login').classList.add('out');$('lgP').value='';$('lgBtn').textContent='Entrar';
     $('who').innerHTML=`<span>👤 <b>${esc(us.email.replace(DOM,''))}</b> <span class="rol ${ROL==='a'?'':ROL}">${NIV[ROL]}</span></span><button id="salir">Salir</button>`;$('salir').onclick=()=>firebase.auth().signOut();
-    navs();$('masivo').hidden=!isAd();$('pruebasW').hidden=!isAd();escuchar();go((location.hash||'#panel').slice(1))})}
+    navs();$('pruebasW').hidden=!isAd();escuchar();go((location.hash||'#panel').slice(1))})}
 else{$('lgErr').textContent='Sin conexión. Abre la app con internet la primera vez.'}
 navs();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
