@@ -286,13 +286,15 @@ body[class*="vw-"] .navm button.on{background:#fff;color:#062e63}
 .tipos button:hover{transform:translateY(-3px);border-color:#09539f!important;box-shadow:0 12px 24px #062e6322}
 .tipos button.on{background:linear-gradient(135deg,#062e63,#09539f)!important;border-color:#062e63!important;color:#fff!important}.tipos button.on b{color:#fff}.tipos button.on i{background:#ffffff26}
 @media (max-width:860px){.tipos{grid-template-columns:repeat(2,1fr)!important;overflow:visible!important}.tipos button{min-height:58px}}
-#v-descargas,body.vw-descargas{--vc:#062e63;--vc2:#e30613;--vt:#eef2f8}
+#v-descargas,body.vw-descargas{--vc:#062e63;--vc2:#09539f;--vt:#eef2f8}
 .dbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:8px}
 .dbtn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:2px solid #dbe6f3;background:#fff;border-radius:20px;padding:18px;cursor:pointer;transition:all .2s;box-shadow:0 6px 16px #062e6312}
 .dbtn i{font-style:normal;font-size:34px}.dbtn b{font:800 22px Outfit;color:#062e63}.dbtn span{color:var(--mut);font-size:13.5px}
 .dbtn:hover{transform:translateY(-3px);border-color:#e30613;box-shadow:0 14px 26px #e3061322}
 .dcount{margin:14px 0 0;font:700 16px Outfit;color:#062e63;background:#eef4fb;border-radius:12px;padding:10px 14px;display:inline-block}
 @media (max-width:860px){.tbar{grid-template-columns:1fr!important}}
+.tsel{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;background:#eef4fb;border:2px solid #cfe0f3;border-radius:16px;padding:10px 12px;margin-bottom:4px;animation:pop .35s}.tsel b{color:#062e63;font:700 14px Outfit;white-space:nowrap}.tsel select{background:#fff}
+@media (max-width:860px){.tsel{grid-template-columns:1fr 1fr}.tsel b{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -317,7 +319,7 @@ body[class*="vw-"] .navm button.on{background:#fff;color:#062e63}
     <div class="hello"><img src="../logo.png" alt="Vamos"><div><h1 id="hola">¡Hola! 👋</h1><p>Aquí están todos los candidatos registrados de Vamos.</p></div><button class="btn" data-go="nuevo">➕ Registrar</button></div>
     <h2 class="sth" style="margin-top:4px">🚀 Acceso rápido</h2>
     <div class="tipos" id="tTipo"></div>
-    <div class="card tcard"><div class="fchips" id="fch"></div><div class="tbar"><input id="tQ" type="search" placeholder="🔎 Buscar por nombre, departamento o municipio…"><select id="tDep" hidden></select><select id="tMun" hidden></select><select id="tCar" hidden></select></div>
+    <div class="card tcard"><div class="fchips" id="fch"></div><div class="tbar"><div class="tsel" id="tSel" hidden><b id="tSelT"></b><select id="tDep"></select><select id="tMun"></select></div><input id="tQ" type="search" placeholder="🔎 Buscar por nombre, departamento o municipio…"><select id="tCar" hidden></select></div>
       <div class="xl"><table id="tabla"></table></div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px"><p class="hint" id="tCount" style="margin:0 2px"></p><div id="pruebasW" hidden style="display:flex;gap:6px"><button class="btn sec sm" id="addPru">🧪 Agregar 4 de prueba</button><button class="btn ghost sm" id="delPru">🧹 Quitar pruebas</button></div></div>
     </div>
@@ -480,7 +482,7 @@ function render(){const v=document.querySelector('.view.on')?.id;if(!v)return;
     const keep=(id,l,ph)=>{const v=$(id).value;$(id).innerHTML=opt(l,ph);if(l.includes(v))$(id).value=v};
     const TIP=[['','🗳️','Todos',x=>true],['dist','🏛️','Diputados distritales',x=>x.cargo==='Diputado distrital'],['nac','🇬🇹','Diputados lista nacional',x=>x.cargo==='Diputado por lista nacional'],['par','🌎','Parlacen',x=>x.cargo==='Diputado al Parlacen'],['alc','🏠','Alcaldes',x=>x.cargo==='Alcalde'],['sin','📋','Síndicos',x=>/Síndico/.test(x.cargo)],['con','👥','Concejales',x=>/Concejal/.test(x.cargo)],['pre','⭐','Presidencia',x=>/Presidente/.test(x.cargo)],['dip','🏛️','Diputados (todos)',x=>/Diputado/.test(x.cargo)]];
     window._tipo=window._tipo||'';$('tTipo').innerHTML=TIP.filter(t=>t[0]!=='dip'||window._tipo==='dip').map((t,i)=>`<button data-tipo="${t[0]}" class="${t[0]===window._tipo?'on':''}" style="animation-delay:${i*.04}s"><i>${t[1]}</i><span><b>${a.filter(t[3]).length}</b>${t[2]}</span></button>`).join('');
-    const tf=(TIP.find(t=>t[0]===window._tipo)||TIP[0])[3];
+    const TT=(TIP.find(t=>t[0]===window._tipo)||TIP[0]);const tf=TT[3];$('tSel').hidden=!window._tipo;$('tSelT').textContent=TT[1]+' '+TT[2]+': filtra por';
     keep('tDep',[...new Set(a.map(DEP))].sort(),'📍 Departamento');const fd=$('tDep').value;
     keep('tMun',[...new Set(a.filter(c=>!fd||DEP(c)===fd).map(c=>c.municipio).filter(Boolean))].sort(),fd?'🏘️ Municipio':'🏘️ Municipio (elige depto.)');const fm=$('tMun').value;
     keep('tCar',CARGOS.filter(c=>a.some(x=>x.cargo===c&&tf(x))),'🏛️ Cargo');
@@ -501,7 +503,7 @@ function render(){const v=document.querySelector('.view.on')?.id;if(!v)return;
   if(v==='v-descargas')dRender();
   if(v==='v-permisos'&&isAd()){$('pList').innerHTML=PERM.length?PERM.map(p=>`<div><span>${p.nivel==='todo'?'⭐':'✍'} <b>${esc(p.id.replace(DOM,''))}</b><br><small class="hint">${p.nivel==='todo'?'Hacer de todo':'Registrar y ver'} · desde ${fch(p.dado)}</small></span><button class="btn sec sm" data-quita="${esc(p.id)}">Quitar</button></div>`).join(''):'<p class="hint">Nadie más tiene permiso todavía.</p>'}}
 ['fQ','fCargo','fDist','fEst','fOrd','fArch','tQ','tMun','tCar'].forEach(i=>$(i)&&$(i).addEventListener('input',render));$('tDep').addEventListener('input',()=>{$('tMun').value='';render()});
-$('tTipo').onclick=e=>{const b=e.target.closest('[data-tipo]');if(!b)return;window._tipo=b.dataset.tipo;$('tCar').value='';render()};
+$('tTipo').onclick=e=>{const b=e.target.closest('[data-tipo]');if(!b)return;window._tipo=b.dataset.tipo;$('tCar').value='';$('tDep').value='';$('tMun').value='';render();if(window._tipo)document.querySelector('.tcard').scrollIntoView({behavior:'smooth',block:'start'})};
 
 $('vista').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;vista=b.dataset.v;$('vista').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t&&!e.target.closest('.md'))ficha(t.dataset.id)});
