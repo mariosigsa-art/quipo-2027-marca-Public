@@ -20,7 +20,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef3fa,#08142b);--card:light-dark(#fff,#0f2142);--ink:light-dark(#0c1f3f,#e8eefb);--mut:light-dark(#5a6b88,#9fb0cf);--line:light-dark(#dde6f2,#1d3360);--nav:#062e63;--blue:#09539f;--sky:#2f8fe0;--red:#e30613;--ok:#14a06a;--soft:light-dark(#e6eefb,#132a52);--sh:0 10px 30px #062e6314}
+:root{color-scheme:light;--bg:light-dark(#eef3fa,#08142b);--card:light-dark(#fff,#0f2142);--ink:light-dark(#0c1f3f,#e8eefb);--mut:light-dark(#5a6b88,#9fb0cf);--line:light-dark(#dde6f2,#1d3360);--nav:#062e63;--blue:#09539f;--sky:#2f8fe0;--red:#e30613;--ok:#14a06a;--soft:light-dark(#e6eefb,#132a52);--sh:0 10px 30px #062e6314}
 *{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0}body{font:15px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
 h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0 0 8px;line-height:1.2}h2{font-size:22px}h3{font-size:17px}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -149,7 +149,7 @@ body[class*="vw-"] .vstripe{background:var(--vc)}
 #v-nuevo #sig{background:#062e63}#v-nuevo #guardar{background:#e30613}
 #v-nuevo .btn.sec{background:#f4f6fa;color:#062e63;border:1px solid #e6ecf5}
 #v-nuevo .btn.blue{background:#09539f}
-@media (prefers-color-scheme:dark){#v-nuevo .top,#v-nuevo .card{background:var(--card);border-color:var(--line)}#v-nuevo input,#v-nuevo select,#v-nuevo textarea,#v-nuevo .steps span,#v-nuevo .chk label{background:var(--soft)}}
+
 /* modal */
 .ov{position:fixed;inset:0;background:#06183acc;backdrop-filter:blur(4px);z-index:500;display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s}.ov.on{opacity:1;pointer-events:auto}
 .md{background:var(--card);border-radius:22px;width:min(100%,820px);max-height:92vh;overflow:auto;box-shadow:0 30px 80px #0008;transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.ov.on .md{transform:none}.md.sm{width:min(100%,430px)}
@@ -202,7 +202,7 @@ body[class*="vw-"] .vstripe{background:var(--vc)}
 #v-nuevo .btn:not(.sec):not(.ghost){background:#062e63}#v-nuevo #guardar{background:#e30613!important}#v-nuevo .btn.sec{background:#f4f6fa;color:#062e63;border:1px solid #e6ecf5}
 #v-nuevo .card{border-top:1px solid #e6ecf5!important}
 body.vw-nuevo .side .nv.on{background:#e30613}
-@media (prefers-color-scheme:dark){.view .btn.sec{background:var(--soft);color:var(--ink);border-color:var(--line)}.view tbody tr:nth-child(even) td,.view .plist div{background:var(--soft)}}
+
 
 /* ===== Solo colores del logo de Vamos: azul, azul marino, rojo y blanco ===== */
 .b-prop{background:#8aa1c1}.b-rev{background:#2f8fe0}.b-apr{background:#09539f}.b-ins{background:#062e63}.b-rec{background:#e30613}.b-arch{background:#5a6b88}
@@ -215,6 +215,7 @@ body.vw-nuevo .side .nv.on{background:#e30613}
 .chk input{accent-color:#09539f}.prog i{background:#09539f}
 .k4{background:#062e63}
 .view .top .btn:not(.sec):not(.ghost){background:#fff!important;color:var(--vc)!important}.view .top .btn.sec{background:#ffffff26!important;color:#fff!important;border-color:#ffffff40!important}
+html,body{background-color:var(--vt,#eef3fa)}.view .top h1,.view .top p{color:#fff}#v-nuevo .top h1{color:#062e63}#v-nuevo .top p{color:#5a6b88}
 </style>
 </head>
 <body>
@@ -222,7 +223,7 @@ body.vw-nuevo .side .nv.on{background:#e30613}
   <img src="../logo.png" alt="Vamos" class="lglogo"><h1>Registro de Candidatos</h1><p>Partido Vamos · Elecciones 2027</p>
   <label for="lgU">Usuario</label><input id="lgU" autocomplete="username" required placeholder="usuario" autocapitalize="none">
   <label for="lgP">Contraseña</label><div class="lgpw"><input id="lgP" type="password" autocomplete="current-password" required><button type="button" id="lgEye" aria-label="Mostrar contraseña">👁</button></div>
-  <button class="btn" type="submit" id="lgBtn">Entrar</button><p class="lgerr" id="lgErr"></p>
+  <button class="btn" type="submit" id="lgBtn">Entrar</button><p class="lgerr" id="lgErr"></p><button type="button" id="lgOlv" style="border:0;background:none;color:#09539f;font-weight:700;cursor:pointer;font-size:13.5px">🔑 ¿Olvidaste tu contraseña?</button>
   <small>Usa el mismo usuario de la app del equipo.</small><small><a href="manual.html" style="color:#09539f;font-weight:600">Manual de instalación</a></small><small style="font-size:10.5px">© 2026 MSc. Mario Pacheco. Todos los derechos reservados.</small>
 </form></div>
 
@@ -690,6 +691,9 @@ function pasos(t){$('iTabs').querySelectorAll('button').forEach(b=>b.classList.t
 $('iTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)pasos(b.dataset.t)};pasos(/iphone|ipad/i.test(navigator.userAgent)?'ios':/android/i.test(navigator.userAgent)?'and':'pc');
 $('shr').onclick=()=>{const t='App de Registro de Candidatos de Vamos 2027. Ábrela e instálala: '+URLR;if(navigator.share)navigator.share({title:'Registro de Candidatos Vamos',text:t,url:URLR}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
 /* ingreso */
+$('lgOlv').onclick=async()=>{let u=$('lgU').value.trim().toLowerCase();if(!u){$('lgErr').textContent='Escribe tu usuario o correo arriba y vuelve a tocar aquí.';$('lgU').focus();return}
+  if(!u.includes('@')){$('lgErr').textContent='Tu usuario no tiene correo real: pide al administrador que te cambie la contraseña.';return}
+  try{await firebase.auth().sendPasswordResetEmail(u);$('lgErr').style.color='#09539f';$('lgErr').textContent='📧 Te enviamos un correo a '+u+' para poner una contraseña nueva. Revisa también Spam.'}catch(e){$('lgErr').style.color='';$('lgErr').textContent='No se pudo enviar el correo. Revisa el usuario.'}};
 $('lgEye').onclick=()=>{const p=$('lgP');p.type=p.type==='password'?'text':'password'};
 $('lgForm').onsubmit=async e=>{e.preventDefault();let u=$('lgU').value.trim().toLowerCase();if(!u.includes('@'))u+=DOM;$('lgBtn').textContent='Entrando…';$('lgErr').textContent='';
   try{await firebase.auth().signInWithEmailAndPassword(u,$('lgP').value)}catch(err){$('lgBtn').textContent='Entrar';$('lgErr').textContent=/network/.test(err.code||'')?'Sin internet: revisa tu conexión.':'Usuario o contraseña incorrectos.';const f=$('lgForm');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}};
