@@ -166,7 +166,7 @@ tr.r-er td{background:light-dark(#fff1f2,#3b1520)!important}tr.r-du td{backgroun
     <div class="card tcard">
       <div class="tbar"><input id="tQ" type="search" placeholder="🔎 Buscar nombre, municipio…"><select id="tDep"></select><select id="tCar"></select><select id="tEst"></select><div class="tact"><button class="btn sec sm" id="tX" title="Descargar Excel">📗 Excel</button><button class="btn sec sm" id="tP" title="Descargar PDF">📕 PDF</button></div></div>
       <div class="xl"><table id="tabla"></table></div>
-      <p class="hint" id="tCount" style="margin:10px 2px 0"></p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px"><p class="hint" id="tCount" style="margin:0 2px"></p><div id="pruebasW" hidden style="display:flex;gap:6px"><button class="btn sec sm" id="addPru">🧪 Agregar 4 de prueba</button><button class="btn ghost sm" id="delPru">🧹 Quitar pruebas</button></div></div>
     </div>
   </section>
 
@@ -548,6 +548,16 @@ function mPreview(){const ok=MROWS.filter(r=>!r.err.length&&!r.dup),er=MROWS.fil
       await b.commit();hechos=Math.min(sub.length,i+200);bar.style.width=(100*hechos/sub.length)+'%'}
       bit(`Carga masiva: ${hechos} candidatos`,{});toast(`🎉 ¡${hechos} candidatos subidos!`,'ok');confeti();MROWS=[];$('mPrev').innerHTML='';go('panel')}
     catch(err){toast((/perm/i.test(err.code||err.message)?'Sin permiso para la carga masiva':'Se cortó la carga')+`. Se subieron ${hechos}.`,'bad');$('mGo').disabled=false}}}
+
+/* ===== Candidatos de prueba (solo administrador) ===== */
+const PRU=[{nombres:'Ana Lucía',apellidos:'Prueba Morales',sexo:'Mujer',nac:'1990-04-12',cargo:'Diputado distrital',departamento:'Guatemala',municipio:'Villa Canales',distrito:'Distrito de Guatemala',casilla:'2',profesion:'Contador(a)',sector:'Mujeres',estado:'apr',doc0:true,doc1:true,doc2:true,doc7:true},
+ {nombres:'Carlos Enrique',apellidos:'Prueba Ajú',sexo:'Hombre',nac:'1984-09-02',cargo:'Alcalde',departamento:'Quetzaltenango',municipio:'Coatepeque',distrito:'Quetzaltenango',casilla:'',profesion:'Comerciante',sector:'Comerciantes',estado:'rev',doc0:true,doc1:true},
+ {nombres:'María José',apellidos:'Prueba López',sexo:'Mujer',nac:'1999-01-20',cargo:'Concejal',departamento:'Guatemala',municipio:'Mixco',distrito:'Distrito de Guatemala',casilla:'3',profesion:'Estudiante',sector:'Jóvenes',estado:'prop',doc0:true},
+ {nombres:'José Luis',apellidos:'Prueba Tzul',sexo:'Hombre',nac:'1976-06-30',cargo:'Diputado por lista nacional',departamento:'Nacional',municipio:'',distrito:'Lista nacional',casilla:'5',profesion:'Docente',pueblo:'Maya',sector:'Maestros',estado:'ins',doc0:true,doc1:true,doc2:true,doc3:true,doc4:true,doc5:true,doc7:true,doc8:true}];
+$('addPru').onclick=async()=>{if(!isAd())return;if(!(await confirmar('Agregar candidatos de prueba','Se agregarán 4 candidatos de ejemplo con apellido "Prueba". Luego puedes quitarlos con "Quitar pruebas".','Agregar')))return;
+  try{const b=db.batch(),t=Date.now();PRU.forEach((p,i)=>{const r=db.collection('candidatos').doc();b.set(r,{...p,trayectoria:'',afiliado:'',propone:'',foto:'',archivado:false,creado:t+i,creadoPor:ME.email,prueba:true});b.set(db.doc('candidatos_priv/'+r.id),{tel:'5555-000'+(i+1),correo:'',dpi:'',dir:'',obs:'Registro de prueba',creadoPor:ME.email})});await b.commit();bit('Agregó 4 candidatos de prueba',{});toast('🧪 4 candidatos de prueba agregados','ok');confeti()}catch(e){toast('No se pudieron agregar','bad')}};
+$('delPru').onclick=async()=>{if(!isAd())return;const l=C.filter(c=>c.prueba);if(!l.length)return toast('No hay candidatos de prueba');if(!(await confirmar('Quitar pruebas',`Se borrarán ${l.length} candidatos de prueba (los que agregó este botón).`,'Quitar',true)))return;
+  try{const b=db.batch();l.forEach(c=>{b.delete(db.doc('candidatos/'+c.id));b.delete(db.doc('candidatos_priv/'+c.id))});await b.commit();bit('Quitó candidatos de prueba',{});toast('🧹 Pruebas quitadas','ok')}catch(e){toast('No se pudieron quitar','bad')}};
 /* permisos */
 $('pAdd').onclick=async()=>{let u=$('pU').value.trim().toLowerCase();if(!u)return;if(!u.includes('@'))u+=DOM;if(ADMINS.includes(u))return toast('El administrador ya tiene todos los permisos');try{const nv=$('pN').value;await db.doc('permisos/'+u).set({nivel:nv,dado:Date.now(),por:ME.email});$('pU').value='';toast((nv==='todo'?'Hacer de todo: ':'Registrar y ver: ')+u.replace(DOM,''),'ok');bit((nv==='todo'?'Dio hacer de todo a ':'Dejó en registrar y ver a ')+u.replace(DOM,''),{})}catch(e){toast('No se pudo dar el permiso','bad')}};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-quita]');if(!b)return;const u=b.dataset.quita;if(!(await confirmar('Quitar permiso',`${u.replace(DOM,'')} vuelve al permiso normal: registrar y ver.`,'Quitar',true)))return;await db.doc('permisos/'+u).delete();toast('Permiso quitado','ok');bit('Quitó permiso a '+u.replace(DOM,''),{})});
@@ -594,7 +604,7 @@ if(window.firebase){FB=firebase.initializeApp({apiKey:"AIzaSyDo1hX7O4JcqW7GeABMK
     ME=us;db=firebase.firestore();ROL=ADMINS.includes(us.email)?'a':'r';if(ROL!=='a'){try{const p=await db.doc('permisos/'+us.email).get();if(p.exists&&p.data().nivel==='todo')ROL='e'}catch(e){}}
     $('login').classList.add('out');$('lgP').value='';$('lgBtn').textContent='Entrar';
     $('who').innerHTML=`<span>👤 <b>${esc(us.email.replace(DOM,''))}</b> <span class="rol ${ROL==='a'?'':ROL}">${NIV[ROL]}</span></span><button id="salir">Salir</button>`;$('salir').onclick=()=>firebase.auth().signOut();
-    navs();$('masivo').hidden=!isAd();escuchar();go((location.hash||'#panel').slice(1))})}
+    navs();$('masivo').hidden=!isAd();$('pruebasW').hidden=!isAd();escuchar();go((location.hash||'#panel').slice(1))})}
 else{$('lgErr').textContent='Sin conexión. Abre la app con internet la primera vez.'}
 navs();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
