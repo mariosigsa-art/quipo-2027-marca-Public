@@ -107,6 +107,12 @@ tr.r-er td{background:light-dark(#fff1f2,#3b1520)!important}tr.r-du td{backgroun
 .otro{margin-top:6px}
 .confe{position:fixed;inset:0;pointer-events:none;z-index:950;overflow:hidden}.confe i{position:absolute;top:-20px;font-style:normal;font-size:22px;animation:caer 1.6s ease-in forwards}@keyframes caer{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
 @media (max-width:860px){.hello{padding-right:60px}.chipsK div{min-width:calc(33% - 8px);padding:9px}.chipsK i{width:34px;height:34px;font-size:20px}.chipsK b{font-size:18px}.xl th:nth-child(6),.xl td:nth-child(6),.xl th:nth-child(7),.xl td:nth-child(7),.xl th:nth-child(1),.xl td:nth-child(1){display:none}.tbar{grid-template-columns:1fr 1fr}.tbar input{grid-column:1/-1}.tact{grid-column:1/-1}.hello .btn{display:none}}
+
+/* ===== Logo animado: brinca y da vueltas ===== */
+@keyframes vamosLogo{0%{transform:translateY(0) rotateY(0) scale(1)}10%{transform:translateY(-10px) scale(1.06)}20%{transform:translateY(0) scale(.97)}28%{transform:translateY(-5px)}36%{transform:translateY(0) scale(1)}55%{transform:rotateY(180deg)}70%{transform:rotateY(360deg)}78%{transform:translateY(-8px) rotateY(360deg) scale(1.05)}86%,100%{transform:translateY(0) rotateY(360deg) scale(1)}}
+.brand img,.hello img,.mlogo,.lglogo,.hero .hl{animation:vamosLogo 4s cubic-bezier(.4,0,.2,1) infinite!important;transform-style:preserve-3d;will-change:transform}
+.hello img{animation-delay:.4s!important}.mlogo{animation-duration:5s!important}
+.brand img:hover,.hello img:hover{animation-duration:1.2s!important}
 /* modal */
 .ov{position:fixed;inset:0;background:#06183acc;backdrop-filter:blur(4px);z-index:500;display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s}.ov.on{opacity:1;pointer-events:auto}
 .md{background:var(--card);border-radius:22px;width:min(100%,820px);max-height:92vh;overflow:auto;box-shadow:0 30px 80px #0008;transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.ov.on .md{transform:none}.md.sm{width:min(100%,430px)}
