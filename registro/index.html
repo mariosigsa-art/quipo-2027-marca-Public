@@ -115,7 +115,7 @@ tr.r-er td{background:light-dark(#fff1f2,#3b1520)!important}tr.r-du td{backgroun
 .brand img:hover,.hello img:hover{animation-duration:1.2s!important}
 
 /* ===== Color sólido por ventana (colores del partido) ===== */
-#v-panel,body.vw-panel{--vc:#062e63;--vt:#e8eef8}#v-nuevo,body.vw-nuevo{--vc:#e30613;--vt:#f7f9fc}#v-resumen,body.vw-resumen{--vc:#0f8a5f;--vt:#e7f6ef}#v-permisos,body.vw-permisos{--vc:#6d28d9;--vt:#f1ebfd}#v-instalar,body.vw-instalar{--vc:#ea580c;--vt:#fdf0e7}#v-ayuda,body.vw-ayuda{--vc:#0284c7;--vt:#e6f4fb}#v-catalogo{--vc:#09539f}
+#v-panel,body.vw-panel{--vc:#062e63;--vt:#eaf0f8}#v-nuevo,body.vw-nuevo{--vc:#e30613;--vt:#f7f9fc}#v-resumen,body.vw-resumen{--vc:#09539f;--vt:#e9f1fa}#v-permisos,body.vw-permisos{--vc:#e30613;--vt:#fdeeef}#v-instalar,body.vw-instalar{--vc:#2f8fe0;--vt:#ebf4fd}#v-ayuda,body.vw-ayuda{--vc:#a8040e;--vt:#fbeeee}#v-catalogo{--vc:#09539f}
 body[class*="vw-"]{background:light-dark(var(--vt),#08142b);transition:background .5s}
 body[class*="vw-"] .side .nv.on{background:var(--vc);color:#fff}body[class*="vw-"] .navm button.on{color:#fff;background:var(--vc);border-radius:10px}
 body[class*="vw-"] .vstripe{background:var(--vc)}
@@ -183,6 +183,38 @@ body[class*="vw-"] .vstripe{background:var(--vc)}
  @keyframes bump{40%{transform:scale(1.3) translateY(-3px)}} .top{padding-right:50px}}
 @media print{.side,.navm,.mlogo,.mf,.mx,.toasts,.top .btn{display:none!important}.ov{position:static;background:none;backdrop-filter:none;opacity:1}.md{box-shadow:none;max-height:none;width:100%}body{background:#fff}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Ajuste de colores coherente por ventana ===== */
+.view .btn:not(.sec):not(.ghost):not(.dark){background:var(--vc)}
+.view .btn:not(.sec):not(.ghost):not(.dark):hover{box-shadow:0 8px 18px color-mix(in srgb,var(--vc) 35%,transparent)}
+.view .btn.sec{background:color-mix(in srgb,var(--vc) 10%,#fff);color:var(--vc);border:1px solid color-mix(in srgb,var(--vc) 22%,#fff)}
+.view .chips2 button.on,.view .chips2 button:hover,.view .tabs button.on{background:var(--vc);border-color:var(--vc);color:#fff}
+.view .kpi{background:var(--vc)!important}.view .kpi:nth-child(2){background:color-mix(in srgb,var(--vc) 82%,#fff)!important}.view .kpi:nth-child(3){background:color-mix(in srgb,var(--vc) 78%,#000)!important}.view .kpi:nth-child(4){background:color-mix(in srgb,var(--vc) 65%,#fff)!important}.view .kpi:nth-child(5){background:color-mix(in srgb,var(--vc) 88%,#000)!important}.view .kpi:nth-child(6){background:color-mix(in srgb,var(--vc) 72%,#fff)!important}
+.view .chipsK div{border-color:color-mix(in srgb,var(--vc) 18%,#fff)}.view .chipsK b{color:var(--vc)}
+.view .istep .n{background:var(--vc)}.view .plist div{background:color-mix(in srgb,var(--vc) 7%,#fff)}
+.view tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--vc) 5%,#fff)}
+.view tfoot td{background:color-mix(in srgb,var(--vc) 12%,#fff)}
+.view .grp h4{background:var(--vc)}.view .cob .si{background:#dcfce7}
+.view .lock,.view .hint{color:var(--mut)}
+/* Inicio: botón Registrar del saludo en rojo Vamos, contraste sobre azul */
+.hello .btn{background:#e30613!important}
+/* Registro (tonos blancos): botones finales */
+#v-nuevo .btn:not(.sec):not(.ghost){background:#062e63}#v-nuevo #guardar{background:#e30613!important}#v-nuevo .btn.sec{background:#f4f6fa;color:#062e63;border:1px solid #e6ecf5}
+#v-nuevo .card{border-top:1px solid #e6ecf5!important}
+body.vw-nuevo .side .nv.on{background:#e30613}
+@media (prefers-color-scheme:dark){.view .btn.sec{background:var(--soft);color:var(--ink);border-color:var(--line)}.view tbody tr:nth-child(even) td,.view .plist div{background:var(--soft)}}
+
+/* ===== Solo colores del logo de Vamos: azul, azul marino, rojo y blanco ===== */
+.b-prop{background:#8aa1c1}.b-rev{background:#2f8fe0}.b-apr{background:#09539f}.b-ins{background:#062e63}.b-rec{background:#e30613}.b-arch{background:#5a6b88}
+.toast.ok{background:#09539f}.toast.bad{background:#e30613}
+.cob .si,.view .cob .si{background:#dbeafe!important;color:#062e63!important}.cob .no{background:#fdecee!important;color:#a8040e!important}
+.ms-ok{background:#dbeafe;color:#062e63}.ms-du{background:#eef2f8;color:#334}.ms-er{background:#fdecee;color:#a8040e}
+.rol{background:#e30613}.rol.e{background:#2f8fe0}.rol.r{background:#09539f}
+#v-nuevo .steps span.ok{background:#eef5fd;color:#09539f;border-color:#cfe1f6}
+.fchips span{background:#fdecee;color:#a8040e}.fchips span:hover{background:#fbd5d8}
+.chk input{accent-color:#09539f}.prog i{background:#09539f}
+.k4{background:#062e63}
+.view .top .btn:not(.sec):not(.ghost){background:#fff!important;color:var(--vc)!important}.view .top .btn.sec{background:#ffffff26!important;color:#fff!important;border-color:#ffffff40!important}
 </style>
 </head>
 <body>
