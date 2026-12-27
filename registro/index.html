@@ -296,6 +296,21 @@ body[class*="vw-"] .navm button.on{background:#fff;color:#062e63}
 .tsel{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;background:#eef4fb;border:2px solid #cfe0f3;border-radius:16px;padding:10px 12px;margin-bottom:4px;animation:pop .35s}.tsel b{color:#062e63;font:700 14px Outfit;white-space:nowrap}.tsel select{background:#fff}
 @media (max-width:860px){.tsel{grid-template-columns:1fr 1fr}.tsel b{grid-column:1/-1}}
 @media (max-width:860px){#v-resumen .filters{grid-template-columns:1fr 1fr!important}#v-resumen .filters select:first-child{grid-column:1/-1}}
+#v-competencia,body.vw-competencia{--vc:#a8040e;--vc2:#e30613;--vt:#fbeeee}
+.cban{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid #f3c9cc;border-radius:20px;padding:14px 16px;margin-bottom:14px;box-shadow:0 8px 20px #a8040e14}
+.cban b.big{font:800 34px Outfit;color:#e30613;line-height:1}.cban div{flex:1;min-width:200px;color:#062e63;font-weight:600}.cban small{display:block;color:var(--mut);font-weight:500}
+.cbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.cbar input{flex:1;min-width:180px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.pbtn{border:2px solid #dbe6f3;background:#fff;border-radius:18px;padding:12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:all .2s;animation:pop .4s both;box-shadow:0 6px 14px #062e6310;position:relative;overflow:hidden}
+.pbtn:hover{transform:translateY(-3px);border-color:#09539f;box-shadow:0 12px 24px #062e6320}
+.pbtn .sg{font:800 18px Outfit;color:#062e63;letter-spacing:.3px}.pbtn .nm2{font-size:11.5px;color:var(--mut);line-height:1.25;min-height:28px}
+.pbtn .row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#062e63;font-weight:700}.pbtn .row em{font-style:normal;background:#fdeaec;color:#e30613;border-radius:99px;padding:2px 8px}
+.pbtn .mb2{height:6px;border-radius:9px;background:#eef3fa;overflow:hidden}.pbtn .mb2 i{display:block;height:100%;background:linear-gradient(90deg,#062e63,#09539f)}
+.pbtn .rk{position:absolute;top:8px;right:10px;font:800 12px Outfit;color:#9fb0cf}
+.pbtn.vamos{border-color:#e30613;background:linear-gradient(160deg,#fff,#fff3f4)}.pbtn.vamos .sg{color:#e30613}.pbtn.vamos::after{content:"Nuestro partido";position:absolute;bottom:0;left:0;right:0;background:#e30613;color:#fff;font:700 10px Inter;text-align:center;padding:2px}
+.pbtn.vamos{padding-bottom:22px}
+.tseg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.tseg div{background:#eef4fb;border-radius:14px;padding:10px;text-align:center}.tseg b{display:block;font:800 24px Outfit;color:#062e63}.tseg span{font-size:11.5px;color:var(--mut)}
+@media (max-width:860px){.pgrid{grid-template-columns:repeat(2,1fr)}.tseg{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -399,6 +414,13 @@ body[class*="vw-"] .navm button.on{background:#fff;color:#062e63}
     <div class="card"><h3>Bitácora de cambios</h3><div class="scroll" style="max-height:45vh"><table><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Candidato</th></tr></thead><tbody id="bit"></tbody></table></div></div>
   </section>
 
+  <section class="view" id="v-competencia">
+    <div class="top"><div><h1>🏁 Competencia</h1><p>Cómo van los 28 partidos rumbo al 27 de junio</p></div></div>
+    <div class="cban" id="cBan"></div>
+    <div class="cbar"><div class="seg" id="cOrd"><button class="on" data-o="af">Por afiliados</button><button data-o="tse">Inscritos en el TSE</button><button data-o="az">A-Z</button></div><input id="cQ" type="search" placeholder="🔎 Buscar partido…"></div>
+    <div class="pgrid" id="cGrid"></div>
+    <p class="hint" id="cFuente"></p>
+  </section>
   <section class="view" id="v-descargas">
     <div class="top"><div><h1>📥 Descargas</h1><p>Baja la información en Excel o PDF</p></div></div>
     <div class="card"><h3>1️⃣ ¿Qué quieres descargar?</h3>
@@ -447,8 +469,8 @@ const MUNI=['Alcalde','Síndico','Concejal','Síndico suplente','Concejal suplen
 const MUNG=['Guatemala','Villa Canales','Mixco','Villa Nueva','San Juan Sacatepéquez','San Miguel Petapa','Chinautla','Amatitlán','Santa Catarina Pinula','San José Pinula','Palencia','San Pedro Ayampuc','Fraijanes','San Pedro Sacatepéquez','San Raymundo','Chuarrancho','San José del Golfo'];
 const EST=[['prop','🆕 Propuesto','Registrado, falta revisar'],['rev','🔍 En revisión','Revisando perfil y papelería'],['apr','👍 Aprobado','Aprobado por el partido'],['ins','✅ Inscrito en el TSE','Inscripción confirmada'],['rec','⛔ No aprobado','No continúa']];
 const DOCS=['Constancia de afiliación a Vamos','Copia de DPI','Certificado de nacimiento (RENAP)','Antecedentes penales','Antecedentes policíacos','Constancia de ciudadanía del TSE','Finiquito de la Contraloría (si manejó fondos públicos)','Fotografía reciente','Hoja de vida','Declaración jurada'];
-const ICON={panel:'M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z',catalogo:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',nuevo:'M12 5v14M5 12h14',permisos:'M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',descargas:'M4 4h10l6 6v10H4zM14 4v6h6M12 12v6M9 15l3 3 3-3',instalar:'M12 3v12M7 10l5 5 5-5M5 21h14',resumen:'M4 20V10M10 20V4M16 20v-8M22 20H2',mapa:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',masiva:'M12 16V4M7 9l5-5 5 5M4 20h16',ayuda:'M12 22a10 10 0 110-20 10 10 0 010 20zM9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 4M12 17h.01'};
-const VIEWS=[['panel','Inicio'],['nuevo','Registro'],['resumen','General'],['permisos','Permisos'],['descargas','Descargas'],['instalar','Instalar'],['ayuda','Ayuda'],['masiva','Carga masiva']];
+const ICON={panel:'M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z',catalogo:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',nuevo:'M12 5v14M5 12h14',permisos:'M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',competencia:'M4 21V4M4 4h12l-2 4 2 4H4',descargas:'M4 4h10l6 6v10H4zM14 4v6h6M12 12v6M9 15l3 3 3-3',instalar:'M12 3v12M7 10l5 5 5-5M5 21h14',resumen:'M4 20V10M10 20V4M16 20v-8M22 20H2',mapa:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',masiva:'M12 16V4M7 9l5-5 5 5M4 20h16',ayuda:'M12 22a10 10 0 110-20 10 10 0 010 20zM9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 4M12 17h.01'};
+const VIEWS=[['panel','Inicio'],['nuevo','Registro'],['resumen','General'],['competencia','Competencia'],['permisos','Permisos'],['descargas','Descargas'],['instalar','Instalar'],['ayuda','Ayuda'],['masiva','Carga masiva']];
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[k]}"/></svg>`;
 let FB=null,db=null,ME=null,ROL='v',C=[],PRIV={},PERM=[],editId=null,step=0,fotoData='',vista='g',unsubs=[];
 const isEd=()=>ROL==='a'||ROL==='e',isAd=()=>ROL==='a',canReg=()=>true;
@@ -502,6 +524,7 @@ function render(){const v=document.querySelector('.view.on')?.id;if(!v)return;
      :'<div class="scroll"><table><thead><tr><th>#</th><th>Nombre</th><th>Cargo</th><th>Distrito</th><th>Municipio</th><th>Sexo</th><th>Estado</th><th>Papelería</th></tr></thead><tbody>'+l.map(c=>`<tr data-id="${c.id}"><td>${esc(c.casilla||'')}</td><td><b>${esc(nom(c))}</b></td><td>${esc(c.cargo||'')}</td><td>${esc(c.distrito||'')}</td><td>${esc(c.municipio||'')}</td><td>${esc(c.sexo||'')}</td><td>${estB(c)}</td><td>${avance(c)}%</td></tr>`).join('')+'</tbody></table></div>'}
   if(v==='v-resumen')rRender();
   if(v==='v-descargas')dRender();
+  if(v==='v-competencia')cRender();
   if(v==='v-permisos'&&isAd()){$('pList').innerHTML=PERM.length?PERM.map(p=>`<div><span>${p.nivel==='todo'?'⭐':'✍'} <b>${esc(p.id.replace(DOM,''))}</b><br><small class="hint">${p.nivel==='todo'?'Hacer de todo':'Registrar y ver'} · desde ${fch(p.dado)}</small></span><button class="btn sec sm" data-quita="${esc(p.id)}">Quitar</button></div>`).join(''):'<p class="hint">Nadie más tiene permiso todavía.</p>'}}
 ['fQ','fCargo','fDist','fEst','fOrd','fArch','tQ','tMun','tCar'].forEach(i=>$(i)&&$(i).addEventListener('input',render));$('tDep').addEventListener('input',()=>{$('tMun').value='';render()});
 $('tTipo').onclick=e=>{const b=e.target.closest('[data-tipo]');if(!b)return;window._tipo=b.dataset.tipo;$('tCar').value='';$('tDep').value='';$('tMun').value='';render();if(window._tipo)document.querySelector('.tcard').scrollIntoView({behavior:'smooth',block:'start'})};
@@ -764,6 +787,27 @@ function dRender(){const a=C.filter(c=>!c.archivado),keep=(id,l,ph)=>{const v=$(
 const dTit=()=>[$('dDep').value,$('dMun').value,$('dCar').value].filter(Boolean).join(' · ')||'Todos los candidatos';
 $('dX').onclick=()=>{const l=dLista();if(!l.length)return toast('No hay candidatos con esos filtros','bad');expCSV(l,'Candidatos_VAMOS_'+dTit().replace(/[^\wáéíóúñÁÉÍÓÚÑ ]/g,'').replace(/\s+/g,'_')+'.csv')};
 $('dP').onclick=()=>{const l=dLista();if(!l.length)return toast('No hay candidatos con esos filtros','bad');expPDF(l,'Candidatos de VAMOS',dTit())};
+
+/* ===== Competencia ===== */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dias=f=>Math.round((new Date(f+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5);
+let COMP=null,cOrd='af';
+async function cRender(){if(!COMP){try{COMP=await fetch('competencia.json?'+Date.now()).then(r=>r.json())}catch(e){$('cGrid').innerHTML='<p class="hint">No se pudo cargar la información. Revisa tu internet.</p>';return}}
+  const P=COMP.partidos,tot=p=>Object.values(p.tse).reduce((a,b)=>a+b,0),mx=Math.max(...P.map(p=>p.af)),ab=COMP.inscripcion.abre,hoy=today();
+  const d=dias(ab);const all=P.reduce((a,p)=>a+tot(p),0);
+  $('cBan').innerHTML=hoy<ab?`<b class="big">${d}</b><div>días para que abra la inscripción de candidatos en el TSE<small>Del 23 de enero al 20 de marzo de 2027. Mientras tanto, cada partido lleva 0 inscritos en el TSE; ya hay ${P.filter(p=>p.bin).length} binomios presidenciales proclamados.</small></div>`:`<b class="big">${all}</b><div>candidatos inscritos en el TSE entre todos los partidos<small>Inscripción del 23 de enero al 20 de marzo de 2027.</small></div>`;
+  const q=sinT($('cQ').value);let l=P.map((p,i)=>({...p,rk:i+1})).filter(p=>!q||sinT(p.s+' '+p.n).includes(q));
+  l.sort((a,b)=>cOrd==='az'?a.s.localeCompare(b.s):cOrd==='tse'?tot(b)-tot(a)||b.af-a.af:b.af-a.af);
+  $('cGrid').innerHTML=l.map((p,i)=>`<button class="pbtn ${p.s==='VAMOS'?'vamos':''}" data-par="${esc(p.s)}" style="animation-delay:${Math.min(i,20)*.025}s"><span class="rk">#${p.rk}</span><span class="sg">${esc(p.s)}</span><span class="nm2">${esc(p.n)}</span><span class="row">🗳️ TSE <em>${tot(p)}</em></span><span class="mb2"><i style="width:${100*p.af/mx}%"></i></span><span class="row" style="font-weight:600;color:var(--mut)">👥 ${N(p.af)} afiliados</span></button>`).join('');
+  $('cFuente').textContent=`Fuente: ${COMP.fuenteAfiliados}. Binomios: Prensa Libre y Emisoras Unidas. Actualizado: ${fch(COMP.actualizado+'T12:00')}. El número de inscritos en el TSE se actualizará cuando abra la inscripción.`}
+$('cOrd').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;cOrd=b.dataset.o;$('cOrd').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cRender()};
+$('cQ').addEventListener('input',cRender);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-par]');if(!b||!COMP)return;const p=COMP.partidos.find(x=>x.s===b.dataset.par);if(!p)return;const rk=COMP.partidos.indexOf(p)+1,t=p.tse,tot=t.presidencia+t.diputados+t.alcaldes+t.otros,ab=COMP.inscripcion.abre;
+  $('md').className='md sm';$('md').innerHTML=`<div class="mh"><div class="ini" style="font-size:${p.s.length>7?12:p.s.length>5?15:20}px;width:76px;height:76px;text-align:center;line-height:1.1;padding:4px">${esc(p.s)}</div><div><h2>${esc(p.s)}</h2><p>${esc(p.n)}</p></div><button class="mx" onclick="cerrar()" aria-label="Cerrar">×</button></div>
+  <div class="mb"><h3 style="margin:0 0 4px;color:#062e63">🗳️ Inscritos en el TSE</h3><div class="tseg"><div><b>${tot}</b><span>total</span></div><div><b>${t.presidencia}</b><span>presidencia</span></div><div><b>${t.diputados}</b><span>diputados</span></div><div><b>${t.alcaldes}</b><span>alcaldes</span></div></div>
+  ${today()<ab?`<p class="hint" style="margin:0 0 10px">⏳ La inscripción en el TSE abre el 23 de enero de 2027 (faltan ${dias(ab)} días).</p>`:''}
+  <dl class="dl"><div><dt>Afiliados en el TSE</dt><dd>${N(p.af)} · lugar #${rk} de 28</dd></div><div><dt>Binomio presidencial</dt><dd>${p.bin?esc(p.bin[0])+' y '+esc(p.bin[1]):'Aún no proclamado'}</dd></div>${p.nota?`<div><dt>Novedades</dt><dd>${esc(p.nota)}</dd></div>`:''}</dl></div>
+  <div class="mf"><button class="btn blue" onclick="cerrar()">Cerrar</button></div>`;$('ov').classList.add('on')});
 /* permisos */
 $('pAdd').onclick=async()=>{let u=$('pU').value.trim().toLowerCase();if(!u)return;if(!u.includes('@'))u+=DOM;if(ADMINS.includes(u))return toast('El administrador ya tiene todos los permisos');try{const nv=$('pN').value;await db.doc('permisos/'+u).set({nivel:nv,dado:Date.now(),por:ME.email});$('pU').value='';toast((nv==='todo'?'Hacer de todo: ':'Registrar y ver: ')+u.replace(DOM,''),'ok');bit((nv==='todo'?'Dio hacer de todo a ':'Dejó en registrar y ver a ')+u.replace(DOM,''),{})}catch(e){toast('No se pudo dar el permiso','bad')}};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-quita]');if(!b)return;const u=b.dataset.quita;if(!(await confirmar('Quitar permiso',`${u.replace(DOM,'')} vuelve al permiso normal: registrar y ver.`,'Quitar',true)))return;await db.doc('permisos/'+u).delete();toast('Permiso quitado','ok');bit('Quitó permiso a '+u.replace(DOM,''),{})});
