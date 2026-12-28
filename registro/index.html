@@ -332,6 +332,13 @@ body[class*="vw-"] .navm button.on{background:#fff;color:#062e63}
 .aley span{display:inline-flex;align-items:center;gap:6px;margin-right:12px;font-weight:600}.mtab tbody tr{cursor:pointer}.mtab tbody tr.on{background:#e6f0fb}.mtab td:first-child{font-weight:700;color:#062e63}
 .mnom span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:800 11px Inter,sans-serif;color:#062e63;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;pointer-events:none;letter-spacing:-.2px}
 @media(max-width:700px){.mnom span{font-size:9.5px}}
+.mvol{background:#e30613;color:#fff;border:0;border-radius:99px;padding:7px 12px;font:800 12.5px Inter,sans-serif;box-shadow:0 4px 12px #0003;cursor:pointer}
+.leaflet-tooltip.secl{background:#fff;color:#062e63;font-size:10.5px;padding:2px 6px;border:1px solid #dce6f3;box-shadow:0 2px 6px #062e6326}
+.scards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.scard{background:#fff;border:1px solid #dce6f3;border-top:4px solid #09539f;border-radius:14px;padding:10px 12px;cursor:pointer;transition:.2s}.scard:hover{transform:translateY(-2px);box-shadow:0 8px 20px #062e6320;border-top-color:#e30613}
+.scard .sh{display:flex;justify-content:space-between;gap:6px;color:#062e63}.sver{font-size:12px;font-weight:800;color:#e30613;white-space:nowrap}
+.scard .sn{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:#5a6b88;margin:4px 0}.scard ul{margin:4px 0;padding-left:16px;font-size:13px}
+.scard li.pr{color:#a8040e}.scard li.pa{color:#7a5600}.scard li.pb{color:#09539f}
 </style>
 </head>
 <body>
@@ -438,7 +445,7 @@ body[class*="vw-"] .navm button.on{background:#fff;color:#062e63}
   <section class="view" id="v-municipios">
     <div class="top"><div><h1>📍 Municipios</h1><p>Los 17 municipios del departamento: empadronados, votantes, autoridades, problemas e iniciativas</p></div></div>
     <div class="mk" id="mK"></div>
-    <div class="card mcard"><div class="mhd"><h3>🗺️ Toca un municipio en el mapa</h3><div class="seg" id="mMet"><button class="on" data-m="pad">👥 Empadronados</button><button data-m="jrv">🗳️ Mesas</button><button data-m="part">📈 Participación</button><button data-m="agua">🚰 Sin agua</button><button data-m="dren">🕳️ Sin drenaje</button><button data-m="can">🙋 Candidatos</button></div></div>
+    <div class="card mcard"><div class="mhd"><h3>🗺️ Toca un municipio para ver sus zonas y aldeas</h3><div class="seg" id="mMet"><button class="on" data-m="pad">👥 Empadronados</button><button data-m="jrv">🗳️ Mesas</button><button data-m="part">📈 Participación</button><button data-m="agua">🚰 Sin agua</button><button data-m="dren">🕳️ Sin drenaje</button><button data-m="can">🙋 Candidatos</button></div></div>
       <div id="mMap"><p class="hint" style="padding:20px">Cargando mapa…</p></div><div class="mley" id="mLey"></div></div>
     <div class="card"><div class="mhd"><h3>🏛️ Autoridades actuales (2024-2028): ¿dónde está Vamos?</h3></div>
       <div class="mstat" id="aRes"></div>
@@ -916,11 +923,44 @@ let MNL=null,ANL=null;
 
 const JRV23={'guatemala':[2023,123,831462],'santa catarina pinula':[151,20,56702],'san jose pinula':[122,16,46334],'san jose del golfo':[24,4,8733],'palencia':[102,17,37775],'chinautla':[210,16,81668],'san pedro ayampuc':[90,12,33942],'mixco':[745,85,297506],'san pedro sacatepequez':[73,10,28302],'san juan sacatepequez':[324,30,124115],'san raymundo':[53,8,19956],'chuarrancho':[34,5,12624],'fraijanes':[86,8,32091],'amatitlan':[208,27,78651],'villa nueva':[640,42,254487],'villa canales':[233,25,88301],'san miguel petapa':[218,18,82611]};
 const jrv=n=>{const j=JRV23[normM(n)];return j?{m:j[0],c:j[1],p:j[2],x:Math.round(j[2]/j[0])}:null};
+/* ===== ZONAS Y ALDEAS ===== */
+let SECXY=null;const SLY=new Map();
+function secProb(m,x){const o=[],a=x.agua,d=x.dren,low=s=>normM(s);
+  if(a!=null)o.push(a>=30?['r',`🚰 ${a}% de hogares sin agua entubada (grave)`]:a>=10?['a',`🚰 ${a}% sin agua entubada`]:['b',`🚰 Agua: ${a}% sin servicio`]);
+  if(d!=null)o.push(d>=30?['r',`🕳️ ${d}% sin drenaje (grave)`]:d>=10?['a',`🕳️ ${d}% sin drenaje`]:['b',`🕳️ Drenaje: ${d}% sin servicio`]);
+  [m.agua,m.dren].forEach((t,i)=>{if(t&&low(t).includes('peor sector '+low(x.n)))o.push(['r',`⚠️ El peor sector del municipio en ${i?'drenaje':'agua'}`])});
+  String(m.tema||'').split(/;\s*/).forEach(c=>{if(low(c).includes(low(x.n.split(',')[0]))&&!/^casco urbano$/i.test(x.n))o.push(['r','🚧 '+c.trim()])});
+  if(x.det)o.push(['r','📝 '+x.det]);if(x.nec)o.unshift(['r','❗ Necesidad principal: '+x.nec]);
+  if(!o.length&&m.agua&&!m.cap)o.push(['a','🚰 Municipio: '+m.agua]);return o}
+function secXY(m,x){if(x.lat)return [x.lat,x.lng];const p=(SECXY||{})[m.n+'|'+x.n];return p?[p[1],p[0]]:null}
+function secList(m){return m.cap?((TD.DC||{}).zonas||[]).map(z=>({n:z.n,pob:z.pob,pad:z.pad,meta:z.meta1,esf:z.esf,lat:z.lat,lng:z.lng,det:z.det,nec:z.nec,col:(z.sec||[]).map(c=>c[0])})):(m.sec||[])}
+function secPop(m,x){const pr=secProb(m,x);return `<div style="min-width:200px;max-width:260px"><b style="font-size:15px;color:#062e63">📍 ${esc(x.n)}</b><br><small style="color:#5a6b88">${esc(m.n)}</small>
+  <div style="display:flex;gap:10px;margin:6px 0;font-size:12.5px"><span>🏘️ <b>${nf(x.pob)}</b> hab.</span><span>👥 <b>${nf(x.pad)}</b> empadr.</span></div>
+  ${x.meta?`<div style="font-size:12.5px">🎯 Meta de votos: <b>${nf(x.meta)}</b></div>`:''}
+  <div style="margin-top:6px;font-size:12.5px;line-height:1.4">${pr.map(p=>`<div style="color:${p[0]==='r'?'#a8040e':p[0]==='a'?'#7a5600':'#09539f'}">${esc(p[1])}</div>`).join('')}</div>
+  ${(x.col||[]).length?`<div style="font-size:12px;margin-top:6px"><b>Colonias:</b> ${esc(x.col.join(', '))}</div>`:''}</div>`}
+function secMarkers(map,n){if(!map||!window.L)return;if(SLY.get(map))SLY.get(map).remove();const m=MG.L.find(x=>x.n===n);if(!m)return;
+  if(!map._sr){map._sr=window.L.svg({padding:.5});map.addLayer(map._sr)}const g=window.L.layerGroup(),L=secList(m),mx=Math.max(1,...L.map(x=>x.pad||0));
+  L.forEach(x=>{const xy=secXY(m,x);if(!xy)return;const pr=secProb(m,x),gr=pr.some(p=>p[0]==='r');
+    const c=window.L.circleMarker(xy,{renderer:map._sr,radius:7+14*Math.sqrt((x.pad||0)/mx),color:'#fff',weight:2,fillColor:gr?'#e30613':'#09539f',fillOpacity:.9}).bindPopup(secPop(m,x),{maxWidth:280});
+    c.bindTooltip(esc(x.n),{permanent:true,direction:'top',className:'mlb secl',offset:[0,-6]});c._sn=x.n;c.addTo(g)});
+  g.addTo(map);SLY.set(map,g);
+  const base=map===MM?MLY:MAL;let b=null;if(base)base.eachLayer(l=>{if(normM(l.feature.properties.n)===normM(n))b=l.getBounds()});if(!b||!b.isValid()){const pts=L.map(x=>secXY(m,x)).filter(Boolean);if(pts.length)b=window.L.latLngBounds(pts)}if(b&&b.isValid())map.flyToBounds(b,{padding:[18,18],duration:.6,maxZoom:14})
+  const btn=map._volver||(map._volver=window.L.control({position:'topright'}));btn.onAdd=()=>{const d=window.L.DomUtil.create('button','mvol');d.textContent='⬅ Ver todos';window.L.DomEvent.on(d,'click',e=>{window.L.DomEvent.stop(e);secOff(map)});return d};btn.remove();btn.addTo(map)}
+function secOff(map){if(SLY.get(map)){SLY.get(map).remove();SLY.delete(map)}if(map._volver)map._volver.remove();const b=(map===MM?MLY:MAL);if(b)map.flyToBounds(b.getBounds(),{padding:[10,10],duration:.6})}
+function secAbrir(n,s){const g=SLY.get(MM);if(!g){secMarkers(MM,n);setTimeout(()=>secAbrir(n,s),700);return}let ok=false;g.eachLayer(l=>{if(l._sn===s){l.openPopup();ok=true}});
+  $('mMap').scrollIntoView({behavior:'smooth',block:'center'});if(!ok)toast('Este sector todavía no tiene ubicación en el mapa')}
+function secCards(m){const L=secList(m);if(!L.length)return '';
+  return `<h4 style="margin:16px 0 6px;color:#062e63">🏘️ ${m.cap?'Zonas clave':'Zonas, aldeas y sectores'} (${L.length})</h4><div class="scards">${L.map(x=>{const pr=secProb(m,x),xy=secXY(m,x);
+   return `<div class="scard" data-sm="${esc(m.n)}" data-ss="${esc(x.n)}"><div class="sh"><b>📍 ${esc(x.n)}</b>${xy?'<span class="sver">🗺️ Ver</span>':''}</div>
+   <div class="sn"><span>🏘️ ${nf(x.pob)} hab.</span><span>👥 ${nf(x.pad)}</span>${x.meta?`<span>🎯 ${nf(x.meta)}</span>`:''}</div>
+   <ul>${pr.map(p=>`<li class="p${p[0]}">${esc(p[1])}</li>`).join('')}</ul>${(x.col||[]).length?`<small class="hint">Colonias: ${esc(x.col.join(', '))}</small>`:''}</div>`}).join('')}</div>`}
+document.addEventListener('click',e=>{const c=e.target.closest('.scard');if(c)secAbrir(c.dataset.sm,c.dataset.ss)});
 /* ===== MUNICIPIOS ===== */
 let MG=null,MM=null,MLY=null,mMet='pad',mSel='';
 const nf=n=>n==null||isNaN(n)?'—':Number(n).toLocaleString('es-GT');
 const pctOf=(t,w)=>{const m=String(t||'').match(new RegExp('([\\d.]+)%\\s*sin\\s*'+w));return m?+m[1]:null};
-function lazyLeaflet(){return window.L?Promise.resolve():new Promise((ok,ko)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(l);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)})}
+let _LLP=null;function lazyLeaflet(){return window.L?Promise.resolve():_LLP||(_LLP=new Promise((ok,ko)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(l);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';sc.onload=ok;sc.onerror=e=>{_LLP=null;ko(e)};document.head.appendChild(sc)}))}
 function iniciativas(m){const L0=(TD.leyes||[]),f=k=>L0.find(x=>x[0]===k),o=[];
   if(m.cap)return (TD.DC.propuestas||[]).map(p=>[p[0],p[1],'Propuesta']);
   if((m.aguaP??0)>=10||/pozo|agua/i.test(m.agua||''))o.push(f('Agua'));
@@ -929,7 +969,7 @@ function iniciativas(m){const L0=(TD.leyes||[]),f=k=>L0.find(x=>x[0]===k),o=[];
   if((m.drenP??0)>=20)o.push(['Drenajes','Presupuesto por colonia para drenajes y plantas de tratamiento','Gestionar']);
   o.push(f('Inversión por colonia'));if(m.pad>=50000)o.push(f('Ligas y canchas'));return o.filter(Boolean)}
 function candsDe(n){return C.filter(c=>!c.archivado&&normM(c.municipio)===normM(n)&&(!c.departamento||normM(c.departamento)==='guatemala')).length}
-async function mPrep(){if(MG)return;await cargaT();let geo;try{geo=await fetch('../geo.json').then(r=>r.json())}catch(e){geo={features:[]}}
+async function mPrep(){if(MG)return;await cargaT();let geo;try{geo=await fetch('../geo.json').then(r=>r.json())}catch(e){geo={features:[]}}try{SECXY=await fetch('../sectores.json').then(r=>r.json())}catch(e){SECXY={}}
   const D=TD.DG||{},L=(TD.mun||[]).map(m=>({...m,aguaP:pctOf(m.agua,'agua'),drenP:pctOf(m.dren,'drenaje')}));
   const s=k=>L.reduce((a,m)=>a+(m[k]||0),0),dc=TD.DC||{};
   const cap={n:'Guatemala',cap:1,pob:(D.pob||0)-s('pob'),pad:dc.pad||(D.pad-s('pad')),muj:dc.muj,hom:dc.hom,vot:null,novot:dc.novot,dist:'Distrito Central',
@@ -952,8 +992,8 @@ function mMapa(){if(!window.L)return;const {L,geo}=MG,vs=L.map(mVal).filter(v=>v
   MLY=window.L.geoJSON(geo,{style:f=>{const m=L.find(x=>normM(x.n)===normM(f.properties.n));const sel=m&&m.n===mSel;return{color:sel?'#e30613':(m&&m.prio===1?'#e30613':'#fff'),weight:sel?4:(m&&m.prio===1?3:1.5),fillColor:mColor(m?mVal(m):null,mn,mx),fillOpacity:.85}},
     onEachFeature:(f,ly)=>{const m=L.find(x=>normM(x.n)===normM(f.properties.n));if(!m)return;const v=mVal(m);
       ly.bindTooltip(`${esc(m.n)}<br>${mMet==='jrv'?nf(v)+' mesas en 2023':mMet==='pad'?nf(v)+' empadronados':mMet==='part'?(v??'—')+'% votó':mMet==='can'?v+' candidatos':(v??'—')+'% sin '+(mMet==='agua'?'agua':'drenaje')}`,{className:'mlb',sticky:true});
-      ly.on('click',()=>mFicha(m.n,true))}}).addTo(MM);
-  MNL=mNombres(MM,MNL);const bb=MLY.getBounds();setTimeout(()=>{MM.invalidateSize();if(first&&bb.isValid())MM.fitBounds(bb,{padding:[10,10],animate:false})},80);
+      ly.on('click',()=>{mFicha(m.n,false);secMarkers(MM,m.n)})}}).addTo(MM);
+  MNL=mNombres(MM,MNL);if(SLY.get(MM)){const g=SLY.get(MM);g.remove();g.addTo(MM)}const bb=MLY.getBounds();setTimeout(()=>{MM.invalidateSize();if(first&&bb.isValid())MM.fitBounds(bb,{padding:[10,10],animate:false})},80);
   const lb={jrv:'Mesas de votación en 2023',pad:'Empadronados',part:'Participación 2023',agua:'Hogares sin agua entubada',dren:'Hogares sin drenaje',can:'Candidatos registrados en la app'}[mMet];
   const pal=(mMet==='agua'||mMet==='dren')?MRED:MCOL,u=(mMet==='part'||mMet==='agua'||mMet==='dren')?'%':'';
   $('mLey').innerHTML=`<b>${lb}:</b> ${nf(mn)}${u} ${pal.map(c=>`<i style="background:${c}"></i>`).join('')} ${nf(mx)}${u} · <span style="color:#e30613;font-weight:800">borde rojo = Villa Canales (prioridad)</span>`}
@@ -969,9 +1009,9 @@ function mFicha(n,scroll){const m=MG.L.find(x=>x.n===n);if(!m)return;mSel=n;
    ${m.alcalde?`<p style="margin:10px 0"><b>📝 Contexto:</b> ${esc(m.alcalde)}</p>`:''}
    <div class="mcols"><div class="mprob"><h4>⚠️ Problemas</h4><ul>${prob.map(p=>`<li><b>${p[0]}:</b> ${esc(p[1])}</li>`).join('')||'<li>Sin datos</li>'}</ul></div>
    <div class="mini"><h4>💡 Iniciativas que responden</h4><ul>${ini.map(i=>`<li><b>${esc(i[0])}:</b> ${esc(i[1])} <span class="hint">· ${esc(i[2])}</span></li>`).join('')}</ul>${m.opo?`<p style="margin:8px 0 0"><b>🌟 Oportunidad:</b> ${esc(m.opo)}</p>`:''}</div></div>
-   ${(m.sec||[]).length?`<h4 style="margin:14px 0 6px;color:#062e63">🏘️ ${m.cap?'Zonas clave':'Sectores y aldeas'}</h4><div class="scroll"><table><thead><tr><th>Sector</th><th>Habitantes</th><th>Empadronados</th><th>Meta de votos</th></tr></thead><tbody>${m.sec.map(x=>`<tr><td><b>${esc(x.n)}</b></td><td>${nf(x.pob)}</td><td>${nf(x.pad)}</td><td>${nf(x.meta)}</td></tr>`).join('')}</tbody></table></div>`:''}
+   ${secCards(m)}
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn sm" data-ver='${esc(JSON.stringify({dep:'Guatemala',mun:m.n}))}'>🙋 Ver candidatos de ${esc(m.n)}</button>${m.cap?'':`<button class="btn sec sm" data-an="${esc(m.n)}">📊 Análisis completo</button>`}</div></div>`;
-  mMapa();mAut();$('mTab').querySelectorAll('tr').forEach(t=>t.classList.toggle('on',t.dataset.mn===n));
+  if(MLY&&MAL){MLY.setStyle(MLY.options.style);MAL.setStyle(MAL.options.style)}else{mMapa();mAut()}$('mTab').querySelectorAll('tr').forEach(t=>t.classList.toggle('on',t.dataset.mn===n));
   if(scroll)$('mFicha').scrollIntoView({behavior:'smooth',block:'start'})}
 $('mMet').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mMet=b.dataset.m;$('mMet').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(MG)mMapa()};
 $('mTab').onclick=e=>{const t=e.target.closest('[data-mn]');if(t)mFicha(t.dataset.mn,true)};
@@ -989,8 +1029,8 @@ function mAut(){if(!window.L)return;const {L,geo}=MG;let first=false;
   MAL=window.L.geoJSON(geo,{style:f=>{const a=autDe(f.properties.n),sel=normM(f.properties.n)===normM(mSel);return{color:sel?'#062e63':'#fff',weight:sel?4:1.5,fillColor:autCol(a),fillOpacity:.9}},
     onEachFeature:(f,ly)=>{const a=autDe(f.properties.n),m=L.find(x=>normM(x.n)===normM(f.properties.n));if(!a||!m)return;
       ly.bindTooltip(`${esc(m.n)}<br>🏛️ ${esc(a.alc)} (${esc(a.par)})<br>${a.vam?'⭐ Alcaldía de Vamos':a.conc?'Vamos tiene '+a.conc+' en el concejo':'Sin autoridades de Vamos'}`,{className:'mlb',sticky:true});
-      ly.on('click',()=>mFicha(m.n,true))}}).addTo(MA);
-  ANL=mNombres(MA,ANL);const ab=MAL.getBounds();setTimeout(()=>{MA.invalidateSize();if(first&&ab.isValid())MA.fitBounds(ab,{padding:[10,10],animate:false})},80);
+      ly.on('click',()=>{mFicha(m.n,false);secMarkers(MA,m.n)})}}).addTo(MA);
+  ANL=mNombres(MA,ANL);if(SLY.get(MA)){const g=SLY.get(MA);g.remove();g.addTo(MA)}const ab=MAL.getBounds();setTimeout(()=>{MA.invalidateSize();if(first&&ab.isValid())MA.fitBounds(ab,{padding:[10,10],animate:false})},80);
   const ns=MG.L.map(m=>autDe(m.n)).filter(Boolean),al=ns.filter(a=>a.vam).length,cc=ns.reduce((s,a)=>s+a.conc,0),cm=ns.filter(a=>!a.vam&&a.conc>0).length;
   $('aLey').innerHTML=`<span><i style="background:#e30613"></i> Alcaldía ganada por Vamos en 2023 (${al})</span><span><i style="background:#6fa3dd"></i> Vamos con concejales o síndicos (${cm})</span><span><i style="background:#eef2f8;border:1px solid #cbd5e1"></i> Sin autoridades de Vamos</span>`;
   $('aRes').innerHTML=`<div><b>${al}</b><small>⭐ alcaldías ganadas por Vamos en 2023</small></div><div><b>${cc}</b><small>👥 cargos de Vamos en concejos (2024-2028)</small></div><div><b>${(TH.alcaldias||[]).filter(x=>/busca|Todos|VOS/i.test(x[2])&&!/Perdió|Asesinado/.test(x[2])).length}</b><small>🔁 alcaldes de Vamos que ahora buscan con otro partido</small></div>`}
