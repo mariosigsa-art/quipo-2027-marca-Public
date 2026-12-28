@@ -443,7 +443,7 @@ body[class*="vw-"] .navm button.on{background:#fff;color:#062e63}
   </section>
 
   <section class="view" id="v-municipios">
-    <div class="top"><div><h1>📍 Municipios</h1><p>Los 17 municipios del departamento: empadronados, votantes, autoridades, problemas e iniciativas</p></div></div>
+    <div class="top"><div><h1>📍 Municipios</h1><p>Los 16 municipios del Distrito de Guatemala (sin la capital): empadronados, votantes, autoridades, problemas e iniciativas</p></div></div>
     <div class="mk" id="mK"></div>
     <div class="card mcard"><div class="mhd"><h3>🗺️ Toca un municipio para ver sus zonas y aldeas</h3><div class="seg" id="mMet"><button class="on" data-m="pad">👥 Empadronados</button><button data-m="jrv">🗳️ Mesas</button><button data-m="part">📈 Participación</button><button data-m="agua">🚰 Sin agua</button><button data-m="dren">🕳️ Sin drenaje</button><button data-m="can">🙋 Candidatos</button></div></div>
       <div id="mMap"><p class="hint" style="padding:20px">Cargando mapa…</p></div><div class="mley" id="mLey"></div></div>
@@ -452,7 +452,7 @@ body[class*="vw-"] .navm button.on{background:#fff;color:#062e63}
       <div id="aMap" style="height:400px;border-radius:14px;overflow:hidden;margin-top:6px;background:#eaf0f8;border:2px solid #dce6f3"></div><div class="mley aley" id="aLey"></div>
       <p class="hint">Toca un municipio para ver su alcalde, su partido y los concejales y síndicos de Vamos.</p></div>
     <div id="mFicha"></div>
-    <div class="card"><h3>📋 Los 17 municipios</h3><input id="mQ" type="search" placeholder="🔎 Buscar municipio…" style="margin:8px 0"><div class="scroll"><table class="mtab"><thead><tr><th>Municipio</th><th>Alcalde actual</th><th>Empadronados</th><th>Mujeres</th><th>Mesas 2023</th><th>Centros</th><th>Votaron 2023</th><th>Participación</th><th>Sin agua</th><th>Sin drenaje</th><th>Candidatos</th></tr></thead><tbody id="mTab"></tbody></table></div>
+    <div class="card"><h3>📋 Los 16 municipios</h3><input id="mQ" type="search" placeholder="🔎 Buscar municipio…" style="margin:8px 0"><div class="scroll"><table class="mtab"><thead><tr><th>Municipio</th><th>Alcalde actual</th><th>Empadronados</th><th>Mujeres</th><th>Mesas 2023</th><th>Centros</th><th>Votaron 2023</th><th>Participación</th><th>Sin agua</th><th>Sin drenaje</th><th>Candidatos</th></tr></thead><tbody id="mTab"></tbody></table></div>
     <p class="hint">Fuentes: padrón del TSE, resultados de 2023, cuadro del TSE de juntas receptoras de votos y centros de votación por municipio (2023), Censo 2018 del INE (agua y drenaje), CIEN y PNC (homicidios). Las iniciativas son las propuestas de ley que impulsa la campaña.</p></div>
   </section>
   <section class="view" id="v-competencia">
@@ -975,10 +975,10 @@ async function mPrep(){if(MG)return;await cargaT();let geo;try{geo=await fetch('
   const cap={n:'Guatemala',cap:1,pob:(D.pob||0)-s('pob'),pad:dc.pad||(D.pad-s('pad')),muj:dc.muj,hom:dc.hom,vot:null,novot:dc.novot,dist:'Distrito Central',
     alcalde:'Ciudad capital',seg:(dc.zonas||[]).map(z=>z.n+': '+z.nec).join(' · '),agua:'Cortes de agua en las zonas 18, 7 y 6',dren:'Drenajes sin avance en la zona 21',
     tema:dc.brecha||'',opo:'Zonas 18, 7, 21 y 6: las de más votantes y más necesidades',sec:(dc.zonas||[]).map(z=>({n:z.n,pob:z.pob,pad:z.pad,meta:z.meta1}))};
-  cap.part=null;L.unshift(cap);MG={L,geo,D}}
+  cap.part=null;geo={...geo,features:geo.features.filter(f=>normM(f.properties.n)!=='guatemala')};MG={L,geo,D}}
 async function mRender(){await mPrep();const {L,D}=MG;
   const tot=L.reduce((a,m)=>a+(m.pad||0),0),cn=L.reduce((a,m)=>a+candsDe(m.n),0);
-  const sm=k=>L.reduce((a,m)=>a+(m[k]||0),0);$('mK').innerHTML=[[nf(tot),'👥 empadronados en los 17 municipios'],[Math.round(100*sm('muj')/tot)+'%','👩 son mujeres'],[nf(sm('novot')),'😶 no votaron en 2023'],[(D.part||'')+'%','🗳️ participación 2023 (sin la capital)'],[D.curules||19,'🏛️ diputados del Distrito de Guatemala'],[nf(Object.values(JRV23).reduce((a,j)=>a+j[0],0)),'🗳️ mesas de votación en 2023'],[nf(Object.values(JRV23).reduce((a,j)=>a+j[1],0)),'🏫 centros de votación en 2023'],[cn,'🙋 candidatos en la app']].map(k=>`<div><b>${k[0]}</b><small>${k[1]}</small></div>`).join('');
+  const sm=k=>L.reduce((a,m)=>a+(m[k]||0),0);$('mK').innerHTML=[[nf(tot),'👥 empadronados en los 16 municipios'],[Math.round(100*sm('muj')/tot)+'%','👩 son mujeres'],[nf(sm('novot')),'😶 no votaron en 2023'],[(D.part||'')+'%','🗳️ participación en 2023'],[D.curules||19,'🏛️ diputados del Distrito de Guatemala'],[nf(Object.entries(JRV23).filter(e=>e[0]!=='guatemala').reduce((a,[k,j])=>a+j[0],0)),'🗳️ mesas de votación en 2023'],[nf(Object.entries(JRV23).filter(e=>e[0]!=='guatemala').reduce((a,[k,j])=>a+j[1],0)),'🏫 centros de votación en 2023'],[cn,'🙋 candidatos en la app']].map(k=>`<div><b>${k[0]}</b><small>${k[1]}</small></div>`).join('');
   const q=normM($('mQ').value);$('mTab').innerHTML=[...L].sort((a,b)=>b.pad-a.pad).filter(m=>!q||normM(m.n).includes(q)).map(m=>`<tr data-mn="${esc(m.n)}" class="${m.n===mSel?'on':''}"><td>${m.prio===1?'⭐ ':''}${esc(m.n)}</td><td>${(a=>a?`${a.vam?'<b style="color:#e30613">':''}${esc(a.alc)} · ${esc(a.par)}${a.vam?'</b>':''}`:'—')(autDe(m.n))}</td><td>${nf(m.pad)}</td><td>${m.muj&&m.pad?Math.round(100*m.muj/m.pad)+'%':'—'}</td>${(j=>`<td>${j?nf(j.m):'—'}</td><td>${j?nf(j.c):'—'}</td>`)(jrv(m.n))}<td>${nf(m.vot)}</td><td>${m.part??'—'}${m.part?'%':''}</td><td>${m.aguaP??'—'}${m.aguaP!=null?'%':''}</td><td>${m.drenP??'—'}${m.drenP!=null?'%':''}</td><td>${candsDe(m.n)}</td></tr>`).join('');
   try{await lazyLeaflet()}catch(e){$('mMap').innerHTML='<p class="hint" style="padding:20px">No se pudo cargar el mapa. Revisa tu internet.</p>';return}
   if(!mSel)mFicha('Villa Canales',false);else{mMapa();mAut()}}
