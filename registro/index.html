@@ -330,6 +330,8 @@ body[class*="vw-"] .navm button.on{background:#fff;color:#062e63}
 .mprob,.mini{border-radius:14px;padding:12px 14px}.mprob{background:#fdeeef;border-left:5px solid #e30613}.mini{background:#e9f1fa;border-left:5px solid #09539f}
 .mprob h4,.mini h4{margin:0 0 6px;color:#062e63}.mprob li,.mini li{margin:5px 0;font-size:14px}.mprob ul,.mini ul{margin:0;padding-left:18px}
 .aley span{display:inline-flex;align-items:center;gap:6px;margin-right:12px;font-weight:600}.mtab tbody tr{cursor:pointer}.mtab tbody tr.on{background:#e6f0fb}.mtab td:first-child{font-weight:700;color:#062e63}
+.mnom span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:800 11px Inter,sans-serif;color:#062e63;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;pointer-events:none;letter-spacing:-.2px}
+@media(max-width:700px){.mnom span{font-size:9.5px}}
 </style>
 </head>
 <body>
@@ -904,6 +906,13 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(
   let rec=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rec)return;rec=true;
     const escribiendo=document.querySelector('#v-nuevo.on')&&[...$('frm').elements].some(e=>e.value&&e.type!=='checkbox'&&e.tagName!=='SELECT');
     if(escribiendo){toast('✨ Hay una versión nueva: se aplicará al guardar o al cambiar de ventana');window._recargar=true}else{toast('✨ Actualizando la app…');setTimeout(()=>location.reload(),700)}})}
+
+function mNombres(map,old){if(old)old.remove();const g=window.L.layerGroup();
+  MG.geo.features.forEach(f=>{const ly=window.L.geoJSON(f),c=f.geometry.type==='MultiPolygon'?(()=>{let best=null,ba=0;f.geometry.coordinates.forEach(p=>{const b=window.L.geoJSON({type:'Polygon',coordinates:p}).getBounds(),a=(b.getNorth()-b.getSouth())*(b.getEast()-b.getWest());if(a>ba){ba=a;best=b}});return best.getCenter()})():ly.getBounds().getCenter();
+    const n=f.properties.n,cor={'Guatemala':'Guatemala','San Juan Sacatepéquez':'San Juan Sac.','San Pedro Sacatepéquez':'San Pedro Sac.','Santa Catarina Pinula':'Sta. Catarina Pinula','San Miguel Petapa':'San Miguel Petapa'};
+    window.L.marker(c,{interactive:false,icon:window.L.divIcon({className:'mnom',html:`<span>${esc(cor[n]||n)}</span>`,iconSize:[0,0]})}).addTo(g)});
+  return g.addTo(map)}
+let MNL=null,ANL=null;
 /* ===== MUNICIPIOS ===== */
 let MG=null,MM=null,MLY=null,mMet='pad',mSel='';
 const nf=n=>n==null||isNaN(n)?'—':Number(n).toLocaleString('es-GT');
@@ -941,7 +950,7 @@ function mMapa(){if(!window.L)return;const {L,geo}=MG,vs=L.map(mVal).filter(v=>v
     onEachFeature:(f,ly)=>{const m=L.find(x=>normM(x.n)===normM(f.properties.n));if(!m)return;const v=mVal(m);
       ly.bindTooltip(`${esc(m.n)}<br>${mMet==='pad'?nf(v)+' empadronados':mMet==='part'?(v??'—')+'% votó':mMet==='can'?v+' candidatos':(v??'—')+'% sin '+(mMet==='agua'?'agua':'drenaje')}`,{className:'mlb',sticky:true});
       ly.on('click',()=>mFicha(m.n,true))}}).addTo(MM);
-  const bb=MLY.getBounds();setTimeout(()=>{MM.invalidateSize();if(first&&bb.isValid())MM.fitBounds(bb,{padding:[10,10],animate:false})},80);
+  MNL=mNombres(MM,MNL);const bb=MLY.getBounds();setTimeout(()=>{MM.invalidateSize();if(first&&bb.isValid())MM.fitBounds(bb,{padding:[10,10],animate:false})},80);
   const lb={pad:'Empadronados',part:'Participación 2023',agua:'Hogares sin agua entubada',dren:'Hogares sin drenaje',can:'Candidatos registrados en la app'}[mMet];
   const pal=(mMet==='agua'||mMet==='dren')?MRED:MCOL,u=(mMet==='part'||mMet==='agua'||mMet==='dren')?'%':'';
   $('mLey').innerHTML=`<b>${lb}:</b> ${nf(mn)}${u} ${pal.map(c=>`<i style="background:${c}"></i>`).join('')} ${nf(mx)}${u} · <span style="color:#e30613;font-weight:800">borde rojo = Villa Canales (prioridad)</span>`}
@@ -978,7 +987,7 @@ function mAut(){if(!window.L)return;const {L,geo}=MG;let first=false;
     onEachFeature:(f,ly)=>{const a=autDe(f.properties.n),m=L.find(x=>normM(x.n)===normM(f.properties.n));if(!a||!m)return;
       ly.bindTooltip(`${esc(m.n)}<br>🏛️ ${esc(a.alc)} (${esc(a.par)})<br>${a.vam?'⭐ Alcaldía de Vamos':a.conc?'Vamos tiene '+a.conc+' en el concejo':'Sin autoridades de Vamos'}`,{className:'mlb',sticky:true});
       ly.on('click',()=>mFicha(m.n,true))}}).addTo(MA);
-  const ab=MAL.getBounds();setTimeout(()=>{MA.invalidateSize();if(first&&ab.isValid())MA.fitBounds(ab,{padding:[10,10],animate:false})},80);
+  ANL=mNombres(MA,ANL);const ab=MAL.getBounds();setTimeout(()=>{MA.invalidateSize();if(first&&ab.isValid())MA.fitBounds(ab,{padding:[10,10],animate:false})},80);
   const ns=MG.L.map(m=>autDe(m.n)).filter(Boolean),al=ns.filter(a=>a.vam).length,cc=ns.reduce((s,a)=>s+a.conc,0),cm=ns.filter(a=>!a.vam&&a.conc>0).length;
   $('aLey').innerHTML=`<span><i style="background:#e30613"></i> Alcaldía ganada por Vamos en 2023 (${al})</span><span><i style="background:#6fa3dd"></i> Vamos con concejales o síndicos (${cm})</span><span><i style="background:#eef2f8;border:1px solid #cbd5e1"></i> Sin autoridades de Vamos</span>`;
   $('aRes').innerHTML=`<div><b>${al}</b><small>⭐ alcaldías ganadas por Vamos en 2023</small></div><div><b>${cc}</b><small>👥 cargos de Vamos en concejos (2024-2028)</small></div><div><b>${(TH.alcaldias||[]).filter(x=>/busca|Todos|VOS/i.test(x[2])&&!/Perdió|Asesinado/.test(x[2])).length}</b><small>🔁 alcaldes de Vamos que ahora buscan con otro partido</small></div>`}
