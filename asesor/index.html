@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a2a66">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Asesor VAMOS">
+<title>Asesor VAMOS</title>
+<style>
+  :root{--az:#0a2a66;--vd:#0f766e;--ce:#0284c7;--am:#f59e0b;--fo:#f4f6fa;--tx:#1b2333;--gr:#5b6577}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fo);color:var(--tx);line-height:1.45}
+  header{background:var(--az);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem}
+  #estado{font-size:.85rem;opacity:.85;margin-top:4px}
+  main{max-width:960px;margin:0 auto;padding:16px;display:grid;gap:16px}
+  main>*{min-width:0}
+  .card{background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .card h2{margin:0 0 8px;font-size:1.05rem;color:var(--az)}
+  .sub{color:var(--gr);font-size:.85rem}
+  .titulo{font-size:1.1rem;font-weight:600;margin:6px 0 10px}
+  ol,ul{margin:0;padding-left:20px} li{margin:6px 0}
+  .alerta{background:#fff7e6;border-left:4px solid var(--am);padding:10px 12px;border-radius:6px;margin-top:12px}
+  .nota{border-top:1px solid #eef0f4;padding:10px 0}
+  .nota:first-child{border-top:0}
+  .nota a{color:var(--ce);text-decoration:none;font-weight:600}
+  .chip{display:inline-block;background:#e6f4f3;color:var(--vd);border-radius:999px;padding:1px 8px;font-size:.75rem;margin-right:4px}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #eef0f4;vertical-align:top}
+  th{color:var(--gr);font-weight:600}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  button{background:var(--vd);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:.9rem;cursor:pointer}
+  .fila{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .off{color:#b45309}
+  footer{text-align:center;color:var(--gr);font-size:.8rem;padding:10px 0 24px}
+</style>
+</head>
+<body>
+<header>
+  <div class="fila">
+    <div><h1>Asesor VAMOS</h1><div id="estado">Cargando…</div></div>
+    <button id="btn">Actualizar ahora</button>
+  </div>
+</header>
+<main>
+  <section class="card" id="asesor"><h2>Asesor de la semana</h2><div class="sub">Sin datos todavía.</div></section>
+  <section class="card" id="noticias"><h2>Noticias del día</h2><div class="sub">Sin datos todavía.</div></section>
+  <section class="card" id="competencia"><h2>Competencia</h2><div class="sub">Sin datos todavía.</div></section>
+</main>
+<footer>Se actualiza sola al abrir y cada 30 minutos. Sin internet muestra la última copia guardada.</footer>
+
+<script>
+const BASE = "../";
+const FUENTES = {asesor:"asesor.json", noticias:"noticias.json", competencia:"registro/competencia.json"};
+const CADA_MIN = 30;
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const guardar = (k,v) => { try{ localStorage.setItem("eq27_"+k, JSON.stringify(v)); }catch(e){} };
+const leer = k => { try{ return JSON.parse(localStorage.getItem("eq27_"+k)); }catch(e){ return null; } };
+const numero = n => typeof n === "number" ? n.toLocaleString("es-GT") : "";
+const urlSegura = u => /^https?:\/\//i.test(u||"") ? u : "#";
+
+function pintarAsesor(d){
+  const el = document.getElementById("asesor");
+  if(!d){ return; }
+  el.innerHTML = `<h2>Asesor de la semana</h2>
+    <div class="sub">${esc(d.fecha)}</div>
+    <div class="titulo">${esc(d.titulo)}</div>
+    <ol>${(d.recomendaciones||[]).map(r=>`<li>${esc(r)}</li>`).join("")}</ol>
+    ${d.alerta ? `<div class="alerta"><strong>Alerta:</strong> ${esc(d.alerta)}</div>` : ""}`;
+}
+
+function pintarNoticias(d){
+  const el = document.getElementById("noticias");
+  if(!d){ return; }
+  const act = d.actualizado ? new Date(d.actualizado).toLocaleString("es-GT",{dateStyle:"medium",timeStyle:"short"}) : "";
+  el.innerHTML = `<h2>Noticias del día</h2>
+    <div class="sub">Actualizado: ${esc(act)}</div>
+    <p>${esc(d.resumen)}</p>
+    ${(d.recomendaciones||[]).length ? `<ul>${d.recomendaciones.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>` : ""}
+    <div style="margin-top:10px">${(d.noticias||[]).map(n=>`
+      <div class="nota">
+        <div class="sub">${esc(n.f)} · ${esc(n.fuente)} ${(n.mun||[]).map(m=>`<span class="chip">${esc(m)}</span>`).join("")}</div>
+        <a href="${esc(urlSegura(n.url))}" target="_blank" rel="noopener">${esc(n.t)}</a>
+        ${n.imp ? `<div>${esc(n.imp)}</div>` : ""}
+      </div>`).join("") || '<div class="sub">Sin noticias en la lista.</div>'}</div>`;
+}
+
+function pintarCompetencia(d){
+  const el = document.getElementById("competencia");
+  if(!d){ return; }
+  const ps = [...(d.partidos||[])].sort((a,b)=>(b.bin?1:0)-(a.bin?1:0) || (b.af||0)-(a.af||0));
+  const ins = d.inscripcion||{};
+  el.innerHTML = `<h2>Competencia</h2>
+    <div class="sub">Actualizado: ${esc(d.actualizado)} · Inscripción de candidatos: ${esc(ins.abre)} a ${esc(ins.cierra)} · Afiliados: ${esc(d.fuenteAfiliados)}</div>
+    <div style="overflow-x:auto;margin-top:8px"><table>
+      <thead><tr><th>Partido</th><th>Binomio</th><th class="num">Afiliados</th><th>Nota</th></tr></thead>
+      <tbody>${ps.map(p=>`<tr>
+        <td><strong>${esc(p.s)}</strong><div class="sub">${esc(p.n)}</div></td>
+        <td>${p.bin ? esc([].concat(p.bin).join(" y ")) : '<span class="sub">Sin proclamar</span>'}</td>
+        <td class="num">${numero(p.af)}</td>
+        <td>${esc(p.nota)}</td></tr>`).join("")}</tbody>
+    </table></div>`;
+}
+
+const PINTAR = {asesor:pintarAsesor, noticias:pintarNoticias, competencia:pintarCompetencia};
+
+async function actualizar(){
+  const estado = document.getElementById("estado");
+  estado.textContent = "Buscando datos nuevos…";
+  let ok = 0;
+  await Promise.all(Object.entries(FUENTES).map(async ([k,ruta])=>{
+    try{
+      const r = await fetch(BASE + ruta + "?t=" + Date.now(), {cache:"no-store"});
+      if(!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      guardar(k, d); PINTAR[k](d); ok++;
+    }catch(e){ PINTAR[k](leer(k)); }
+  }));
+  const hora = new Date().toLocaleTimeString("es-GT",{hour:"2-digit",minute:"2-digit"});
+  if(ok === 3){ estado.textContent = "Al día · última revisión " + hora; guardar("ultima", Date.now()); }
+  else {
+    const u = leer("ultima");
+    estado.innerHTML = `<span class="off">Sin conexión con el repositorio. Mostrando copia guardada${u ? " del " + esc(new Date(u).toLocaleString("es-GT")) : ""}.</span>`;
+  }
+}
+
+Object.keys(FUENTES).forEach(k => PINTAR[k](leer(k)));
+document.getElementById("btn").onclick = actualizar;
+actualizar();
+setInterval(actualizar, CADA_MIN*60*1000);
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) actualizar(); });
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+</script>
+</body>
+</html>
